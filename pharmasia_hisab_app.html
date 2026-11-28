@@ -217,6 +217,28 @@
     .cx-hint { font-size:11px; color:#64748b; margin-top:8px; }
     @media (max-width: 520px) { .sd { font-size:11.5px; } .sd th { font-size:9.5px; padding:8px 3px; letter-spacing:.02em; } .sd td { padding:7px 3px; } .sd-d small { display:none; } .sd-d b { margin-right:0; } .sd td.x button { padding:2px 3px; } }
     @media (max-width: 520px) { #view-sales > .glass-card { padding:14px 8px; } .sd { font-size:11px; } .sd th { font-size:9px; padding:8px 2px; } .sd td { padding:7px 2px; } }
+
+    /* ===== Undo / history / exit dialog ===== */
+    .ud-btn { position:relative; display:inline-flex; align-items:center; gap:6px; padding:8px 10px; border-radius:12px; border:1px solid rgba(251,191,36,.35); background:rgba(245,158,11,.12); color:#fcd34d; font-size:12px; font-weight:800; cursor:pointer; transition:.15s; }
+    .ud-btn:hover { background:rgba(245,158,11,.22); }
+    .ud-btn.off { opacity:.4; }
+    .ud-btn b { min-width:16px; height:16px; padding:0 4px; border-radius:999px; background:#f59e0b; color:#1c1203; font-size:10px; display:inline-flex; align-items:center; justify-content:center; }
+    .ud-toast { position:fixed; left:50%; bottom:88px; transform:translateX(-50%); z-index:80; display:none; align-items:center; gap:14px; max-width:92vw; padding:11px 12px 11px 16px; border-radius:16px; background:rgba(15,23,42,.97); border:1px solid rgba(251,191,36,.4); box-shadow:0 14px 34px rgba(0,0,0,.5); color:#e2e8f0; font-size:12.5px; font-weight:600; }
+    .ud-toast button { border:0; border-radius:10px; padding:8px 14px; background:linear-gradient(135deg,#fcd34d,#f59e0b); color:#201503; font-weight:800; font-size:12px; cursor:pointer; }
+    .ov { position:fixed; inset:0; z-index:90; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(2,6,23,.78); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+    .ov-card { width:100%; max-width:420px; max-height:86vh; overflow:auto; border-radius:22px; padding:20px; border:1px solid rgba(255,255,255,.1); background:linear-gradient(145deg,#16213a,#0c1426); box-shadow:0 24px 60px rgba(0,0,0,.55); color:#e2e8f0; }
+    .ov-card h3 { margin:0 0 4px; font-size:17px; font-weight:800; color:#fff; }
+    .ov-card p { margin:0; font-size:12.5px; color:#94a3b8; }
+    .ov-btns { display:flex; gap:10px; margin-top:18px; }
+    .ov-btns button { flex:1; border-radius:12px; padding:11px; font-weight:800; font-size:13px; cursor:pointer; border:1px solid rgba(148,163,184,.3); background:rgba(30,41,59,.8); color:#e2e8f0; }
+    .ov-btns button.go { border:0; background:linear-gradient(135deg,#fb7185,#e11d48); color:#fff; }
+    .ov-btns button.ok { border:0; background:linear-gradient(135deg,#34d399,#14b8a6); color:#04221b; }
+    .hs-row { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid rgba(51,65,85,.6); }
+    .hs-row div { flex:1; min-width:0; }
+    .hs-row b { display:block; font-size:13px; color:#f1f5f9; word-break:break-word; }
+    .hs-row small { font-size:11px; color:#64748b; }
+    .hs-row button { flex:none; border:1px solid rgba(251,191,36,.4); background:rgba(245,158,11,.12); color:#fcd34d; border-radius:10px; padding:7px 11px; font-size:11.5px; font-weight:800; cursor:pointer; }
+    .hs-empty { text-align:center; padding:26px 8px; font-size:12.5px; color:#94a3b8; }
   </style>
   <script type="module">
     import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -268,6 +290,8 @@
           <span>Install App</span>
         </button>
 
+        <button id="undoBtn" onclick="undoLast()" title="Undo last change" aria-label="Undo last change" class="ud-btn off"><svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M3 10h10a6 6 0 010 12H8M3 10l5-5M3 10l5 5"/></svg><span class="hidden sm:inline">Undo</span><b id="undoBadge">0</b></button>
+
         <button onclick="openCloudModal()" title="PC & Phone Auto Sync" class="px-2.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-bold transition active:scale-95 flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           <span class="hidden sm:inline">Sync</span>
@@ -291,6 +315,29 @@
   </header>
 
   <!-- TOAST NOTIFICATION BANNER -->
+  <div id="undoToast" class="ud-toast"><span id="undoMsg"></span><button id="undoAct" onclick="undoToastAction()">Undo</button></div>
+
+  <div id="historyModal" class="ov" onclick="if(event.target===this)closeHistory()">
+    <div class="ov-card">
+      <h3>Change history</h3>
+      <p>Deleted something by mistake? Go back to before any recent change.</p>
+      <div class="ov-btns" style="margin-top:14px">
+        <button class="ok" onclick="undoLast()">Undo last</button>
+        <button id="redoBtn" onclick="redoLast()">Redo</button>
+      </div>
+      <div id="historyList" style="margin-top:8px"></div>
+      <div class="ov-btns"><button onclick="clearHistory()">Clear history</button><button onclick="closeHistory()">Close</button></div>
+    </div>
+  </div>
+
+  <div id="exitModal" class="ov" onclick="if(event.target===this)closeExitModal()">
+    <div class="ov-card" style="max-width:340px;text-align:center">
+      <h3>Exit app?</h3>
+      <p>Do you want to exit Monthly Cost?</p>
+      <div class="ov-btns"><button onclick="closeExitModal()">Stay</button><button class="go" onclick="confirmExit()">Exit</button></div>
+    </div>
+  </div>
+
   <div id="toast" class="fixed top-20 right-4 z-50 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none">
     <div class="glass border border-emerald-500/40 text-emerald-300 px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 text-xs font-semibold">
       <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
@@ -433,6 +480,8 @@
             <option value="sales">Largest bill first</option>
             <option value="col">Largest collected first</option>
             <option value="inv">Invoice no.</option>
+            <option value="name">Name (A–Z)</option>
+            <option value="stale">Not collected for longest</option>
           </select>
         </label>
       </div>
@@ -873,6 +922,10 @@
       </div>
       <p class="text-xs text-slate-400">All changes auto-save in your device browser. Download a backup anytime.</p>
       
+      <button onclick="openHistory()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-bold text-xs flex items-center justify-between">
+        <span>Change history / Undo</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a6 6 0 010 12H8M3 10l5-5M3 10l5 5"/></svg>
+      </button>
       <button onclick="exportAllXlsx()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-bold text-xs flex items-center justify-between">
         <span>Download Everything (Excel, all months)</span>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
@@ -1167,6 +1220,7 @@ async function attachGoogleUser(user) {
     if (!snap.metadata.fromCache && remoteAt > cloudState.localEditAt) {
       cloudState.isApplyingRemote = true;
       appData = remote.months;
+      lastSnap = JSON.stringify(appData);
       cloudState.localEditAt = remoteAt;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
       localStorage.setItem(STORAGE_KEY + '_updatedAt', String(remoteAt));
@@ -1293,12 +1347,13 @@ function showToast(msg) {
 }
 
 function saveData(msg = 'Saved automatically') {
+  const undoShown = recordHistory(msg);
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
     cloudState.localEditAt = Date.now();
     localStorage.setItem(STORAGE_KEY + '_updatedAt', String(cloudState.localEditAt));
     renderAll();
-    if (msg) showToast(msg);
+    if (msg && !undoShown) showToast(msg);
     if (cloudState.docRef && !cloudState.isApplyingRemote) {
       pushAppDataToCloud(false);
     }
@@ -1321,6 +1376,7 @@ function switchMonth(m) {
 }
 
 function switchTab(tabId) {
+  activeTabId = tabId;
   const fab = document.getElementById('fabBtn');
   if (fab) {
     fab.onclick = tabId === 'cost' ? () => openCostModal() : () => openQuickModal('collection');
@@ -1535,10 +1591,14 @@ function renderInvoices() {
     return true;
   });
 
-  // largest amount first
-  filtered.sort((a, b) => invSort === 'sales' ? b.sales - a.sales
+  // sort: due (default, largest first) | sales | col | inv | name | stale
+  const dueFirst = p => (p.due > 0 ? 0 : 1);
+  filtered.sort((a, b) =>
+    invSort === 'sales' ? b.sales - a.sales
     : invSort === 'col' ? b.col - a.col
     : invSort === 'inv' ? (Number(a.invoice) || 0) - (Number(b.invoice) || 0) || a.idx - b.idx
+    : invSort === 'name' ? String(a.customer).localeCompare(String(b.customer), undefined, { sensitivity: 'base' }) || a.idx - b.idx
+    : invSort === 'stale' ? (dueFirst(a) - dueFirst(b)) || (staleDays(b) - staleDays(a)) || (b.due - a.due)
     : (b.due - a.due) || (b.sales - a.sales));
   applyInvView();
 
@@ -1549,6 +1609,7 @@ function renderInvoices() {
     ? filtered.map(p => {
         const pct = p.sales > 0 ? Math.min(100, (p.col / p.sales) * 100) : 100;
         const paidDaysCount = Object.keys(p.daily || {}).length;
+        const stale = invSort === 'stale' ? staleLabel(p) : '';
         return `
           <div onclick="openPartyModal(${p.idx})" class="glass-card rounded-2xl p-4 cursor-pointer flex flex-col justify-between">
             <div>
@@ -1557,16 +1618,13 @@ function renderInvoices() {
                   <span class="text-[10px] font-bold text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md">Inv #${p.invoice || p.idx + 1}</span>
                   <h3 class="text-sm sm:text-base font-bold text-white mt-1.5">${esc(p.customer)}</h3>
                 </div>
-                ${p.due <= 0
-                  ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">CLEARED</span>`
-                  : `<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/30">DUE ${fmt(p.due)}</span>`
-                }
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">BILL ${fmt(p.sales)}</span>
               </div>
 
               <div class="grid grid-cols-2 gap-2 mt-3 bg-slate-900/80 p-2.5 rounded-xl text-xs">
                 <div>
-                  <span class="text-slate-400 block text-[10px]">Total Bill</span>
-                  <span class="font-bold text-white">${fmt(p.sales)}</span>
+                  <span class="text-slate-400 block text-[10px]">Dues</span>
+                  ${p.due <= 0 ? '<span class="font-bold text-emerald-400">Cleared</span>' : `<span class="font-bold text-rose-400">${fmt(p.due)}</span>`}
                 </div>
                 <div class="text-right">
                   <span class="text-slate-400 block text-[10px]">Collected (${paidDaysCount}d)</span>
@@ -1576,7 +1634,8 @@ function renderInvoices() {
             </div>
 
             <div class="mt-3">
-              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              ${stale}
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden" style="margin-top:8px">
                 <div class="h-full bg-emerald-400 rounded-full" style="width: ${pct}%"></div>
               </div>
             </div>
@@ -1931,7 +1990,7 @@ function renderSalesAndProfit() {
       <input type="text" data-nm value="${esc(l.name)}" maxlength="60" placeholder="Name" aria-label="Expense name" onchange="appData[currentMonth].losses[${idx}].name=this.value.trim()||'Expense';saveData('Name updated')" class="flex-1 min-w-0 mr-2 bg-transparent border-b border-dashed border-slate-700 focus:border-emerald-400 focus:outline-none text-slate-200 font-medium py-0.5" />
       <div class="flex items-center gap-2">
         <input type="number" value="${l.amount}" onchange="appData[currentMonth].losses[${idx}].amount=Number(this.value)||0;saveData('Loss updated')" class="w-24 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-right font-bold text-rose-400" />
-        <button onclick="appData[currentMonth].losses.splice(${idx},1);saveData('Removed')" class="text-slate-500 hover:text-rose-400">✕</button>
+        <button onclick="removeLossRow(${idx})" class="text-slate-500 hover:text-rose-400">✕</button>
       </div>
     </div>
   `).join('');
@@ -1948,7 +2007,7 @@ function renderSalesAndProfit() {
       <input type="text" data-nm value="${esc(p.name)}" maxlength="60" placeholder="Name" aria-label="Profit name" onchange="appData[currentMonth].profits[${idx}].name=this.value.trim()||'Profit';saveData('Name updated')" class="flex-1 min-w-0 mr-2 bg-transparent border-b border-dashed border-slate-700 focus:border-emerald-400 focus:outline-none text-slate-200 font-medium py-0.5" />
       <div class="flex items-center gap-2">
         <input type="number" value="${p.amount}" onchange="appData[currentMonth].profits[${idx}].amount=Number(this.value)||0;saveData('Profit updated')" class="w-24 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-right font-bold text-emerald-400" />
-        <button onclick="appData[currentMonth].profits.splice(${idx},1);saveData('Removed')" class="text-slate-500 hover:text-rose-400">✕</button>
+        <button onclick="removeProfitRow(${idx})" class="text-slate-500 hover:text-rose-400">✕</button>
       </div>
     </div>
   `).join('');
@@ -2347,10 +2406,7 @@ function exportCostCSV() {
   let csv = 'Date,Category,Name,Amount,Note\n';
   rows.forEach(c => { csv += [csvCell(c.date), csvCell(c.category), csvCell(c.title || ''), Number(c.amount) || 0, csvCell(c.note)].join(',') + '\n'; });
   csv += ['"TOTAL"', '""', '""', rows.reduce((t, c) => t + (Number(c.amount) || 0), 0), '""'].join(',') + '\n';
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = `Pharmasia_Cost_${currentMonth.replace(/\s+/g, '_')}.csv`;
-  a.click();
+  downloadBlob(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }), `Pharmasia_Cost_${currentMonth.replace(/\s+/g, '_')}.csv`);
   showToast('Cost CSV downloaded');
 }
 
@@ -2448,14 +2504,197 @@ function exportAllXlsx() {
       { name: 'xl/_rels/workbook.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('') + `<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
       { name: 'xl/styles.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0B2545"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>' }
     ].concat(sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: sheetXml(s[1]) })));
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(zipStore(files));
-    a.download = `Pharmasia_All_Data_${todayISO()}.xlsx`;
-    document.body.appendChild(a); a.click(); a.remove();
+    downloadBlob(zipStore(files), `Pharmasia_All_Data_${todayISO()}.xlsx`);
     showToast('Downloaded: all months in one Excel file');
   } catch (err) {
     console.error(err); showToast('Download failed');
   }
+}
+
+
+// ==================== DOWNLOAD HELPER (browser + Android app) ====================
+function downloadBlob(blob, filename) {
+  if (window.Android && typeof window.Android.saveFile === 'function') {
+    const r = new FileReader();
+    r.onloadend = () => {
+      try { window.Android.saveFile(filename, blob.type || 'application/octet-stream', String(r.result).split(',')[1] || ''); }
+      catch (e) { showToast('Could not save file'); }
+    };
+    r.readAsDataURL(blob);
+    return;
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+// ==================== COLLECTION: "not collected for longest" helpers ====================
+function lastCollDay(p) {
+  let m = 0;
+  Object.entries(p.daily || {}).forEach(([d, a]) => { if ((Number(a) || 0) > 0 && Number(d) > m) m = Number(d); });
+  return m;
+}
+function staleRef() {
+  const r = monthRangeISO();
+  if (!r) return 31;
+  const t = todayISO();
+  return (t >= r.min && t <= r.max) ? Number(t.slice(8, 10)) : Number(r.max.slice(8, 10));
+}
+function staleDays(p) { const l = lastCollDay(p); return l ? Math.max(0, staleRef() - l) : 1000; }
+function staleLabel(p) {
+  const l = lastCollDay(p), r = monthRangeISO();
+  const mon = r ? new Date(r.min + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short' }) : '';
+  let txt, bad = false;
+  if (p.due <= 0) txt = 'Fully paid';
+  else if (!l) { txt = 'No collection yet this month'; bad = true; }
+  else { const d = staleDays(p); txt = 'Last collected ' + l + ' ' + mon + ' · ' + (d === 0 ? 'today' : d + (d === 1 ? ' day ago' : ' days ago')); bad = d >= 10; }
+  return `<div style="margin-bottom:2px;font-size:10.5px;font-weight:700;color:${bad ? '#fda4af' : '#94a3b8'}">${esc(txt)}</div>`;
+}
+function removeLossRow(i) {
+  const list = appData[currentMonth].losses, n = (list[i] || {}).name || 'expense';
+  list.splice(i, 1); saveData('Removed expense: ' + n);
+}
+function removeProfitRow(i) {
+  const list = appData[currentMonth].profits, n = (list[i] || {}).name || 'profit';
+  list.splice(i, 1); saveData('Removed profit: ' + n);
+}
+
+// ==================== UNDO / CHANGE HISTORY ====================
+const HIST_KEY = 'pharmasia_history_v1';
+let histStack = [], redoStack = [], lastSnap = null, suppressHistory = false, undoTimer = null, undoAction = null;
+let activeTabId = 'dashboard';
+try {
+  const h = JSON.parse(localStorage.getItem(HIST_KEY));
+  if (Array.isArray(h)) histStack = h.filter(x => x && typeof x.data === 'string').slice(-30);
+} catch (e) { histStack = []; }
+lastSnap = JSON.stringify(appData);
+
+function persistHistory() {
+  for (const n of [15, 6, 2, 0]) {
+    try { localStorage.setItem(HIST_KEY, JSON.stringify(n ? histStack.slice(-n) : [])); return; } catch (e) { /* try smaller */ }
+  }
+}
+function recordHistory(label) {
+  const cur = JSON.stringify(appData);
+  if (suppressHistory || lastSnap === null) { lastSnap = cur; return false; }
+  if (cur === lastSnap) return false;
+  histStack.push({ t: Date.now(), label: label || 'Change', data: lastSnap });
+  if (histStack.length > 30) histStack.shift();
+  redoStack = [];
+  lastSnap = cur;
+  persistHistory(); refreshUndoUI();
+  if (/remov|delet|reset|restor/i.test(label || '')) { showUndoToast(label, 'Undo', undoLast); return true; }
+  return false;
+}
+function refreshUndoUI() {
+  const b = document.getElementById('undoBtn'); if (!b) return;
+  b.classList.toggle('off', !histStack.length);
+  document.getElementById('undoBadge').textContent = histStack.length;
+  const r = document.getElementById('redoBtn'); if (r) r.style.opacity = redoStack.length ? '1' : '.4';
+}
+function showUndoToast(msg, label, fn) {
+  const el = document.getElementById('undoToast');
+  document.getElementById('undoMsg').textContent = msg;
+  document.getElementById('undoAct').textContent = label || 'Undo';
+  undoAction = fn || undoLast;
+  el.style.display = 'flex';
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(hideUndoToast, 8000);
+}
+function hideUndoToast() { document.getElementById('undoToast').style.display = 'none'; clearTimeout(undoTimer); }
+function undoToastAction() { const f = undoAction; hideUndoToast(); if (f) f(); }
+function applySnapshot(json) {
+  appData = JSON.parse(json);
+  if (!appData[currentMonth]) currentMonth = Object.keys(appData)[0];
+  initMonthDropdown();
+  suppressHistory = true;
+  try { saveData(null); } finally { suppressHistory = false; }
+  lastSnap = JSON.stringify(appData);
+}
+function undoLast() {
+  if (!histStack.length) { showToast('Nothing to undo'); return; }
+  const e = histStack.pop();
+  redoStack.push({ t: Date.now(), label: e.label, data: JSON.stringify(appData) });
+  applySnapshot(e.data);
+  persistHistory(); refreshUndoUI(); renderHistory();
+  showUndoToast('Undone: ' + e.label, 'Redo', redoLast);
+}
+function redoLast() {
+  if (!redoStack.length) { showToast('Nothing to redo'); return; }
+  const e = redoStack.pop();
+  histStack.push({ t: Date.now(), label: e.label, data: JSON.stringify(appData) });
+  applySnapshot(e.data);
+  persistHistory(); refreshUndoUI(); renderHistory(); hideUndoToast();
+  showToast('Redone: ' + e.label);
+}
+function restoreHistory(i) {
+  const e = histStack[i]; if (!e) return;
+  if (!confirm('Go back to the data from before "' + e.label + '"?\nLater changes will be undone (you can use Redo).')) return;
+  redoStack.push({ t: Date.now(), label: e.label, data: JSON.stringify(appData) });
+  histStack = histStack.slice(0, i);
+  applySnapshot(e.data);
+  persistHistory(); refreshUndoUI(); renderHistory();
+  showToast('Data restored');
+}
+function clearHistory() {
+  if (!histStack.length && !redoStack.length) return;
+  if (!confirm('Clear the undo history? Your current data stays as it is.')) return;
+  histStack = []; redoStack = []; persistHistory(); refreshUndoUI(); renderHistory();
+}
+function relTime(t) {
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 1) return 'just now';
+  if (m < 60) return m + ' min ago';
+  if (m < 1440) return Math.round(m / 60) + ' h ago';
+  return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' ' + new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+}
+function renderHistory() {
+  const el = document.getElementById('historyList'); if (!el) return;
+  el.innerHTML = histStack.length
+    ? histStack.map((e, i) => ({ e, i })).reverse().map(({ e, i }) => `
+        <div class="hs-row"><div><b>${esc(e.label)}</b><small>${esc(relTime(e.t))}</small></div><button onclick="restoreHistory(${i})">Restore before this</button></div>`).join('')
+    : '<div class="hs-empty">No changes yet. Anything you add, edit or delete will show up here.</div>';
+  refreshUndoUI();
+}
+function openHistory() {
+  try { closeSettingsModal(); } catch (e) { /* not open */ }
+  renderHistory(); document.getElementById('historyModal').style.display = 'flex';
+}
+function closeHistory() { document.getElementById('historyModal').style.display = 'none'; }
+
+// ==================== BACK BUTTON: close things first, then ask before exiting ====================
+let exitGuardOff = false;
+function openExitModal() { document.getElementById('exitModal').style.display = 'flex'; }
+function closeExitModal() { document.getElementById('exitModal').style.display = 'none'; }
+function handleAppBack() {
+  if (document.getElementById('exitModal').style.display === 'flex') { closeExitModal(); return true; }
+  if (document.getElementById('historyModal').style.display === 'flex') { closeHistory(); return true; }
+  for (const [id, fn] of Object.entries(MODAL_CLOSERS)) {
+    const el = document.getElementById(id);
+    if (el && !el.classList.contains('hidden')) { fn(); return true; }
+  }
+  if (activeTabId !== 'dashboard') { switchTab('dashboard'); return true; }
+  return false;
+}
+function onBackPressed() {
+  if (exitGuardOff) return;
+  const handled = handleAppBack();
+  try { history.pushState({ pm: 'guard' }, ''); } catch (e) { /* ignore */ }
+  if (!handled) openExitModal();
+}
+function confirmExit() {
+  exitGuardOff = true;
+  closeExitModal();
+  if (window.Android && typeof window.Android.exitApp === 'function') { window.Android.exitApp(); return; }
+  window.removeEventListener('popstate', onBackPressed);
+  history.go(-1);                                   // from the guard entry to the base entry
+  setTimeout(() => { history.back(); setTimeout(() => { try { window.close(); } catch (e) { /* ignore */ } exitGuardOff = false; window.addEventListener('popstate', onBackPressed); try { history.pushState({ pm: 'guard' }, ''); } catch (e) { /* ignore */ } }, 400); }, 80);
+}
+function setupBackGuard() {
+  try { history.replaceState({ pm: 'base' }, ''); history.pushState({ pm: 'guard' }, ''); } catch (e) { return; }
+  window.addEventListener('popstate', onBackPressed);
 }
 
 // ==================== NEW MONTH & BACKUP MODALS ====================
@@ -2547,18 +2786,12 @@ function exportCSV() {
     const col = Object.values(inv.daily || {}).reduce((a, b) => a + (Number(b) || 0), 0);
     csv += [csvCell(inv.invoice), csvCell(inv.customer), Number(inv.sales) || 0, col, (Number(inv.sales) || 0) - col].join(',') + '\n';
   });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = `Pharmasia_${currentMonth.replace(/\s+/g, '_')}.csv`;
-  a.click();
+  downloadBlob(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }), `Pharmasia_${currentMonth.replace(/\s+/g, '_')}.csv`);
   showToast('CSV Downloaded');
 }
 
 function exportJSON() {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' }));
-  a.download = `Pharmasia_Backup_${todayISO()}.json`;
-  a.click();
+  downloadBlob(new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' }), `Pharmasia_Backup_${todayISO()}.json`);
   showToast('JSON Backup Saved');
 }
 
@@ -2615,6 +2848,9 @@ document.addEventListener('keydown', ev => {
     if (el && !el.classList.contains('hidden')) fn();
   });
 });
+
+setupBackGuard();
+refreshUndoUI();
 
 // Initialize App
 setupPwaSupport();

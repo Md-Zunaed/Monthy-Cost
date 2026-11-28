@@ -35,3 +35,9 @@ UPDATE (v7):
   - Monthly Cost: category "Other" now has an editable name; rename it right from the Other card.
 
 UPDATE (v8): app name = Monthly Cost, tabs renamed Collection / Sales / DCC / Monthly Cost, new gold dollar-coin icon.
+
+UPDATE (v9):
+  - Undo / Change history: delete korle "Undo" toast, header e Undo button, Settings > Change history / Undo (restore any recent change).
+  - Collection sort: notun "Name (A-Z)" ar "Not collected for longest"; card e Total Bill ar Dues er jayga bodlano.
+  - Back chaple "Exit app?" jiggesh kore (APK te o).
+  - sw.js ager ekta update e khali hoye giyechilo - ekhon thik kora (offline cache kaj kore).
