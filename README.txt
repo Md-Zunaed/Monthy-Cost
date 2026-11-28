@@ -1,4 +1,4 @@
-PHARMASIA HISAB - fixed version
+MONTHLY COST app (Md Zunaed)
 
 FILES (shob ek folder e rakhte hobe):
   pharmasia_hisab_app.html, index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png
@@ -27,3 +27,11 @@ UPDATE (premium):
 
 UPDATE KORAR NIYOM: host kora jaygay (Netlify/GitHub) purano file gulo replace koro, tarpor phone e app ta bondho kore abar kholo.
   Na bodlale browser/app e purano version cache theke dekhabe.
+
+UPDATE (v7):
+  - Parties: largest due first (Sort: due / bill / collected / invoice no.) + "Date-wise 1-31" view (who paid on which day).
+  - Sales: every day 1..31 listed in order; tap a day to add a sale; empty days show a dash.
+  - Expense/Loss + Profit/Commission cards and Net Profit moved into the DCC tab (old "Honorarium & Gavicool" tab renamed).
+  - Monthly Cost: category "Other" now has an editable name; rename it right from the Other card.
+
+UPDATE (v8): app name = Monthly Cost, tabs renamed Collection / Sales / DCC / Monthly Cost, new gold dollar-coin icon.

@@ -1,7 +1,7 @@
 {
-  "name": "Pharmasia Hisab",
-  "short_name": "Hisab",
-  "description": "Territory accounting: party dues, collection, honorarium and Gavicool.",
+  "name": "Monthly Cost",
+  "short_name": "Monthly Cost",
+  "description": "Md Zunaed \u2013 collection, sales, DCC and monthly cost tracker.",
   "start_url": "./pharmasia_hisab_app.html",
   "scope": "./",
   "display": "standalone",

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Pharmasia Hisab · Premium Territory Accounting</title>
+  <title>Monthly Cost · Md Zunaed</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Pharmasia Hisab" />
+  <meta name="apple-mobile-web-app-title" content="Monthly Cost" />
   <style>
     * { font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background-color: #090d16; color: #f8fafc; overflow-x: hidden; }
@@ -164,6 +164,59 @@
     .nb-box.l { background:rgba(244,63,94,.1); border-color:rgba(251,113,133,.3); color:#fda4af; }
     .nb-box.n { background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.2); color:#fff; }
     .nb-op { font-size:20px; font-weight:800; color:#64748b; }
+
+    /* ===== Date-wise views, sort, sales table ===== */
+    .dw-toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    .dw-seg { display:inline-flex; padding:4px; border-radius:14px; background:rgba(15,23,42,.9); border:1px solid #1e293b; }
+    .dw-seg button { border:0; background:transparent; color:#94a3b8; font-weight:700; font-size:12px; padding:8px 14px; border-radius:10px; cursor:pointer; }
+    .dw-seg button.on { background:linear-gradient(135deg,#34d399,#14b8a6); color:#04221b; }
+    .dw-sort { display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:700; color:#94a3b8; }
+    .dw-sort select { background:rgba(15,23,42,.9); border:1px solid #334155; color:#e2e8f0; border-radius:10px; padding:7px 10px; font-size:12px; font-weight:600; }
+    .dw-card { border-radius:20px; border:1px solid rgba(255,255,255,.08); background:linear-gradient(145deg,rgba(30,41,59,.75),rgba(15,23,42,.9)); padding:16px; }
+    .dw-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; gap:8px; flex-wrap:wrap; }
+    .dw-head b { color:#fff; font-size:14px; font-weight:800; }
+    .dw-head span { font-size:11px; color:#94a3b8; }
+    .dw-row { display:flex; align-items:center; gap:12px; padding:9px 6px; border-bottom:1px solid rgba(30,41,59,.8); }
+    .dw-day { width:46px; flex:none; text-align:center; }
+    .dw-day b { display:block; font-size:17px; font-weight:800; color:#e2e8f0; line-height:1; }
+    .dw-day small { font-size:10px; font-weight:700; color:#64748b; }
+    .dw-row.none .dw-day b { color:#475569; }
+    .dw-row.today .dw-day b { color:#5eead4; }
+    .dw-main { flex:1; min-width:0; display:flex; flex-wrap:wrap; gap:6px; }
+    .dw-none { font-size:11px; color:#475569; font-style:italic; }
+    .dw-chip { border:1px solid rgba(52,211,153,.28); background:rgba(16,185,129,.1); color:#d1fae5; font-size:11px; font-weight:600; padding:4px 10px; border-radius:999px; cursor:pointer; }
+    .dw-chip b { color:#6ee7b7; font-weight:800; margin-left:4px; }
+    .dw-amt { font-size:14px; font-weight:800; color:#34d399; white-space:nowrap; min-width:70px; text-align:right; }
+    .dw-row.none .dw-amt { color:#475569; }
+    .dw-foot { display:flex; justify-content:space-between; padding:12px 6px 2px; font-size:13px; font-weight:800; color:#fff; border-top:2px solid #334155; margin-top:4px; }
+    .sd-wrap { overflow-x:auto; }
+    .sd { width:100%; border-collapse:collapse; font-size:13px; }
+    .sd th { text-align:right; padding:10px 8px; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#94a3b8; border-bottom:1px solid #1e293b; white-space:nowrap; }
+    .sd th:first-child { text-align:left; }
+    .sd td { padding:8px; text-align:right; color:#e2e8f0; font-weight:600; border-bottom:1px solid rgba(30,41,59,.7); white-space:nowrap; }
+    .sd td.sd-d { text-align:left; }
+    .sd-d b { color:#e2e8f0; font-weight:800; margin-right:6px; }
+    .sd-d small { color:#64748b; font-size:10.5px; font-weight:600; }
+    .sd-row { cursor:pointer; }
+    .sd-row:hover { background:rgba(51,65,85,.35); }
+    .sd-row.has { background:rgba(16,185,129,.05); }
+    .sd-row.none td { color:#475569; font-weight:500; }
+    .sd-row.none .sd-d b { color:#64748b; }
+    .sd-row.today .sd-d b { color:#5eead4; }
+    .sd td.g { color:#34d399; } .sd td.r { color:#fb7185; font-weight:800; } .sd td.t { color:#a5b4fc; font-weight:800; }
+    .sd td.x button { background:none; border:0; color:#64748b; font-weight:800; cursor:pointer; padding:2px 6px; }
+    .sd td.x button:hover { color:#fb7185; }
+    .sd tfoot td { padding:12px 8px; font-weight:800; border-top:2px solid #334155; background:rgba(15,23,42,.7); color:#fff; }
+    .sd-sep td { padding:8px; text-align:left; font-size:11px; font-weight:800; color:#94a3b8; background:rgba(30,41,59,.5); }
+    .cx-cat.cx-other { grid-column:1 / -1; }
+    .cx-other-list { margin-top:12px; display:flex; flex-direction:column; gap:6px; }
+    .cx-other-row { display:flex; align-items:center; gap:10px; background:rgba(2,6,23,.55); border:1px solid rgba(148,163,184,.18); border-radius:12px; padding:6px 10px; }
+    .cx-other-row input { flex:1; min-width:0; background:transparent; border:0; border-bottom:1px dashed rgba(148,163,184,.4); outline:0; color:#e2e8f0; font-size:13px; font-weight:600; padding:3px 0; }
+    .cx-other-row input:focus { border-bottom-color:#34d399; }
+    .cx-other-row b { color:#fff; font-weight:800; font-size:13px; }
+    .cx-hint { font-size:11px; color:#64748b; margin-top:8px; }
+    @media (max-width: 520px) { .sd { font-size:11.5px; } .sd th { font-size:9.5px; padding:8px 3px; letter-spacing:.02em; } .sd td { padding:7px 3px; } .sd-d small { display:none; } .sd-d b { margin-right:0; } .sd td.x button { padding:2px 3px; } }
+    @media (max-width: 520px) { #view-sales > .glass-card { padding:14px 8px; } .sd { font-size:11px; } .sd th { font-size:9px; padding:8px 2px; } .sd td { padding:7px 2px; } }
   </style>
   <script type="module">
     import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -186,26 +239,26 @@
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3">
-        <div class="cx-brand"><svg viewBox="0 0 40 40" width="26" height="26" aria-hidden="true"><defs><clipPath id="capClip"><rect x="3" y="12" width="34" height="16" rx="8"/></clipPath><linearGradient id="capG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient><linearGradient id="capW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c3cde0"/></linearGradient></defs><g transform="rotate(-40 20 20)"><g clip-path="url(#capClip)"><rect x="3" y="12" width="17" height="16" fill="url(#capG)"/><rect x="20" y="12" width="17" height="16" fill="url(#capW)"/><rect x="19.3" y="12" width="1.4" height="16" fill="#e8c56b"/></g></g></svg></div>
+        <div class="cx-brand"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><defs><linearGradient id="coinRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4be"/><stop offset=".4" stop-color="#e8c56b"/><stop offset=".75" stop-color="#b08024"/><stop offset="1" stop-color="#78520f"/></linearGradient><linearGradient id="coinFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8892a"/><stop offset=".6" stop-color="#f0cd78"/><stop offset="1" stop-color="#fff0b4"/></linearGradient></defs><path d="M20 3.6A16.4 16.4 0 0 1 36.4 20" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round"/><circle cx="36.4" cy="20" r="1.5" fill="#ecfdf5"/><circle cx="20" cy="20" r="12.6" fill="url(#coinRim)"/><circle cx="20" cy="20" r="10.1" fill="url(#coinFace)" stroke="#fff6d2" stroke-opacity=".75" stroke-width=".5"/><text x="20" y="20.4" text-anchor="middle" dominant-baseline="central" font-family="Inter,Arial,Helvetica,sans-serif" font-weight="800" font-size="15" fill="#0c162c">$</text></svg></div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Pharmasia Hisab</h1>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Monthly Cost</h1>
             <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">PWA</span>
             <button id="syncStatusBadge" onclick="openCloudModal()" title="Configure PC & Phone Auto Sync" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition cursor-pointer">
               <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
               <span id="syncStatusText">Local Only</span>
             </button>
           </div>
-          <p class="text-[11px] text-slate-400">Md Zunaed · Ruhitpur Territory</p>
+          <p class="text-[11px] text-slate-400">Md Zunaed</p>
         </div>
       </div>
 
       <!-- Desktop Navigation Pills -->
       <nav class="hidden md:flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
         <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-emerald-500 text-slate-950 shadow">Dashboard</button>
-        <button onclick="switchTab('invoices')" data-tab="invoices" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Parties & Collection</button>
-        <button onclick="switchTab('honorarium')" data-tab="honorarium" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Honorarium & Gavicool</button>
-        <button onclick="switchTab('sales')" data-tab="sales" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Sales & Profit</button>
+        <button onclick="switchTab('invoices')" data-tab="invoices" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Collection</button>
+        <button onclick="switchTab('honorarium')" data-tab="honorarium" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">DCC</button>
+        <button onclick="switchTab('sales')" data-tab="sales" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Sales</button>
         <button onclick="switchTab('cost')" data-tab="cost" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Monthly Cost</button>
       </nav>
 
@@ -368,8 +421,25 @@
         </div>
       </div>
 
+      <!-- View switch + sort -->
+      <div class="dw-toolbar">
+        <div class="dw-seg">
+          <button id="invViewParty" class="on" onclick="setInvView('party')">Parties</button>
+          <button id="invViewDate" onclick="setInvView('date')">Date-wise 1–31</button>
+        </div>
+        <label class="dw-sort" id="invSortWrap">Sort
+          <select id="invSort" onchange="setInvSort(this.value)">
+            <option value="due">Largest due first</option>
+            <option value="sales">Largest bill first</option>
+            <option value="col">Largest collected first</option>
+            <option value="inv">Invoice no.</option>
+          </select>
+        </label>
+      </div>
+
       <!-- Party Cards Grid -->
       <div id="partyCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      <div id="invDateWise" style="display:none"></div>
     </section>
 
     <!-- ==================== TAB 3: HONORARIUM & GAVICOOL ==================== -->
@@ -401,39 +471,6 @@
           </div>
         </div>
         <div id="gavicoolCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: MONTHLY SALES & PROFIT ==================== -->
-    <section id="view-sales" class="hidden animate-view space-y-5">
-      
-      <!-- Daily Credit & Cash Sales Ledger -->
-      <div class="glass-card rounded-2xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="text-base font-extrabold text-white">Daily Credit & Cash Sales</h2>
-            <p class="text-xs text-slate-400">Record daily credit bills, cash sales & cash paid</p>
-          </div>
-          <button onclick="openQuickModal('sale')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl shadow-lg shadow-emerald-500/20 transition">+ Add Daily Sale</button>
-        </div>
-        
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="border-b border-slate-800 text-slate-400 text-[11px] uppercase">
-                <th class="py-3 px-2">Date</th>
-                <th class="py-3 px-2 text-right">Credit</th>
-                <th class="py-3 px-2 text-right">Cash</th>
-                <th class="py-3 px-2 text-right">Paid</th>
-                <th class="py-3 px-2 text-right">Cash Due</th>
-                <th class="py-3 px-2 text-right">Total</th>
-                <th class="py-3 px-2 text-right"></th>
-              </tr>
-            </thead>
-            <tbody id="monthlySalesBody" class="divide-y divide-slate-800/60"></tbody>
-            <tfoot id="monthlySalesFoot" class="border-t-2 border-slate-700 font-bold bg-slate-900/60"></tfoot>
-          </table>
-        </div>
       </div>
 
       <!-- Loss & Profit Breakdown Side-by-Side -->
@@ -480,6 +517,32 @@
           <div class="nb-box n"><small>Net</small><b id="netBoxVal">৳0</b></div>
         </div>
       </div>
+    </section>
+
+    <!-- ==================== TAB 4: MONTHLY SALES & PROFIT ==================== -->
+    <section id="view-sales" class="hidden animate-view space-y-5">
+      
+      <!-- Daily Credit & Cash Sales Ledger -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-extrabold text-white">Daily Credit & Cash Sales</h2>
+            <p class="text-xs text-slate-400">Date-wise 1 to 31 · tap any day to add a sale</p>
+          </div>
+          <button onclick="openQuickModal('sale')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl shadow-lg shadow-emerald-500/20 transition">+ Add Daily Sale</button>
+        </div>
+        
+        <div class="sd-wrap">
+          <table class="sd">
+            <thead>
+              <tr><th>Date</th><th>Credit</th><th>Cash</th><th>Paid</th><th>Cash Due</th><th>Total</th><th></th></tr>
+            </thead>
+            <tbody id="monthlySalesBody"></tbody>
+            <tfoot id="monthlySalesFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
     </section>
 
     <!-- ==================== TAB 5: MONTHLY COST ==================== -->
@@ -533,15 +596,15 @@
     </button>
     <button onclick="switchTab('invoices')" data-tab="invoices" class="mob-nav flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-      <span class="text-[10px] font-semibold">Parties</span>
+      <span class="text-[10px] font-semibold">Collection</span>
     </button>
     <button onclick="switchTab('honorarium')" data-tab="honorarium" class="mob-nav flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
-      <span class="text-[10px] font-semibold">Target</span>
+      <span class="text-[10px] font-semibold">DCC</span>
     </button>
     <button onclick="switchTab('sales')" data-tab="sales" class="mob-nav flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-      <span class="text-[10px] font-semibold">Ledger</span>
+      <span class="text-[10px] font-semibold">Sales</span>
     </button>
     <button onclick="switchTab('cost')" data-tab="cost" class="mob-nav flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
@@ -762,7 +825,12 @@
       </div>
       <div>
         <label class="block text-xs text-slate-400 mb-1">Category</label>
-        <select id="cmCat" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white"></select>
+        <select id="cmCat" onchange="cmCatChanged(true)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white"></select>
+      </div>
+      <div id="cmTitleWrap" class="hidden">
+        <label class="block text-xs text-slate-400 mb-1">Cost name <span class="text-slate-500">(for “Other” – you can edit it anytime)</span></label>
+        <input id="cmTitle" type="text" maxlength="40" list="cmTitleList" placeholder="e.g. Mobile recharge, Gift, Repair…" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
+        <datalist id="cmTitleList"></datalist>
       </div>
       <div>
         <label class="block text-xs text-slate-400 mb-1">Why this cost? (note)</label>
@@ -909,7 +977,7 @@ function normalizeBackup(raw) {
       losses: arr(m.losses).map(x => ({ name: String(x.name || ''), amount: Number(x.amount) || 0 })),
       profits: arr(m.profits).map(x => ({ name: String(x.name || ''), amount: Number(x.amount) || 0 })),
       gavicoolBoxesSold: arr(m.gavicoolBoxesSold).map(n => Number(n) || 0),
-      costs: arr(m.costs).map(c => ({ date: String(c.date || ''), category: String(c.category || 'Other'), amount: Number(c.amount) || 0, note: String(c.note || '').slice(0, 200) })),
+      costs: arr(m.costs).map(c => ({ date: String(c.date || ''), category: String(c.category || 'Other'), amount: Number(c.amount) || 0, note: String(c.note || '').slice(0, 200), title: String(c.title || '').slice(0, 40) })),
       costLimits: (m.costLimits && typeof m.costLimits === 'object')
         ? Object.fromEntries(COST_LIMIT_CATS.map(k => [k, Number(m.costLimits[k]) || 0]))
         : { ...COST_DEFAULT_LIMITS }
@@ -941,6 +1009,9 @@ const CLOUD_SETTINGS_KEY = 'pharmasia_cloud_settings_v1';
 let appData = loadSavedData();
 let currentMonth = pickStartMonth();
 let invFilter = 'all';
+let invSort = 'due';
+let invView = 'party';
+let otherTitles = [];
 let editingPartyIdx = null;
 let editingHonIdx = null;
 let honBackup = null;
@@ -980,7 +1051,7 @@ window.addEventListener('appinstalled', () => {
     btn.classList.add('hidden');
     btn.classList.remove('inline-flex');
   }
-  showToast('Pharmasia Hisab installed!');
+  showToast('Monthly Cost installed!');
 });
 
 async function triggerInstallApp() {
@@ -1464,6 +1535,13 @@ function renderInvoices() {
     return true;
   });
 
+  // largest amount first
+  filtered.sort((a, b) => invSort === 'sales' ? b.sales - a.sales
+    : invSort === 'col' ? b.col - a.col
+    : invSort === 'inv' ? (Number(a.invoice) || 0) - (Number(b.invoice) || 0) || a.idx - b.idx
+    : (b.due - a.due) || (b.sales - a.sales));
+  applyInvView();
+
   document.getElementById('invStripCol').textContent = fmt(totalCol);
   document.getElementById('invStripDue').textContent = fmt(totalDue);
 
@@ -1506,6 +1584,57 @@ function renderInvoices() {
         `;
       }).join('')
     : `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-xs text-slate-400">No parties match your filter. Click "+ Quick Entry" to add one.</div>`;
+  renderInvDateWise(mData, q);
+}
+
+function setInvSort(v) { invSort = v; renderInvoices(); }
+function setInvView(v) { invView = v; renderInvoices(); }
+function applyInvView() {
+  const isDate = invView === 'date';
+  document.getElementById('partyCardsGrid').style.display = isDate ? 'none' : '';
+  document.getElementById('invDateWise').style.display = isDate ? '' : 'none';
+  document.getElementById('invSortWrap').style.display = isDate ? 'none' : '';
+  document.getElementById('invViewParty').classList.toggle('on', !isDate);
+  document.getElementById('invViewDate').classList.toggle('on', isDate);
+  const sel = document.getElementById('invSort'); if (sel && sel.value !== invSort) sel.value = invSort;
+}
+function renderInvDateWise(mData, q) {
+  const el = document.getElementById('invDateWise');
+  if (!el || invView !== 'date') return;
+  const range = monthRangeISO();
+  let n = range ? Number(range.max.slice(8, 10)) : 31;
+  (mData.invoices || []).forEach(inv => Object.keys(inv.daily || {}).forEach(d => { if (Number(d) > n && Number(d) <= 31) n = Number(d); }));
+  const per = Array.from({ length: n }, () => []);
+  (mData.invoices || []).forEach((inv, idx) => {
+    if (q && !String(inv.customer).toLowerCase().includes(q) && !String(inv.invoice).includes(q)) return;
+    Object.entries(inv.daily || {}).forEach(([d, a]) => {
+      const day = Number(d), amt = Number(a) || 0;
+      if (day >= 1 && day <= n && amt > 0) per[day - 1].push({ idx, name: inv.customer, amt });
+    });
+  });
+  const first = range ? new Date(range.min + 'T00:00:00') : null;
+  const today = todayISO();
+  let grand = 0, active = 0;
+  const rows = per.map((list, i) => {
+    list.sort((a, b) => b.amt - a.amt);                     // largest first inside the day
+    const tot = list.reduce((t, x) => t + x.amt, 0);
+    grand += tot; if (tot > 0) active++;
+    const d = i + 1;
+    const wk = first ? new Date(first.getFullYear(), first.getMonth(), d).toLocaleDateString('en-GB', { weekday: 'short' }) : '';
+    const isToday = range && today === range.min.slice(0, 8) + String(d).padStart(2, '0');
+    return `
+      <div class="dw-row ${tot > 0 ? 'has' : 'none'} ${isToday ? 'today' : ''}">
+        <div class="dw-day"><b>${d}</b><small>${wk}</small></div>
+        <div class="dw-main">${tot > 0 ? list.map(x => `<button class="dw-chip" onclick="openPartyModal(${x.idx})">${esc(x.name)}<b>${fmt(x.amt)}</b></button>`).join('') : '<span class="dw-none">No collection</span>'}</div>
+        <div class="dw-amt">${tot > 0 ? fmt(tot) : '–'}</div>
+      </div>`;
+  }).join('');
+  el.innerHTML = `
+    <div class="dw-card">
+      <div class="dw-head"><b>Date-wise collection · ${esc(currentMonth)}</b><span>${active} active days · tap a name to edit</span></div>
+      ${rows}
+      <div class="dw-foot"><span>Total collected</span><span>${fmt(grand)}</span></div>
+    </div>`;
 }
 
 // ==================== PARTY COLLECTION MODAL ====================
@@ -1754,43 +1883,46 @@ function closeHonModal() {
 // ==================== MONTHLY SALES & PROFIT ====================
 function renderSalesAndProfit() {
   const mData = appData[currentMonth];
+  const entries = mData.monthlySales || [];
+  const range = monthRangeISO();
+  const byDate = {};
+  entries.forEach((e, idx) => { const k = String(e.date || ''); (byDate[k] = byDate[k] || []).push({ e, idx }); });
   let tCr = 0, tCa = 0, tPa = 0, tDu = 0, tTo = 0;
-
-  document.getElementById('monthlySalesBody').innerHTML = (mData.monthlySales || []).length
-    ? mData.monthlySales.map((s, idx) => {
-        const cr = Number(s.credit) || 0;
-        const ca = Number(s.cash) || 0;
-        const pa = Number(s.paid) || 0;
-        const du = ca - pa;
-        const tot = cr + ca;
-        tCr += cr; tCa += ca; tPa += pa; tDu += du; tTo += tot;
-        return `
-          <tr class="hover:bg-slate-800/40">
-            <td class="py-2.5 px-2 font-medium text-slate-300 whitespace-nowrap">${esc(s.date)}</td>
-            <td class="py-2.5 px-2 text-right font-semibold text-white">${fmt(cr)}</td>
-            <td class="py-2.5 px-2 text-right font-semibold text-white">${fmt(ca)}</td>
-            <td class="py-2.5 px-2 text-right font-semibold text-emerald-400">${fmt(pa)}</td>
-            <td class="py-2.5 px-2 text-right font-bold ${du > 0 ? 'text-rose-400' : 'text-slate-500'}">${fmt(du)}</td>
-            <td class="py-2.5 px-2 text-right font-extrabold text-indigo-300">${fmt(tot)}</td>
-            <td class="py-2.5 px-2 text-right">
-              <button onclick="appData[currentMonth].monthlySales.splice(${idx},1);saveData('Entry deleted')" class="text-slate-500 hover:text-rose-400 font-bold">✕</button>
-            </td>
-          </tr>
-        `;
-      }).join('')
-    : `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">No daily sales recorded yet. Click "+ Add Daily Sale".</td></tr>`;
-
+  const today = todayISO();
+  const rowHtml = (label, sub, list, openIso) => {
+    let cr = 0, ca = 0, pa = 0;
+    list.forEach(({ e }) => { cr += Number(e.credit) || 0; ca += Number(e.cash) || 0; pa += Number(e.paid) || 0; });
+    const du = ca - pa, tot = cr + ca, has = list.length > 0;
+    tCr += cr; tCa += ca; tPa += pa; tDu += du; tTo += tot;
+    const dash = v => has ? fmt(v) : '–';
+    return `
+      <tr class="sd-row ${has ? 'has' : 'none'} ${openIso && openIso === today ? 'today' : ''}" ${openIso ? `onclick="openSaleForDate('${openIso}')"` : ''}>
+        <td class="sd-d"><b>${esc(label)}</b><small>${esc(sub)}</small></td>
+        <td>${dash(cr)}</td><td>${dash(ca)}</td><td class="g">${dash(pa)}</td>
+        <td class="${has && du > 0 ? 'r' : ''}">${dash(du)}</td><td class="t">${dash(tot)}</td>
+        <td class="x">${has ? `<button aria-label="Delete this day" onclick="event.stopPropagation();deleteSaleRows([${list.map(x => x.idx).join(',')}])">✕</button>` : ''}</td>
+      </tr>`;
+  };
+  let rows = '';
+  if (range) {
+    const first = new Date(range.min + 'T00:00:00');
+    const n = Number(range.max.slice(8, 10));
+    const mon = first.toLocaleDateString('en-GB', { month: 'short' });
+    for (let d = 1; d <= n; d++) {
+      const iso = range.min.slice(0, 8) + String(d).padStart(2, '0');
+      const list = byDate[iso] || []; delete byDate[iso];
+      const wk = new Date(first.getFullYear(), first.getMonth(), d).toLocaleDateString('en-GB', { weekday: 'short' });
+      rows += rowHtml(d + ' ' + mon, wk, list, iso);
+    }
+    const rest = Object.keys(byDate).sort();
+    if (rest.length) rows += `<tr class="sd-sep"><td colspan="7">Other dates</td></tr>` + rest.map(k => rowHtml(k || 'No date', '', byDate[k], null)).join('');
+  } else {
+    rows = Object.keys(byDate).sort().map(k => rowHtml(k || 'No date', '', byDate[k], null)).join('')
+      || `<tr><td colspan="7" style="text-align:center;padding:24px;color:#94a3b8">No daily sales recorded yet.</td></tr>`;
+  }
+  document.getElementById('monthlySalesBody').innerHTML = rows;
   document.getElementById('monthlySalesFoot').innerHTML = `
-    <tr>
-      <td class="py-3 px-2 text-slate-300">TOTAL</td>
-      <td class="py-3 px-2 text-right text-white">${fmt(tCr)}</td>
-      <td class="py-3 px-2 text-right text-white">${fmt(tCa)}</td>
-      <td class="py-3 px-2 text-right text-emerald-400">${fmt(tPa)}</td>
-      <td class="py-3 px-2 text-right text-rose-400">${fmt(tDu)}</td>
-      <td class="py-3 px-2 text-right text-indigo-300">${fmt(tTo)}</td>
-      <td></td>
-    </tr>
-  `;
+    <tr><td class="sd-d">TOTAL</td><td>${fmt(tCr)}</td><td>${fmt(tCa)}</td><td class="g">${fmt(tPa)}</td><td class="${tDu > 0 ? 'r' : ''}">${fmt(tDu)}</td><td class="t">${fmt(tTo)}</td><td></td></tr>`;
 
   // Losses
   const m = computeMetrics(mData);
@@ -1842,6 +1974,18 @@ function focusLastName(listId) {
     const last = els[els.length - 1];
     if (last) { last.focus(); last.select(); }
   }, 40);
+}
+
+function openSaleForDate(iso) {
+  openQuickModal('sale');
+  document.getElementById('qSaleDate').value = iso;
+  setTimeout(() => { const c = document.getElementById('qSaleCredit'); if (c) c.focus(); }, 60);
+}
+function deleteSaleRows(idxs) {
+  const list = appData[currentMonth].monthlySales;
+  if (!confirm('Delete ' + idxs.length + (idxs.length > 1 ? ' entries' : ' entry') + ' for this day?\nEita undo kora jabe na.')) return;
+  idxs.slice().sort((a, b) => b - a).forEach(i => list.splice(i, 1));
+  saveData('Entry deleted');
 }
 
 function addLossItem() {
@@ -2055,6 +2199,9 @@ function renderCost() {
     <div class="cx-kpi"><small>Avg / day</small><b>${fmt(avg)}</b><em>${days.size} active days</em></div>
     <div class="cx-kpi"><small>Entries</small><b>${costs.length}</b><em>${costs.filter(c => c.note).length} with notes</em></div>`;
 
+  const otherRows = {};
+  costs.forEach(c => { if (costCatOf(c) === 'Other') { const t = String(c.title || '').trim(); otherRows[t] = (otherRows[t] || 0) + (Number(c.amount) || 0); } });
+  otherTitles = Object.keys(otherRows).sort((a, b) => otherRows[b] - otherRows[a]);   // largest first
   document.getElementById('costCats').innerHTML = COST_LIMIT_CATS.map((k, i) => {
     const sp = spentBy[k] || 0, lm = Number(lim[k]) || 0, left = lm - sp;
     const pct = lm > 0 ? Math.min(100, sp / lm * 100) : (sp > 0 ? 100 : 0);
@@ -2068,12 +2215,15 @@ function renderCost() {
         <div class="cx-cat-row"><b>${fmt(sp)}</b><span>${over ? 'Over by ' + fmt(-left) : fmt(left) + ' left'}</span></div>
         <div class="cx-track"><i style="width:${pct.toFixed(1)}%"></i></div>
       </div>`;
-  }).join('') + (spentBy['Other'] ? `
-      <div class="cx-cat" style="--c:${costColor('Other')}">
-        <div class="cx-cat-top"><div style="display:flex;align-items:center"><div class="cx-ico">${costIcon('Other')}</div><div class="cx-cat-name">Other</div></div></div>
-        <div class="cx-cat-row"><b>${fmt(spentBy['Other'])}</b><span style="color:#94a3b8">no limit</span></div>
-        <div class="cx-track"><i style="width:100%"></i></div>
-      </div>` : '');
+  }).join('') + `
+      <div class="cx-cat cx-other" style="--c:${costColor('Other')}">
+        <div class="cx-cat-top"><div style="display:flex;align-items:center"><div class="cx-ico">${costIcon('Other')}</div><div class="cx-cat-name">Other costs</div></div></div>
+        <div class="cx-cat-row"><b>${fmt(spentBy['Other'] || 0)}</b><span style="color:#94a3b8">no limit</span></div>
+        ${otherTitles.length ? `<div class="cx-other-list">${otherTitles.map((t, i) => `
+          <div class="cx-other-row"><input type="text" maxlength="40" value="${esc(t)}" placeholder="Unnamed (tap to name)" aria-label="Rename this cost" onchange="renameOtherCost(${i}, this.value)"><b>${fmt(otherRows[t])}</b></div>`).join('')}</div>
+          <div class="cx-hint">Tap a name to rename it – every matching entry updates.</div>`
+          : `<div class="cx-hint">Choose category “Other” when adding a cost, then give it a name (e.g. Mobile recharge).</div>`}
+      </div>`;
 
   document.getElementById('costFilters').innerHTML = ['all', ...COST_CATS].map(c => `
     <button class="cx-chip ${costFilter === c ? 'on' : ''}" onclick="setCostFilter('${c}')">${c === 'all' ? 'All' : esc(c)}</button>`).join('');
@@ -2081,7 +2231,7 @@ function renderCost() {
   const q = (document.getElementById('costSearch').value || '').toLowerCase().trim();
   const rows = costs.map((c, i) => ({ ...c, i, cat: costCatOf(c) })).filter(r =>
     (costFilter === 'all' || r.cat === costFilter) &&
-    (!q || String(r.note || '').toLowerCase().includes(q) || r.cat.toLowerCase().includes(q) || String(r.amount).includes(q)));
+    (!q || String(r.note || '').toLowerCase().includes(q) || String(r.title || '').toLowerCase().includes(q) || r.cat.toLowerCase().includes(q) || String(r.amount).includes(q)));
   const byDate = {};
   rows.forEach(r => { (byDate[r.date || ''] = byDate[r.date || ''] || []).push(r); });
   const shownTotal = rows.reduce((t, r) => t + (Number(r.amount) || 0), 0);
@@ -2098,7 +2248,7 @@ function renderCost() {
                 <div class="cx-ico">${costIcon(r.cat)}</div>
                 <div class="cx-entry-m">
                   <div class="cx-note ${r.note ? '' : 'empty'}">${r.note ? esc(r.note) : 'Tap to add a note…'}</div>
-                  <span class="cx-pill">${esc(r.cat)}</span>
+                  <span class="cx-pill">${esc(r.cat === 'Other' && r.title ? 'Other · ' + r.title : r.cat)}</span>
                 </div>
                 <div class="cx-amt">${fmt(r.amount)}</div>
               </div>`).join('')}
@@ -2125,7 +2275,12 @@ function openCostModal(idx, prefill) {
   document.getElementById('cmCat').innerHTML = COST_CATS.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join('');
   dateEl.value = c ? c.date : ((prefill && prefill.date) || defDate);
   document.getElementById('cmCat').value = c ? costCatOf(c) : ((prefill && prefill.category) || lastCostCat);
+  document.getElementById('cmTitle').value = c ? (c.title || '') : '';
+  const known = {};
+  Object.values(appData).forEach(m => (m.costs || []).forEach(x => { const t = String(x.title || '').trim(); if (t) known[t] = (known[t] || 0) + 1; }));
+  document.getElementById('cmTitleList').innerHTML = Object.keys(known).sort((a, b) => known[b] - known[a]).map(t => `<option value="${esc(t)}">`).join('');
   document.getElementById('cmAmt').value = c ? c.amount : '';
+  cmCatChanged(false);
   document.getElementById('cmNote').value = c ? c.note : '';
   document.getElementById('cmDeleteBtn').classList.toggle('hidden', !c);
   document.getElementById('cmSaveNewBtn').classList.toggle('hidden', !!c);
@@ -2138,6 +2293,20 @@ function openCostModal(idx, prefill) {
   const modal = document.getElementById('costModal');
   modal.classList.remove('hidden'); modal.classList.add('flex');
   setTimeout(() => { const a = document.getElementById('cmAmt'); if (a) a.focus(); }, 60);
+}
+function cmCatChanged(userAction) {
+  const isOther = document.getElementById('cmCat').value === 'Other';
+  document.getElementById('cmTitleWrap').classList.toggle('hidden', !isOther);
+  if (isOther && userAction) setTimeout(() => document.getElementById('cmTitle').focus(), 30);
+}
+function renameOtherCost(i, val) {
+  const old = otherTitles[i];
+  if (old === undefined) return;
+  const nv = String(val).trim().slice(0, 40);
+  ensureCost(appData[currentMonth]).costs.forEach(c => {
+    if (costCatOf(c) === 'Other' && String(c.title || '').trim() === old) c.title = nv;
+  });
+  saveData('Name updated');
 }
 function cmUseNote(i) { document.getElementById('cmNote').value = cmChipNotes[i] || ''; }
 function closeCostModal() {
@@ -2153,7 +2322,8 @@ function saveCost(addAnother) {
   const note = document.getElementById('cmNote').value.trim().slice(0, 200);
   if (!date) { showToast('Please pick a date'); return; }
   if (!(amount > 0)) { showToast('Please enter an amount'); return; }
-  const entry = { date, category, amount, note };
+  const title = category === 'Other' ? document.getElementById('cmTitle').value.trim().slice(0, 40) : '';
+  const entry = { date, category, amount, note, title };
   const isEdit = editingCostIdx !== null && mData.costs[editingCostIdx];
   if (isEdit) mData.costs[editingCostIdx] = entry; else mData.costs.push(entry);
   lastCostCat = category;
@@ -2174,9 +2344,9 @@ function deleteCost() {
 function exportCostCSV() {
   const mData = ensureCost(appData[currentMonth]);
   const rows = mData.costs.map(c => ({ ...c })).sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  let csv = 'Date,Category,Amount,Note\n';
-  rows.forEach(c => { csv += [csvCell(c.date), csvCell(c.category), Number(c.amount) || 0, csvCell(c.note)].join(',') + '\n'; });
-  csv += ['"TOTAL"', '""', rows.reduce((t, c) => t + (Number(c.amount) || 0), 0), '""'].join(',') + '\n';
+  let csv = 'Date,Category,Name,Amount,Note\n';
+  rows.forEach(c => { csv += [csvCell(c.date), csvCell(c.category), csvCell(c.title || ''), Number(c.amount) || 0, csvCell(c.note)].join(',') + '\n'; });
+  csv += ['"TOTAL"', '""', '""', rows.reduce((t, c) => t + (Number(c.amount) || 0), 0), '""'].join(',') + '\n';
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
   a.download = `Pharmasia_Cost_${currentMonth.replace(/\s+/g, '_')}.csv`;
@@ -2241,7 +2411,7 @@ function buildAllSheets() {
   const dsl = [['Month', 'Date', 'Credit', 'Cash', 'Paid', 'Cash Due', 'Total Sales']];
   const hon = [['Month', 'Pharmacy', 'Target', 'Date', 'Sales']];
   const lp = [['Month', 'Type', 'Name', 'Amount']];
-  const cst = [['Month', 'Date', 'Category', 'Amount', 'Note']];
+  const cst = [['Month', 'Date', 'Category', 'Name', 'Amount', 'Note']];
   const cb = [['Month', 'Category', 'Limit', 'Spent', 'Remaining']];
   Object.keys(appData).forEach(mk => {
     const m = ensureCost(appData[mk]);
@@ -2260,7 +2430,7 @@ function buildAllSheets() {
     });
     (m.losses || []).forEach(x => lp.push([mk, 'Loss', x.name, Number(x.amount) || 0]));
     (m.profits || []).forEach(x => lp.push([mk, 'Profit', x.name, Number(x.amount) || 0]));
-    [...m.costs].sort((a, b) => String(a.date).localeCompare(String(b.date))).forEach(c => cst.push([mk, c.date, c.category, Number(c.amount) || 0, c.note || '']));
+    [...m.costs].sort((a, b) => String(a.date).localeCompare(String(b.date))).forEach(c => cst.push([mk, c.date, c.category, c.title || '', Number(c.amount) || 0, c.note || '']));
     COST_LIMIT_CATS.forEach(k => {
       const sp = m.costs.filter(c => c.category === k).reduce((t, c) => t + (Number(c.amount) || 0), 0), lm = Number(m.costLimits[k]) || 0;
       cb.push([mk, k, lm, sp, lm - sp]);
@@ -2372,7 +2542,7 @@ function closeSettingsModal() {
 
 function exportCSV() {
   const mData = appData[currentMonth];
-  let csv = `Pharmasia Hisab - ${currentMonth}\nInvoice,Customer,Sales,Collected,Dues\n`;
+  let csv = `Monthly Cost - ${currentMonth}\nInvoice,Customer,Sales,Collected,Dues\n`;
   (mData.invoices || []).forEach(inv => {
     const col = Object.values(inv.daily || {}).reduce((a, b) => a + (Number(b) || 0), 0);
     csv += [csvCell(inv.invoice), csvCell(inv.customer), Number(inv.sales) || 0, col, (Number(inv.sales) || 0) - col].join(',') + '\n';
