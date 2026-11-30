@@ -1,10 +1,14 @@
 // Monthly Cost service worker: app shell + CDN files cached for offline use.
-const CACHE = 'pharmasia-v9';
+const CACHE = 'pharmasia-v12';
 const SHELL = ['./', './pharmasia_hisab_app.html', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const OPTIONAL = ['./tailwind.css'];                      // exists only after you run the offline CSS build
 const CDN_HOSTS = ['cdn.tailwindcss.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(async c => {
+    await c.addAll(SHELL);
+    for (const u of OPTIONAL) { try { await c.add(u); } catch (err) { /* not built yet */ } }
+  }).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

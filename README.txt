@@ -41,3 +41,22 @@ UPDATE (v9):
   - Collection sort: notun "Name (A-Z)" ar "Not collected for longest"; card e Total Bill ar Dues er jayga bodlano.
   - Back chaple "Exit app?" jiggesh kore (APK te o).
   - sw.js ager ekta update e khali hoye giyechilo - ekhon thik kora (offline cache kaj kore).
+
+UPDATE (v10): Collection e ★ Favorites - party card er star chaple oi party "Favorites" e jay; Favorites view e "Today's focus"
+  (koyta collect holo), ar ja ekhono baki shegulo age. "Clear all stars" diye sob star mushe fela jay (Undo kora jay).
+
+UPDATE (v12) - Settings (gear icon) controls everything below; each feature can be switched on/off:
+  - Theme: Dark / Light / Auto, Text size: Normal / Large / Extra.
+  - App lock (PIN 4 or 6 digits), auto-lock after leaving the app. PIN is stored on this device only (hashed).
+  - Backup reminder (every 3/7/14/30 days) + 1-tap "Share backup" (WhatsApp / Drive).
+  - Party note + "promised to pay on" date; Dashboard shows today's promises; today's collection card with pace to target.
+  - Quick-collect buttons on party cards (Full / +500 / +1,000 / +2,000), Off / Favorites / All cards.
+  - PDF: party statement (button inside the party window) and month report (Collection tab / Settings). Share on WhatsApp.
+  - Import from Excel (.xlsx): your monthly collection sheets and the Monthly_Cost.xlsx sheets.
+  - Monthly Cost: "My Amount after cost" strip (My Amount itself never changes), recurring costs, month-by-month comparison.
+  - Rates (Products %, Gavicool %, price per box) editable per month or for all months. Gavicool boxes now belong to the pharmacy.
+  - Sync: if two devices changed data you choose which one to keep; the other copy is saved in Change history.
+
+OFFLINE STYLING (optional, once):
+  Needs Node.js on a computer. Run build-css.sh (Linux/Mac) or build-css.bat (Windows) in this folder.
+  It creates tailwind.css; keep it next to the HTML. Without it the app loads Tailwind from the internet (works, needs internet).
