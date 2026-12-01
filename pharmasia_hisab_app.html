@@ -21,7 +21,7 @@
     window.loadTwCdn = function () {
       if (window.__twCdn) return; window.__twCdn = true;
       var sc = document.createElement('script');
-      sc.src = 'https://cdn.tailwindcss.com/3.4.17';
+      sc.src = 'https://cdn.tailwindcss.com';
       sc.onload = function () {
         window.tailwind.config = {
           darkMode: 'class',
@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link id="dynamicManifestLink" rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <meta name="theme-color" content="#10b981" />
@@ -405,6 +405,18 @@
     .sy-two { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
     .sy-two div { padding:9px 10px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:rgba(15,23,42,.7); font-size:11.5px; color:#94a3b8; }
     .sy-two div b { display:block; color:#fff; font-size:12.5px; margin-bottom:2px; }
+
+    /* ===== Download menu + PDF buttons ===== */
+    #downloadModal:not(.hidden) { display:flex; }
+    .dl-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .dl-tile { text-align:left; border:1px solid rgba(251,113,133,.35); background:linear-gradient(145deg,rgba(244,63,94,.12),rgba(15,23,42,.8)); border-radius:14px; padding:12px; color:#e2e8f0; cursor:pointer; }
+    .dl-tile:hover { background:linear-gradient(145deg,rgba(244,63,94,.22),rgba(15,23,42,.8)); }
+    .dl-tile b { display:flex; align-items:center; gap:7px; font-size:13.5px; color:#fff; }
+    .dl-tile b::before { content:"PDF"; font-size:9px; font-weight:800; background:#f43f5e; color:#fff; padding:2px 5px; border-radius:5px; letter-spacing:.03em; }
+    .dl-tile small { display:block; font-size:10.5px; color:#94a3b8; margin-top:5px; line-height:1.35; font-weight:500; }
+    .pdf-row { display:flex; gap:8px; flex-wrap:wrap; }
+    .pdf-row .cx-btn { gap:6px; }
+    .pdf-row .cx-btn::before { content:"PDF"; font-size:9px; font-weight:800; background:#f43f5e; color:#fff; padding:2px 5px; border-radius:5px; }
   </style>
   <script type="module">
     import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -473,8 +485,12 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
         </button>
 
-        <button onclick="openSettingsModal()" title="Backup, Export & Settings" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition active:scale-95">
+        <button onclick="openDownloadMenu()" title="Download, share &amp; import" aria-label="Download, share and import" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-emerald-300 transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        </button>
+
+        <button onclick="openSettingsModal()" title="Settings" aria-label="Settings" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </div>
@@ -486,7 +502,7 @@
   <div id="historyModal" class="ov" onclick="if(event.target===this)closeHistory()">
     <div class="ov-card">
       <h3>Change history</h3>
-      <p>Deleted something by mistake? Go back to before any recent change.</p>
+      <p>Deleted something by mistake? Go back to before any of the last 3 changes.</p>
       <div class="ov-btns" style="margin-top:14px">
         <button class="ok" onclick="undoLast()">Undo last</button>
         <button id="redoBtn" onclick="redoLast()">Redo</button>
@@ -636,9 +652,15 @@
         </div>
       </div>
 
+      <div class="pdf-row" id="pdfRow">
+        <button class="cx-btn" onclick="exportMonthReportPdf()" title="Collection / month report">Month report</button>
+        <button class="cx-btn" onclick="exportDccPdf()" title="DCC report">DCC</button>
+        <button class="cx-btn" onclick="exportSalesPdf()" title="Sales report">Sales</button>
+        <button class="cx-btn" onclick="exportCostPdf()" title="Monthly Cost report">Monthly Cost</button>
+      </div>
+
       <!-- View switch + sort -->
       <div class="dw-toolbar">
-        <button class="cx-btn" onclick="exportMonthReportPdf()" title="Whole month as a PDF report">Month report PDF</button>
         <div class="dw-seg">
           <button id="invViewParty" class="on" onclick="setInvView('party')">Parties</button>
           <button id="invViewDate" onclick="setInvView('date')">Date-wise 1–31</button>
@@ -1124,6 +1146,33 @@
     </div>
   </div>
 
+  <div id="downloadModal" class="ov hidden" onclick="if(event.target===this)closeDownloadMenu()">
+    <div class="ov-card st-card">
+      <div class="st-head"><h3>Download &amp; Import</h3><button class="st-x" onclick="closeDownloadMenu()" aria-label="Close">✕</button></div>
+      <div style="padding:6px 18px 20px">
+        <div class="st-sec"><h4>PDF reports · <span id="dlMonth"></span></h4>
+          <div class="dl-grid">
+            <button class="dl-tile" onclick="closeDownloadMenu();exportMonthReportPdf()"><b>Collection</b><small>Month report: parties, dues, collection, costs</small></button>
+            <button class="dl-tile" onclick="closeDownloadMenu();exportDccPdf()"><b>DCC</b><small>Honorarium, Gavicool boxes, loss &amp; profit, net</small></button>
+            <button class="dl-tile" onclick="closeDownloadMenu();exportSalesPdf()"><b>Sales</b><small>Day-by-day credit, cash and paid (1 to 31)</small></button>
+            <button class="dl-tile" onclick="closeDownloadMenu();exportCostPdf()"><b>Monthly Cost</b><small>Expenses with notes, budget, after cost</small></button>
+          </div>
+        </div>
+        <div class="st-sec"><h4>Backup &amp; other exports</h4>
+          <button class="st-btn green" onclick="closeDownloadMenu();shareBackup()"><span>Share backup (WhatsApp / Drive)</span><small>1 tap</small></button>
+          <button class="st-btn" onclick="exportJSON()"><span>Download backup file (JSON)</span><small>↓</small></button>
+          <button class="st-btn" onclick="exportAllXlsx()"><span>Everything as Excel (all months)</span><small>↓</small></button>
+          <button class="st-btn" onclick="exportCSV()"><span>Collection of this month (CSV)</span><small>↓</small></button>
+          <button class="st-btn" onclick="exportCostCSV()"><span>Monthly Cost of this month (CSV)</span><small>↓</small></button>
+        </div>
+        <div class="st-sec"><h4>Import</h4>
+          <button class="st-btn gold" onclick="closeDownloadMenu();document.getElementById('importXlsxFile').click()"><span>Import from Excel (.xlsx)</span><small>monthly sheets</small></button>
+          <button class="st-btn" onclick="closeDownloadMenu();document.getElementById('importJsonFile').click()"><span>Restore from backup file (JSON)</span><small>↑</small></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="syncModal" class="ov hidden">
     <div class="ov-card">
       <h3>Two devices changed your data</h3>
@@ -1495,7 +1544,7 @@ function closeSyncConflict() { document.getElementById('syncModal').classList.ad
 function reopenConflict() { if (syncConflict) { closeSettingsModal(); openSyncConflict(syncConflict.remote, syncConflict.remoteAt); } }
 function keepForUndo(label, json) {
   histStack.push({ t: Date.now(), label, data: json });
-  if (histStack.length > 30) histStack.shift();
+  while (histStack.length > HIST_MAX) histStack.shift();
   persistHistory(); refreshUndoUI();
 }
 function resolveKeepLocal() {
@@ -2893,31 +2942,56 @@ function pdfBoxes(d, items, perRow) {
   }
 }
 function pdfHeading(d, text) { d.ensure(90); pt(d.x, text, PDFC.M, d.y + 28, { s: 30, w: 800, c: PDFC.navy }); d.x.fillStyle = PDFC.gold; d.x.fillRect(PDFC.M, d.y + 40, 70, 4); d.y += 70; }
+function pdfWrapLines(x, text, maxW, size, weight, maxLines) {
+  x.font = `${weight || 500} ${size || 21}px ${PDF_FONT}`;
+  const words = String(text).split(/\s+/).filter(Boolean), lines = []; let cur = '';
+  words.forEach(w => {
+    let word = w;
+    while (x.measureText(word).width > maxW && word.length > 1) {                // very long word: split it
+      let cut = word.length; while (cut > 1 && x.measureText(word.slice(0, cut)).width > maxW) cut--;
+      if (cur) { lines.push(cur); cur = ''; }
+      lines.push(word.slice(0, cut)); word = word.slice(cut);
+    }
+    const t = cur ? cur + ' ' + word : word;
+    if (x.measureText(t).width <= maxW) cur = t; else { lines.push(cur); cur = word; }
+  });
+  if (cur) lines.push(cur);
+  if (!lines.length) lines.push('');
+  if (maxLines && lines.length > maxLines) { const k = lines.slice(0, maxLines); k[maxLines - 1] = k[maxLines - 1].replace(/.{0,2}$/, '') + '…'; return k; }
+  return lines;
+}
 function pdfTable(d, cols, rows, totals) {
-  const total = PDFC.W - 2 * PDFC.M, rh = 46;
+  const total = PDFC.W - 2 * PDFC.M, rh = 46, lineH = 28;
   const wsum = cols.reduce((t, c) => t + c.w, 0);
   const cw = cols.map(c => c.w / wsum * total);
+  const cellVal = cell => (cell && cell.t !== undefined ? cell.t : cell);
   const header = () => {
     d.x.fillStyle = PDFC.navy2; d.x.fillRect(PDFC.M, d.y, total, 50);
     let px = PDFC.M;
     cols.forEach((c, i) => { const al = c.a || 'left'; pt(d.x, c.h, al === 'right' ? px + cw[i] - 14 : px + 14, d.y + 33, { s: 19, w: 700, c: '#fff', a: al }); px += cw[i]; });
     d.y += 50;
   };
-  const drawRow = (r, zebra, bold, top) => {
-    if (zebra) { d.x.fillStyle = PDFC.zebra; d.x.fillRect(PDFC.M, d.y, total, rh); }
+  const heightOf = r => {
+    let lines = 1;
+    r.forEach((cell, i) => { if (cols[i].wrap) lines = Math.max(lines, pdfWrapLines(d.x, cellVal(cell), cw[i] - 28, 21, 500, 4).length); });
+    return Math.max(rh, lines * lineH + 18);
+  };
+  const drawRow = (r, zebra, bold, top, h) => {
+    if (zebra) { d.x.fillStyle = PDFC.zebra; d.x.fillRect(PDFC.M, d.y, total, h); }
     if (top) { d.x.fillStyle = PDFC.navy; d.x.fillRect(PDFC.M, d.y, total, 3); }
     let px = PDFC.M;
     r.forEach((cell, i) => {
-      const al = cols[i].a || 'left', col = (cell && cell.c) || PDFC.ink, val = cell && cell.t !== undefined ? cell.t : cell;
-      ptFit(d.x, val, al === 'right' ? px + cw[i] - 14 : px + 14, d.y + 31, cw[i] - 24, { s: 21, w: bold ? 800 : 500, c: col, a: al });
+      const al = cols[i].a || 'left', col = (cell && cell.c) || PDFC.ink, val = cellVal(cell);
+      if (cols[i].wrap) pdfWrapLines(d.x, val, cw[i] - 28, 21, 500, 4).forEach((ln, li) => pt(d.x, ln, px + 14, d.y + 31 + li * lineH, { s: 21, w: bold ? 800 : 500, c: col }));
+      else ptFit(d.x, val, al === 'right' ? px + cw[i] - 14 : px + 14, d.y + 31, cw[i] - 24, { s: 21, w: bold ? 800 : 500, c: col, a: al });
       px += cw[i];
     });
-    d.x.fillStyle = PDFC.line; d.x.fillRect(PDFC.M, d.y + rh - 1, total, 1);
-    d.y += rh;
+    d.x.fillStyle = PDFC.line; d.x.fillRect(PDFC.M, d.y + h - 1, total, 1);
+    d.y += h;
   };
   d.ensure(50 + rh * 2); header();
-  rows.forEach((r, i) => { if (d.y + rh > PDFC.H - 120) { d.newPage(); header(); } drawRow(r, i % 2 === 1, false, false); });
-  if (totals) { if (d.y + rh > PDFC.H - 120) { d.newPage(); header(); } drawRow(totals, false, true, true); }
+  rows.forEach((r, i) => { const h = heightOf(r); if (d.y + h > PDFC.H - 120) { d.newPage(); header(); } drawRow(r, i % 2 === 1, false, false, h); });
+  if (totals) { if (d.y + rh > PDFC.H - 120) { d.newPage(); header(); } drawRow(totals, false, true, true, rh); }
   d.y += 26;
 }
 function pdfFooters(d) {
@@ -3055,6 +3129,142 @@ async function buildMonthReportBlob() {
   pdfFooters(d);
   return canvasesToPdf(d.pages);
 }
+async function buildDccReportBlob() {
+  const m = appData[currentMonth], k = computeMetrics(m), rates = getRates(m);
+  const d = pdfDoc('DCC Report', currentMonth);
+  const hon = (m.honorarium || []).map(h => {
+    const sales = (h.entries || []).reduce((t, e) => t + (Number(e.sales) || 0), 0), tgt = Number(h.target) || 0;
+    const gav = sales * rates.gav / 100, need = gav / rates.box, sold = Number(h.boxesSold) || 0;
+    return { h, sales, tgt, gav, need, sold, due: need - sold };
+  });
+  const boxNeed = hon.reduce((t, x) => t + x.need, 0), boxSold = hon.reduce((t, x) => t + x.sold, 0);
+  pdfBoxes(d, [
+    { label: 'Honorarium sales', value: pdfMoney(k.honTotal) },
+    { label: 'Commission ' + rates.pct + '%', value: pdfMoney(k.products10Pct), color: PDFC.green, bg: '#e6f4ef' },
+    { label: 'Gavicool boxes sold / need', value: boxSold + ' / ' + boxNeed.toFixed(1), size: 32 },
+    { label: 'Total profit', value: pdfMoney(k.totalProfit), color: PDFC.green },
+    { label: 'Total loss', value: pdfMoney(k.totalLoss), color: PDFC.red, bg: '#fdeceb' },
+    { label: 'Net profit', value: pdfMoney(k.netProfit), color: k.netProfit < 0 ? PDFC.red : PDFC.green, bg: k.netProfit < 0 ? '#fdeceb' : '#e6f4ef' }
+  ], 3);
+  if (hon.length) {
+    pdfHeading(d, 'Honorarium by pharmacy');
+    pdfTable(d, [{ h: 'Pharmacy', w: 4 }, { h: 'Target', w: 2.6, a: 'right' }, { h: 'Sales', w: 2.6, a: 'right' }, { h: 'Achieved', w: 2, a: 'right' }, { h: 'Over / short', w: 2.8, a: 'right' }, { h: 'Commission', w: 2.6, a: 'right' }],
+      hon.map(x => [x.h.name, pdfMoney(x.tgt), pdfMoney(x.sales), (x.tgt > 0 ? Math.round(x.sales / x.tgt * 100) : 0) + '%', { t: pdfMoney(x.sales - x.tgt), c: x.sales - x.tgt < 0 ? PDFC.red : PDFC.green }, { t: pdfMoney(x.sales * rates.pct / 100), c: PDFC.green }]),
+      ['Total', pdfMoney(hon.reduce((t, x) => t + x.tgt, 0)), pdfMoney(k.honTotal), '', '', { t: pdfMoney(k.products10Pct), c: PDFC.green }]);
+    pdfHeading(d, 'Gavicool boxes (' + rates.gav + '% of sales · ' + pdfMoney(rates.box) + ' per box)');
+    pdfTable(d, [{ h: 'Pharmacy', w: 4 }, { h: 'Target ' + rates.gav + '%', w: 2.8, a: 'right' }, { h: 'Boxes needed', w: 2.6, a: 'right' }, { h: 'Sold', w: 1.8, a: 'right' }, { h: 'Still due', w: 2.4, a: 'right' }],
+      hon.map(x => [x.h.name, pdfMoney(x.gav), x.need.toFixed(1), String(x.sold), { t: x.due <= 0 ? 'Completed' : x.due.toFixed(1) + ' box', c: x.due <= 0 ? PDFC.green : '#9a6b00' }]),
+      ['Total', pdfMoney(hon.reduce((t, x) => t + x.gav, 0)), boxNeed.toFixed(1), String(boxSold), hon.reduce((t, x) => t + Math.max(0, x.due), 0).toFixed(1) + ' box']);
+    const ent = [];
+    hon.forEach(x => (x.h.entries || []).forEach(e => ent.push({ date: String(e.date || ''), name: x.h.name, sales: Number(e.sales) || 0 })));
+    ent.sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
+    if (ent.length) {
+      pdfHeading(d, 'Honorarium sales by date');
+      pdfTable(d, [{ h: 'Date', w: 3 }, { h: 'Pharmacy', w: 5 }, { h: 'Sales', w: 3, a: 'right' }],
+        ent.map(e => [e.date ? new Date(e.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '–', e.name, pdfMoney(e.sales)]),
+        ['Total', '', pdfMoney(ent.reduce((t, e) => t + e.sales, 0))]);
+    }
+  }
+  pdfHeading(d, 'Expense / loss');
+  const losses = m.losses || [];
+  if (losses.length) pdfTable(d, [{ h: 'Name', w: 7 }, { h: 'Amount', w: 3, a: 'right' }], losses.map(l => [l.name, { t: pdfMoney(l.amount), c: PDFC.red }]), ['Total loss', { t: pdfMoney(k.totalLoss), c: PDFC.red }]);
+  else { pt(d.x, 'No expense / loss entries.', PDFC.M, d.y + 10, { s: 23, c: PDFC.mut }); d.y += 54; }
+  pdfHeading(d, 'Profit & commission');
+  const prof = [['Products ' + rates.pct + '% (auto from honorarium)', { t: pdfMoney(k.products10Pct), c: PDFC.green }]].concat((m.profits || []).map(p => [p.name, { t: pdfMoney(p.amount), c: PDFC.green }]));
+  pdfTable(d, [{ h: 'Source', w: 7 }, { h: 'Amount', w: 3, a: 'right' }], prof, ['Total profit', { t: pdfMoney(k.totalProfit), c: PDFC.green }]);
+  d.ensure(120);
+  pt(d.x, 'Net profit = ' + pdfMoney(k.totalProfit) + ' - ' + pdfMoney(k.totalLoss) + ' = ' + pdfMoney(k.netProfit), PDFC.M, d.y + 30, { s: 30, w: 800, c: k.netProfit < 0 ? PDFC.red : PDFC.green });
+  pdfFooters(d);
+  return canvasesToPdf(d.pages);
+}
+async function buildSalesReportBlob() {
+  const m = appData[currentMonth], k = computeMetrics(m);
+  const d = pdfDoc('Sales Report', currentMonth);
+  pdfBoxes(d, [
+    { label: 'Total sales', value: pdfMoney(k.totalMonthlySales), color: PDFC.navy },
+    { label: 'Sales target', value: pdfMoney(k.target) },
+    { label: 'Achievement', value: k.achievement.toFixed(1) + '%', color: k.achievement >= 100 ? PDFC.green : PDFC.ink },
+    { label: 'Credit sales', value: pdfMoney(k.creditSales) },
+    { label: 'Cash sales', value: pdfMoney(k.cashSales) },
+    { label: 'Cash due', value: pdfMoney(k.cashDues), color: k.cashDues > 0 ? PDFC.red : PDFC.green, bg: k.cashDues > 0 ? '#fdeceb' : '#e6f4ef' }
+  ], 3);
+  pdfHeading(d, 'Day by day');
+  const byDate = {};
+  (m.monthlySales || []).forEach(e => { const key = String(e.date || ''); (byDate[key] = byDate[key] || []).push(e); });
+  const sum = list => list.reduce((a, e) => ({ cr: a.cr + (Number(e.credit) || 0), ca: a.ca + (Number(e.cash) || 0), pa: a.pa + (Number(e.paid) || 0) }), { cr: 0, ca: 0, pa: 0 });
+  const rowFor = (label, list) => {
+    if (!list || !list.length) return [label, '–', '–', '–', '–', '–'];
+    const a = sum(list), du = a.ca - a.pa;
+    return [label, pdfMoney(a.cr), pdfMoney(a.ca), { t: pdfMoney(a.pa), c: PDFC.green }, { t: pdfMoney(du), c: du > 0 ? PDFC.red : PDFC.ink }, { t: pdfMoney(a.cr + a.ca), c: PDFC.navy }];
+  };
+  const r = monthRangeISO(), rows = [];
+  if (r) {
+    const first = new Date(r.min + 'T00:00:00'), n = Number(r.max.slice(8, 10));
+    for (let day = 1; day <= n; day++) {
+      const iso = r.min.slice(0, 8) + String(day).padStart(2, '0'), wk = new Date(first.getFullYear(), first.getMonth(), day).toLocaleDateString('en-GB', { weekday: 'short' });
+      rows.push(rowFor(day + ' ' + first.toLocaleDateString('en-GB', { month: 'short' }) + ' · ' + wk, byDate[iso])); delete byDate[iso];
+    }
+  }
+  Object.keys(byDate).sort().forEach(key => rows.push(rowFor(key || 'No date', byDate[key])));
+  pdfTable(d, [{ h: 'Date', w: 3.4 }, { h: 'Credit', w: 2.6, a: 'right' }, { h: 'Cash', w: 2.6, a: 'right' }, { h: 'Cash paid', w: 2.6, a: 'right' }, { h: 'Cash due', w: 2.4, a: 'right' }, { h: 'Total', w: 2.6, a: 'right' }],
+    rows, ['Total', pdfMoney(k.creditSales), pdfMoney(k.cashSales), { t: pdfMoney(k.cashPaid), c: PDFC.green }, { t: pdfMoney(k.cashDues), c: k.cashDues > 0 ? PDFC.red : PDFC.ink }, { t: pdfMoney(k.totalMonthlySales), c: PDFC.navy }]);
+  pdfFooters(d);
+  return canvasesToPdf(d.pages);
+}
+async function buildCostReportBlob() {
+  const m = appData[currentMonth]; ensureCost(m);
+  const k = computeMetrics(m);
+  const spent = m.costs.reduce((t, c) => t + (Number(c.amount) || 0), 0);
+  const budget = COST_LIMIT_CATS.reduce((t, c) => t + (Number(m.costLimits[c]) || 0), 0), left = budget - spent;
+  const d = pdfDoc('Monthly Cost Report', currentMonth);
+  pdfBoxes(d, [
+    { label: 'Total spent', value: pdfMoney(spent), color: PDFC.red },
+    { label: 'Monthly budget', value: pdfMoney(budget) },
+    { label: left < 0 ? 'Over budget by' : 'Remaining', value: pdfMoney(Math.abs(left)), color: left < 0 ? PDFC.red : PDFC.green, bg: left < 0 ? '#fdeceb' : '#e6f4ef' },
+    { label: 'My Amount', value: pdfMoney(k.myAmount), color: k.myAmount < 0 ? PDFC.red : PDFC.navy },
+    { label: 'My Amount after cost', value: pdfMoney(k.myAmount - spent), color: (k.myAmount - spent) < 0 ? PDFC.red : PDFC.navy, size: 32 },
+    { label: 'Entries', value: m.costs.length + ' (' + m.costs.filter(c => c.note).length + ' with notes)', size: 30 }
+  ], 3);
+  pdfHeading(d, 'Budget by category');
+  const by = {}; m.costs.forEach(c => { const cat = costCatOf(c); by[cat] = (by[cat] || 0) + (Number(c.amount) || 0); });
+  const crow = COST_LIMIT_CATS.map(c => { const lm = Number(m.costLimits[c]) || 0, sp = by[c] || 0; return [c, pdfMoney(lm), pdfMoney(sp), { t: sp > lm ? 'Over ' + pdfMoney(sp - lm) : pdfMoney(lm - sp), c: sp > lm ? PDFC.red : PDFC.green }]; });
+  const other = {}; m.costs.forEach(c => { if (costCatOf(c) === 'Other') { const t = (c.title || '').trim() || 'Other'; other[t] = (other[t] || 0) + (Number(c.amount) || 0); } });
+  Object.keys(other).sort((a, b) => other[b] - other[a]).forEach(t => crow.push(['Other · ' + t, '–', pdfMoney(other[t]), '–']));
+  pdfTable(d, [{ h: 'Category', w: 5 }, { h: 'Limit', w: 3, a: 'right' }, { h: 'Spent', w: 3, a: 'right' }, { h: 'Left', w: 3, a: 'right' }], crow,
+    ['Total', pdfMoney(budget), pdfMoney(spent), { t: left < 0 ? 'Over ' + pdfMoney(-left) : pdfMoney(left), c: left < 0 ? PDFC.red : PDFC.green }]);
+  pdfHeading(d, 'Expenses and why they happened');
+  const list = m.costs.map((c, i) => ({ c, i })).sort((a, b) => String(a.c.date).localeCompare(String(b.c.date)) || a.i - b.i);
+  if (list.length) {
+    pdfTable(d, [{ h: 'Date', w: 2.3 }, { h: 'Category', w: 3.4 }, { h: 'Note / reason', w: 6, wrap: true }, { h: 'Amount', w: 2.4, a: 'right' }],
+      list.map(({ c }) => [c.date ? new Date(c.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '–',
+        costCatOf(c) === 'Other' && c.title ? 'Other · ' + c.title : costCatOf(c), c.note || '', { t: pdfMoney(c.amount), c: PDFC.red }]),
+      ['Total', '', '', { t: pdfMoney(spent), c: PDFC.red }]);
+  } else { pt(d.x, 'No costs recorded this month.', PDFC.M, d.y + 10, { s: 23, c: PDFC.mut }); d.y += 54; }
+  if ((m.costRecurring || []).length) {
+    pdfHeading(d, 'Recurring costs');
+    pdfTable(d, [{ h: 'Name', w: 5 }, { h: 'Category', w: 4 }, { h: 'Day', w: 1.5, a: 'right' }, { h: 'Amount', w: 3, a: 'right' }],
+      m.costRecurring.map(t => [t.name || t.category, t.category, String(t.day), pdfMoney(t.amount)]));
+  }
+  const months = Object.keys(appData).map(key => ({ key, dt: parseMonthKey(key) })).filter(x => x.dt).sort((a, b) => a.dt - b.dt).map(x => {
+    const mm = ensureCost(appData[x.key]);
+    return { key: x.key, spent: mm.costs.reduce((t, c) => t + (Number(c.amount) || 0), 0), budget: COST_LIMIT_CATS.reduce((t, c) => t + (Number(mm.costLimits[c]) || 0), 0) };
+  }).filter(x => x.spent > 0 || x.key === currentMonth).slice(-6);
+  if (months.length > 1) {
+    pdfHeading(d, 'Month by month');
+    pdfTable(d, [{ h: 'Month', w: 4 }, { h: 'Spent', w: 3, a: 'right' }, { h: 'Budget', w: 3, a: 'right' }, { h: 'Change', w: 3, a: 'right' }],
+      months.map((x, i) => { const prev = months[i - 1], diff = prev ? x.spent - prev.spent : null; return [x.key, pdfMoney(x.spent), pdfMoney(x.budget), diff === null ? '–' : { t: (diff > 0 ? '+' : diff < 0 ? '-' : '') + pdfMoney(Math.abs(diff)).replace('-', ''), c: diff > 0 ? PDFC.red : diff < 0 ? PDFC.green : PDFC.ink }]; }));
+  }
+  pdfFooters(d);
+  return canvasesToPdf(d.pages);
+}
+async function runPdf(label, builder, base) {
+  showToast('Preparing ' + label + '…');
+  try { await sharePdf(await builder(), base + '_' + pdfFileName(currentMonth) + '.pdf'); }
+  catch (e) { console.error(e); showToast('Could not create the PDF'); }
+}
+function exportDccPdf() { return runPdf('DCC report', buildDccReportBlob, 'DCC_Report'); }
+function exportSalesPdf() { return runPdf('Sales report', buildSalesReportBlob, 'Sales_Report'); }
+function exportCostPdf() { return runPdf('Monthly Cost report', buildCostReportBlob, 'Monthly_Cost_Report'); }
 async function exportPartyPdf() {
   const idx = editingPartyIdx;
   if (idx === null || idx === undefined || !appData[currentMonth].invoices[idx]) return;
@@ -3478,16 +3688,17 @@ function removeProfitRow(i) {
 
 // ==================== UNDO / CHANGE HISTORY ====================
 const HIST_KEY = 'pharmasia_history_v1';
+const HIST_MAX = 3;                                   // only the last 3 changes can be undone
 let histStack = [], redoStack = [], lastSnap = null, suppressHistory = false, undoTimer = null, undoAction = null;
 let activeTabId = 'dashboard';
 try {
   const h = JSON.parse(localStorage.getItem(HIST_KEY));
-  if (Array.isArray(h)) histStack = h.filter(x => x && typeof x.data === 'string').slice(-30);
+  if (Array.isArray(h)) histStack = h.filter(x => x && typeof x.data === 'string').slice(-HIST_MAX);
 } catch (e) { histStack = []; }
 lastSnap = JSON.stringify(appData);
 
 function persistHistory() {
-  for (const n of [15, 6, 2, 0]) {
+  for (const n of [HIST_MAX, 2, 1, 0]) {
     try { localStorage.setItem(HIST_KEY, JSON.stringify(n ? histStack.slice(-n) : [])); return; } catch (e) { /* try smaller */ }
   }
 }
@@ -3496,7 +3707,7 @@ function recordHistory(label) {
   if (suppressHistory || lastSnap === null) { lastSnap = cur; return false; }
   if (cur === lastSnap) return false;
   histStack.push({ t: Date.now(), label: label || 'Change', data: lastSnap });
-  if (histStack.length > 30) histStack.shift();
+  if (histStack.length > HIST_MAX) histStack.shift();
   redoStack = [];
   lastSnap = cur;
   persistHistory(); refreshUndoUI();
@@ -3540,6 +3751,7 @@ function redoLast() {
   if (!redoStack.length) { showToast('Nothing to redo'); return; }
   const e = redoStack.pop();
   histStack.push({ t: Date.now(), label: e.label, data: JSON.stringify(appData) });
+  while (histStack.length > HIST_MAX) histStack.shift();
   applySnapshot(e.data);
   persistHistory(); refreshUndoUI(); renderHistory(); hideUndoToast();
   showToast('Redone: ' + e.label);
@@ -3820,17 +4032,8 @@ function renderSettings() {
     <div class="st-sec"><h4>Backup</h4>
       ${stSwitch('backupReminder', 'Backup reminder', lastBackupText())}
       ${settings.backupReminder ? `<div class="st-row"><span>Remind me every</span>${stSelect('backupDays', [[3, '3 days'], [7, '7 days'], [14, '14 days'], [30, '30 days']], true)}</div>` : ''}
-      <button class="st-btn green" onclick="shareBackup()"><span>Share backup (WhatsApp / Drive)</span><small>1 tap</small></button>
-      <button class="st-btn" onclick="exportJSON()"><span>Download backup file (JSON)</span><small>↓</small></button>
-      <button class="st-btn" onclick="document.getElementById('importJsonFile').click()"><span>Restore from backup file</span><small>↑</small></button>
-      <button class="st-btn" onclick="openHistory()"><span>Change history / Undo</span><small>↶</small></button>
-    </div>
-
-    <div class="st-sec"><h4>Import &amp; export</h4>
-      <button class="st-btn gold" onclick="document.getElementById('importXlsxFile').click()"><span>Import from Excel (.xlsx)</span><small>your monthly sheet</small></button>
-      <button class="st-btn" onclick="exportAllXlsx()"><span>Download everything (Excel, all months)</span><small>↓</small></button>
-      <button class="st-btn" onclick="exportCSV()"><span>This month as CSV</span><small>↓</small></button>
-      <button class="st-btn" onclick="closeSettingsModal();exportMonthReportPdf()"><span>Month report (PDF)</span><small>share</small></button>
+      <button class="st-btn" onclick="openHistory()"><span>Change history / Undo<small>last 3 changes</small></span><small>↶</small></button>
+      <div class="st-note">Backups, exports, PDFs and imports are in the Download menu (the ↓ button at the top).</div>
     </div>
 
     <div class="st-sec"><h4>Features (switch on / off)</h4>
@@ -3865,6 +4068,12 @@ function openSettingsModal() {
   m.classList.remove('hidden');
 }
 function closeSettingsModal() { document.getElementById('settingsModal').classList.add('hidden'); }
+
+function openDownloadMenu() {
+  document.getElementById('dlMonth').textContent = currentMonth;
+  document.getElementById('downloadModal').classList.remove('hidden');
+}
+function closeDownloadMenu() { document.getElementById('downloadModal').classList.add('hidden'); }
 
 // ==================== BACKUP: share, reminder ====================
 function markBackup() { settings.lastBackupAt = Date.now(); saveSettings(); if (!document.getElementById('settingsModal').classList.contains('hidden')) renderSettings(); }
@@ -4128,7 +4337,7 @@ function renderAll() {
 
 // Close modals with Escape or by tapping the dark backdrop
 const MODAL_CLOSERS = { partyModal: closePartyModal, honModal: closeHonModal, quickModal: closeQuickModal,
-  newMonthModal: closeNewMonthModal, settingsModal: closeSettingsModal, cloudModal: closeCloudModal, costModal: closeCostModal };
+  newMonthModal: closeNewMonthModal, settingsModal: closeSettingsModal, cloudModal: closeCloudModal, costModal: closeCostModal, downloadModal: closeDownloadMenu };
 Object.entries(MODAL_CLOSERS).forEach(([id, fn]) => {
   const el = document.getElementById(id);
   if (el) el.addEventListener('click', ev => { if (ev.target === el) fn(); });

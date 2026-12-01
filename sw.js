@@ -1,5 +1,5 @@
 // Monthly Cost service worker: app shell + CDN files cached for offline use.
-const CACHE = 'pharmasia-v14';
+const CACHE = 'pharmasia-v15';
 const SHELL = ['./', './pharmasia_hisab_app.html', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const OPTIONAL = ['./tailwind.css'];                      // exists only after you run the offline CSS build
 const CDN_HOSTS = ['cdn.tailwindcss.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
