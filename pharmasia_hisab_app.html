@@ -417,6 +417,13 @@
     .pdf-row { display:flex; gap:8px; flex-wrap:wrap; }
     .pdf-row .cx-btn { gap:6px; }
     .pdf-row .cx-btn::before { content:"PDF"; font-size:9px; font-weight:800; background:#f43f5e; color:#fff; padding:2px 5px; border-radius:5px; }
+
+    .pdf-row { justify-content:flex-end; }
+    .cx-btn.pdf::before { content:"PDF"; font-size:9px; font-weight:800; background:#f43f5e; color:#fff; padding:2px 5px; border-radius:5px; }
+    /* smaller month box next to Sync */
+    #monthSelect { width:6.4rem; padding:0.3rem 1.35rem 0.3rem 0.5rem !important; font-size:11px !important; border-radius:0.65rem !important; text-overflow:ellipsis; }
+    #monthSelect + svg { width:0.75rem !important; height:0.75rem !important; right:0.4rem !important; }
+    @media (min-width:640px) { #monthSelect { width:7.6rem; font-size:12px !important; } }
   </style>
   <script type="module">
     import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -653,10 +660,7 @@
       </div>
 
       <div class="pdf-row" id="pdfRow">
-        <button class="cx-btn" onclick="exportMonthReportPdf()" title="Collection / month report">Month report</button>
-        <button class="cx-btn" onclick="exportDccPdf()" title="DCC report">DCC</button>
-        <button class="cx-btn" onclick="exportSalesPdf()" title="Sales report">Sales</button>
-        <button class="cx-btn" onclick="exportCostPdf()" title="Monthly Cost report">Monthly Cost</button>
+        <button class="cx-btn" onclick="exportMonthReportPdf()" title="Collection report for this month">Collection report</button>
       </div>
 
       <!-- View switch + sort -->
@@ -686,6 +690,9 @@
 
     <!-- ==================== TAB 3: HONORARIUM & GAVICOOL ==================== -->
     <section id="view-honorarium" class="hidden animate-view space-y-5">
+      <div class="pdf-row" id="pdfRowDcc">
+        <button class="cx-btn" onclick="exportDccPdf()" title="DCC report for this month">DCC report</button>
+      </div>
       
       <!-- Honorarium Cards -->
       <div class="glass-card rounded-2xl p-5">
@@ -763,6 +770,9 @@
 
     <!-- ==================== TAB 4: MONTHLY SALES & PROFIT ==================== -->
     <section id="view-sales" class="hidden animate-view space-y-5">
+      <div class="pdf-row" id="pdfRowSales">
+        <button class="cx-btn" onclick="exportSalesPdf()" title="Sales report for this month">Sales report</button>
+      </div>
       
       <!-- Daily Credit & Cash Sales Ledger -->
       <div class="glass-card rounded-2xl p-5">
@@ -799,6 +809,7 @@
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
             Download All
           </button>
+          <button class="cx-btn pdf" onclick="exportCostPdf()" title="Monthly Cost report for this month">Cost report</button>
           <button class="cx-btn" onclick="exportCostCSV()">CSV</button>
           <button class="cx-btn pri" onclick="openCostModal()">+ Add Cost</button>
         </div>
