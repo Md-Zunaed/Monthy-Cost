@@ -424,6 +424,98 @@
     #monthSelect { width:6.4rem; padding:0.3rem 1.35rem 0.3rem 0.5rem !important; font-size:11px !important; border-radius:0.65rem !important; text-overflow:ellipsis; }
     #monthSelect + svg { width:0.75rem !important; height:0.75rem !important; right:0.4rem !important; }
     @media (min-width:640px) { #monthSelect { width:7.6rem; font-size:12px !important; } }
+
+    /* ===== Monthly Closing tab ===== */
+    .mob-nav { padding-left:.3rem !important; padding-right:.3rem !important; min-width:0; }
+    .cl-edit { background:transparent; border:0; border-bottom:1px dashed rgba(148,163,184,.4); outline:0; color:inherit; font:inherit; padding:2px 0; min-width:0; width:100%; }
+    .cl-edit:focus { border-bottom-color:#34d399; }
+    .cl-edit:disabled { border-bottom-color:transparent; opacity:.9; }
+    .cl-title { font-size:20px; font-weight:800; color:#fff; letter-spacing:-.01em; max-width:15rem; }
+    .cl-sum { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .cl-stat { border-radius:16px; padding:13px 14px; border:1px solid rgba(255,255,255,.08); background:rgba(15,23,42,.8); }
+    .cl-stat label { display:block; font-size:10.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:#94a3b8; }
+    .cl-stat label .cl-edit { text-transform:uppercase; letter-spacing:.05em; font-weight:800; color:#94a3b8; font-size:10.5px; }
+    .cl-stat b { display:block; font-size:21px; font-weight:800; color:#fff; margin-top:5px; }
+    .cl-stat.my { grid-column:1 / -1; background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(15,23,42,.92) 65%); border-color:rgba(52,211,153,.4); }
+    .cl-stat.my b { font-size:32px; color:#34d399; letter-spacing:-.02em; }
+    .cl-stat.my.neg { background:linear-gradient(135deg,rgba(244,63,94,.18),rgba(15,23,42,.92) 65%); border-color:rgba(251,113,133,.4); }
+    .cl-stat.my.neg b { color:#fb7185; }
+    .cl-eq { font-size:12px; color:#cbd5e1; margin-top:10px; line-height:1.6; }
+    .cl-eq b { color:#fff; }
+    .cl-cols { display:grid; grid-template-columns:1fr; gap:16px; }
+    @media (min-width:720px) { .cl-cols { grid-template-columns:1fr 1fr; } .cl-sum { grid-template-columns:repeat(3,1fr); } }
+    .cl-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+    .cl-head .cl-edit { font-size:15px; font-weight:800; color:#fff; }
+    .cl-head span { font-size:12px; font-weight:800; color:#6ee7b7; white-space:nowrap; }
+    .cl-line { display:flex; align-items:center; gap:7px; padding:5px 0; border-bottom:1px solid rgba(51,65,85,.45); }
+    .cl-line .nm { flex:1; min-width:0; }
+    .cl-line .nm .cl-edit { font-size:13px; color:#e2e8f0; }
+    .cl-line .am { width:92px; flex:none; background:rgba(2,6,23,.7); border:1px solid rgba(148,163,184,.3); color:#fff; border-radius:9px; padding:6px 8px; font-size:12.5px; font-weight:700; text-align:right; }
+    .cl-line .am:disabled { opacity:.85; }
+    .cl-line .sg, .cl-line .rm { flex:none; width:28px; height:28px; border-radius:8px; border:1px solid rgba(148,163,184,.3); background:rgba(30,41,59,.8); color:#e2e8f0; font-weight:800; cursor:pointer; padding:0; }
+    .cl-line .sg.p { color:#6ee7b7; border-color:rgba(52,211,153,.4); } .cl-line .sg.m { color:#fda4af; border-color:rgba(251,113,133,.4); } .cl-line .sg.z { color:#94a3b8; }
+    .cl-line .rm:hover { color:#fb7185; }
+    .cl-foot { display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:8px; }
+    .cl-foot button, .cl-tools button { border:1px solid rgba(148,163,184,.3); background:rgba(30,41,59,.8); color:#e2e8f0; border-radius:10px; padding:7px 11px; font-size:11.5px; font-weight:800; cursor:pointer; }
+    .cl-foot button.add { border-color:rgba(52,211,153,.4); color:#6ee7b7; background:rgba(16,185,129,.1); }
+    .cl-tools { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .cl-note { width:100%; min-height:64px; background:rgba(2,6,23,.7); border:1px solid rgba(148,163,184,.3); color:#e2e8f0; border-radius:12px; padding:9px 11px; font-size:12.5px; resize:vertical; }
+    .cl-closed { border-radius:14px; padding:10px 14px; background:rgba(245,158,11,.12); border:1px solid rgba(251,191,36,.4); color:#fde68a; font-size:12.5px; font-weight:700; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .cl-closed button { border:1px solid rgba(251,191,36,.5); background:rgba(245,158,11,.15); color:#fcd34d; border-radius:9px; padding:6px 11px; font-size:11.5px; font-weight:800; cursor:pointer; }
+    .dl-grid .dl-tile:last-child:nth-child(odd) { grid-column:1 / -1; }
+
+    @media (max-width:719px) { .cl-sum { grid-template-columns:repeat(3,1fr); gap:8px; } .cl-stat { padding:10px 9px; } .cl-stat label, .cl-stat label .cl-edit { font-size:9px; letter-spacing:.02em; } .cl-stat b { font-size:15.5px; } .cl-stat.my b { font-size:28px; } }
+
+    /* ===== Highlight boxes (Dashboard / Collection) ===== */
+    .hl-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    .hl-grid.two { grid-template-columns:1fr; }
+    .hl-grid.sales { grid-template-columns:1fr 1fr; }
+    .hl-grid.sales .hl.total { grid-column:1 / -1; }
+    @media (min-width:640px) { .hl-grid.two { grid-template-columns:1fr 1fr; } .hl-grid.sales { grid-template-columns:repeat(3,1fr); } .hl-grid.sales .hl.total { grid-column:auto; } }
+    .hl { position:relative; overflow:hidden; border-radius:20px; padding:16px 18px; border:1px solid rgba(255,255,255,.1); box-shadow:0 12px 28px rgba(0,0,0,.28); }
+    .hl small { display:block; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:#cbd5e1; }
+    .hl b { display:block; font-size:30px; line-height:1.05; font-weight:800; color:#fff; margin-top:6px; letter-spacing:-.02em; }
+    .hl em { display:block; font-style:normal; font-size:12px; color:#cbd5e1; margin-top:6px; opacity:.85; }
+    .hl.today { background:linear-gradient(135deg,rgba(245,158,11,.30),rgba(15,23,42,.92) 70%); border-color:rgba(251,191,36,.55); }
+    .hl.today b { color:#fde68a; font-size:34px; }
+    .hl.coll { background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(15,23,42,.92) 70%); border-color:rgba(52,211,153,.5); }
+    .hl.coll b { color:#6ee7b7; font-size:34px; }
+    .hl.credit { background:linear-gradient(135deg,rgba(99,102,241,.30),rgba(15,23,42,.92) 70%); border-color:rgba(129,140,248,.5); }
+    .hl.credit b { color:#c7d2fe; font-size:25px; }
+    .hl.cash { background:linear-gradient(135deg,rgba(20,184,166,.28),rgba(15,23,42,.92) 70%); border-color:rgba(45,212,191,.5); }
+    .hl.cash b { color:#99f6e4; font-size:25px; }
+    .hl.total { background:linear-gradient(135deg,rgba(52,211,153,.34),rgba(99,102,241,.2) 55%,rgba(15,23,42,.92)); border-color:rgba(110,231,183,.65); }
+    .hl.total b { color:#fff; font-size:32px; }
+    .hl .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+    .hl .chips span { font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(2,6,23,.45); border:1px solid rgba(255,255,255,.14); color:#fef3c7; }
+    .hl .chips span i { font-style:normal; color:#fde68a; margin-left:5px; }
+    #invToday { margin-bottom:0; }
+    /* ===== Closing flow ===== */
+    .cf { border-radius:20px; border:1px solid rgba(255,255,255,.08); background:linear-gradient(145deg,rgba(30,41,59,.78),rgba(15,23,42,.9)); padding:8px 16px 16px; }
+    .cf-row { display:flex; align-items:center; gap:10px; padding:11px 0; border-bottom:1px solid rgba(51,65,85,.5); }
+    .cf-row .op { width:26px; flex:none; text-align:center; font-size:20px; font-weight:800; color:#64748b; }
+    .cf-row .op.m { color:#fda4af; } .cf-row .op.p { color:#6ee7b7; }
+    .cf-row .lb { flex:1; min-width:0; }
+    .cf-row .lb .cl-edit { font-size:14px; font-weight:700; color:#e2e8f0; }
+    .cf-row .lb small { display:block; font-size:10.5px; color:#64748b; margin-top:2px; font-weight:600; }
+    .cf-row > b { font-size:16px; font-weight:800; color:#fff; white-space:nowrap; }
+    .cf-row .am { width:112px; flex:none; background:rgba(2,6,23,.7); border:1px solid rgba(148,163,184,.3); color:#fff; border-radius:10px; padding:8px 10px; font-size:14px; font-weight:700; text-align:right; }
+    .cf-row .rm { flex:none; width:28px; height:28px; border-radius:8px; border:1px solid rgba(148,163,184,.3); background:rgba(30,41,59,.8); color:#e2e8f0; font-weight:800; cursor:pointer; padding:0; }
+    .cf-row .rm:hover { color:#fb7185; }
+    .cf-row.auto > b { color:#cbd5e1; }
+    .cf-row.sub { border-bottom:2px solid rgba(148,163,184,.35); }
+    .cf-row.sub > b { color:#a5b4fc; font-size:18px; }
+    .cf-add { padding:8px 0 2px 36px; }
+    .cf-add button { border:1px solid rgba(52,211,153,.4); background:rgba(16,185,129,.1); color:#6ee7b7; border-radius:10px; padding:7px 12px; font-size:12px; font-weight:800; cursor:pointer; }
+    .cf-my { margin-top:14px; border-radius:18px; padding:16px 18px; display:flex; align-items:center; gap:12px; background:linear-gradient(135deg,rgba(16,185,129,.30),rgba(15,23,42,.92) 70%); border:1px solid rgba(52,211,153,.6); box-shadow:0 12px 28px rgba(16,185,129,.18); }
+    .cf-my.neg { background:linear-gradient(135deg,rgba(244,63,94,.26),rgba(15,23,42,.92) 70%); border-color:rgba(251,113,133,.6); box-shadow:0 12px 28px rgba(244,63,94,.16); }
+    .cf-my .op { font-size:26px; font-weight:800; color:#6ee7b7; width:26px; text-align:center; }
+    .cf-my.neg .op { color:#fda4af; }
+    .cf-my .lb { flex:1; min-width:0; }
+    .cf-my .lb .cl-edit { font-size:15px; font-weight:800; color:#fff; }
+    .cf-my > b { font-size:32px; font-weight:800; color:#34d399; letter-spacing:-.02em; white-space:nowrap; }
+    .cf-my.neg > b { color:#fb7185; }
+    @media (max-width:520px) { .cf-row .am { width:92px; } .cf-my > b { font-size:26px; } }
   </style>
   <script type="module">
     import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -466,7 +558,8 @@
         <button onclick="switchTab('invoices')" data-tab="invoices" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Collection</button>
         <button onclick="switchTab('honorarium')" data-tab="honorarium" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">DCC</button>
         <button onclick="switchTab('sales')" data-tab="sales" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Sales</button>
-        <button onclick="switchTab('cost')" data-tab="cost" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Monthly Cost</button>
+        <button onclick="switchTab('cost')" data-tab="cost" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Only Cost</button>
+        <button onclick="switchTab('closing')" data-tab="closing" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Closing</button>
       </nav>
 
       <!-- Month Switcher & Data Menu -->
@@ -539,6 +632,9 @@
 
     <!-- ==================== TAB 1: DASHBOARD ==================== -->
     <section id="view-dashboard" class="animate-view space-y-5">
+      <div class="pdf-row" id="pdfRowDash">
+        <button class="cx-btn" onclick="exportDashboardPdf()" title="Dashboard report for this month">Dashboard report</button>
+      </div>
       <div id="dashExtras"></div>
       
       <!-- Hero Target Achievement Banner -->
@@ -574,7 +670,7 @@
       </div>
 
       <!-- 4 Core KPI Cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="kpiGrid"></div>
+      <div class="hl-grid sales" id="kpiGrid"></div>
 
       <!-- Middle Grid: Closing & My Amount + Visual Honorarium Chart -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
@@ -601,7 +697,7 @@
         <div class="lg:col-span-7 glass-card rounded-2xl p-5">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h3 class="text-sm font-bold text-white">Honorarium & Top Dues Overview</h3>
+              <h3 class="text-sm font-bold text-white">DCC Sales Overview</h3>
               <p class="text-[11px] text-slate-400">Target achievement across key pharmacies</p>
             </div>
             <button onclick="switchTab('honorarium')" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">Details →</button>
@@ -625,6 +721,7 @@
 
     <!-- ==================== TAB 2: PARTIES & COLLECTION ==================== -->
     <section id="view-invoices" class="hidden animate-view space-y-4">
+      <div id="invToday"></div>
       
       <!-- Summary Strip + Search & Filter -->
       <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
@@ -801,7 +898,7 @@
     <section id="view-cost" class="hidden animate-view cx">
       <div class="cx-bar">
         <div>
-          <div class="cx-title">Monthly Cost <span class="cx-month" id="costMonthChip"></span></div>
+          <div class="cx-title">Only Cost <span class="cx-month" id="costMonthChip"></span></div>
           <div class="cx-subt">Track every expense and note why it happened</div>
         </div>
         <div class="cx-btns">
@@ -809,7 +906,7 @@
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
             Download All
           </button>
-          <button class="cx-btn pdf" onclick="exportCostPdf()" title="Monthly Cost report for this month">Cost report</button>
+          <button class="cx-btn pdf" onclick="exportCostPdf()" title="Only Cost report for this month">Cost report</button>
           <button class="cx-btn" onclick="exportCostCSV()">CSV</button>
           <button class="cx-btn pri" onclick="openCostModal()">+ Add Cost</button>
         </div>
@@ -838,6 +935,22 @@
       </div>
     </section>
 
+    <!-- ==================== TAB 6: CLOSING ==================== -->
+    <section id="view-closing" class="hidden animate-view cx">
+      <div class="cx-bar">
+        <div>
+          <div class="cx-title"><span id="clTitleWrap"></span> <span class="cx-month" id="clMonthChip"></span></div>
+          <div class="cx-subt">Sales total, less your lines and the Collection Dues. Every name can be edited.</div>
+        </div>
+        <div class="cx-btns">
+          <button class="cx-btn pdf" onclick="exportClosingPdf()" title="Closing report for this month">Closing report</button>
+          <button class="cx-btn" onclick="exportClosingCsv()">CSV</button>
+        </div>
+      </div>
+      <div id="clClosed"></div>
+      <div class="cf" id="clFlow"></div>
+      <div class="cx-card" id="clTools"></div>
+    </section>
   </main>
 
   <!-- FLOATING ACTION BUTTON (FAB) FOR 1-TAP QUICK ENTRY -->
@@ -866,7 +979,11 @@
     </button>
     <button onclick="switchTab('cost')" data-tab="cost" class="mob-nav flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-      <span class="text-[10px] font-semibold">Cost</span>
+      <span class="text-[10px] font-semibold">Only Cost</span>
+    </button>
+    <button onclick="switchTab('closing')" data-tab="closing" class="mob-nav flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span class="text-[10px] font-semibold">Closing</span>
     </button>
   </nav>
 
@@ -1163,10 +1280,12 @@
       <div style="padding:6px 18px 20px">
         <div class="st-sec"><h4>PDF reports · <span id="dlMonth"></span></h4>
           <div class="dl-grid">
+            <button class="dl-tile" onclick="closeDownloadMenu();exportDashboardPdf()"><b>Dashboard</b><small>Sales, Total &amp; Today Collection, DCC overview</small></button>
             <button class="dl-tile" onclick="closeDownloadMenu();exportMonthReportPdf()"><b>Collection</b><small>Month report: parties, dues, collection, costs</small></button>
             <button class="dl-tile" onclick="closeDownloadMenu();exportDccPdf()"><b>DCC</b><small>Honorarium, Gavicool boxes, loss &amp; profit, net</small></button>
             <button class="dl-tile" onclick="closeDownloadMenu();exportSalesPdf()"><b>Sales</b><small>Day-by-day credit, cash and paid (1 to 31)</small></button>
-            <button class="dl-tile" onclick="closeDownloadMenu();exportCostPdf()"><b>Monthly Cost</b><small>Expenses with notes, budget, after cost</small></button>
+            <button class="dl-tile" onclick="closeDownloadMenu();exportCostPdf()"><b>Only Cost</b><small>Expenses with notes, budget, after cost</small></button>
+            <button class="dl-tile" onclick="closeDownloadMenu();exportClosingPdf()"><b>Closing</b><small>Sales total, deductions, Collection Dues, My Amount</small></button>
           </div>
         </div>
         <div class="st-sec"><h4>Backup &amp; other exports</h4>
@@ -1174,7 +1293,7 @@
           <button class="st-btn" onclick="exportJSON()"><span>Download backup file (JSON)</span><small>↓</small></button>
           <button class="st-btn" onclick="exportAllXlsx()"><span>Everything as Excel (all months)</span><small>↓</small></button>
           <button class="st-btn" onclick="exportCSV()"><span>Collection of this month (CSV)</span><small>↓</small></button>
-          <button class="st-btn" onclick="exportCostCSV()"><span>Monthly Cost of this month (CSV)</span><small>↓</small></button>
+          <button class="st-btn" onclick="exportCostCSV()"><span>Only Cost of this month (CSV)</span><small>↓</small></button>
         </div>
         <div class="st-sec"><h4>Import</h4>
           <button class="st-btn gold" onclick="closeDownloadMenu();document.getElementById('importXlsxFile').click()"><span>Import from Excel (.xlsx)</span><small>monthly sheets</small></button>
@@ -1303,6 +1422,7 @@ function normalizeBackup(raw) {
       losses: arr(m.losses).map(x => ({ name: String(x.name || ''), amount: Number(x.amount) || 0 })),
       profits: arr(m.profits).map(x => ({ name: String(x.name || ''), amount: Number(x.amount) || 0 })),
       rates: getRates(m),
+      closing: normClosing(m.closing),
       costRecurring: arr(m.costRecurring).map(t => ({ id: String(t.id || Math.random().toString(36).slice(2, 10)).slice(0, 24), category: COST_CATS.includes(t.category) ? t.category : 'Other', name: String(t.name || '').slice(0, 40), amount: Number(t.amount) || 0, day: Math.min(31, Math.max(1, Number(t.day) || 1)) })),
       recApplied: arr(m.recApplied).map(x => String(x).slice(0, 24)),
       costs: arr(m.costs).map(c => ({ date: String(c.date || ''), category: String(c.category || 'Other'), amount: Number(c.amount) || 0, note: String(c.note || '').slice(0, 200), title: String(c.title || '').slice(0, 40), rec: String(c.rec || '').slice(0, 24) })),
@@ -1726,8 +1846,9 @@ function switchTab(tabId) {
   if (fab) {
     fab.onclick = tabId === 'cost' ? () => openCostModal() : () => openQuickModal('collection');
     const fl = fab.querySelector('span'); if (fl) fl.textContent = tabId === 'cost' ? 'Add Cost' : 'Quick Entry';
+    fab.style.display = tabId === 'closing' ? 'none' : '';
   }
-  ['dashboard', 'invoices', 'honorarium', 'sales', 'cost'].forEach(id => {
+  ['dashboard', 'invoices', 'honorarium', 'sales', 'cost', 'closing'].forEach(id => {
     document.getElementById('view-' + id).classList.toggle('hidden', id !== tabId);
   });
 
@@ -1820,28 +1941,11 @@ function renderDashboard() {
     : '🎉 Target Achieved!';
   document.getElementById('heroProgressBar').style.width = Math.min(100, m.achievement) + '%';
 
-  // 4 KPI Cards
+  // Credit Sales / Cash Sales / Total Sales (highlighted boxes)
   document.getElementById('kpiGrid').innerHTML = `
-    <div class="glass-card rounded-2xl p-4">
-      <div class="text-[11px] font-semibold text-slate-400">Credit vs Cash Sales</div>
-      <div class="text-lg sm:text-xl font-extrabold text-white mt-1">${fmt(m.creditSales)}</div>
-      <div class="text-[11px] text-indigo-400 mt-1 font-medium">Cash Sales: ${fmt(m.cashSales)}</div>
-    </div>
-    <div class="glass-card rounded-2xl p-4">
-      <div class="text-[11px] font-semibold text-slate-400">Party Collected</div>
-      <div class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-1">${fmt(m.invCollected)}</div>
-      <div class="text-[11px] text-slate-400 mt-1">Out of ${fmt(m.invSales)} billed</div>
-    </div>
-    <div class="glass-card rounded-2xl p-4">
-      <div class="text-[11px] font-semibold text-slate-400">Outstanding Dues</div>
-      <div class="text-lg sm:text-xl font-extrabold text-rose-400 mt-1">${fmt(m.invDues)}</div>
-      <div class="text-[11px] text-slate-400 mt-1">Active market balance</div>
-    </div>
-    <div class="glass-card rounded-2xl p-4">
-      <div class="text-[11px] font-semibold text-slate-400">Net Profit / Loss</div>
-      <div class="text-lg sm:text-xl font-extrabold ${m.netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-1">${m.netProfit >= 0 ? '+' : ''}${fmt(m.netProfit)}</div>
-      <div class="text-[11px] text-slate-400 mt-1">Profit ${fmt(m.totalProfit)} · Loss ${fmt(m.totalLoss)}</div>
-    </div>
+    <div class="hl credit"><small>Credit Sales</small><b>${fmt(m.creditSales)}</b><em>from the Sales tab</em></div>
+    <div class="hl cash"><small>Cash Sales</small><b>${fmt(m.cashSales)}</b><em>from the Sales tab</em></div>
+    <div class="hl total"><small>Total Sales</small><b>${fmt(m.totalMonthlySales)}</b><em>Credit + Cash</em></div>
   `;
 
   // Closing Breakdown
@@ -2019,6 +2123,7 @@ function renderInvoices() {
       }).join('')
     : `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-xs text-slate-400">No parties match your filter. Click "+ Quick Entry" to add one.</div>`;
   renderInvDateWise(mData, q);
+  renderInvToday();
 }
 
 function setInvSort(v) { invSort = v; renderInvoices(); }
@@ -2900,6 +3005,127 @@ function applyImport() {
   saveData(done ? 'Imported from Excel: ' + done + (done === 1 ? ' sheet' : ' sheets') + (skipped ? ', ' + skipped + ' skipped' : '') : 'Nothing imported');
 }
 
+// ==================== CLOSING ====================
+function defaultClosing() {
+  return {
+    title: 'Closing',
+    labels: { credit: 'Total Credit Sale', cash: 'Total Cash Dues', total: 'Total', collection: 'Collection Dues', my: 'My Amount' },
+    lines: [{ name: 'Shepon', amount: 0 }, { name: 'Manager', amount: 0 }, { name: 'Others', amount: 0 }],
+    note: '', closedAt: 0
+  };
+}
+function normClosing(c) {
+  const d = defaultClosing();
+  if (!c || typeof c !== 'object') return d;
+  const str = (v, f, n) => { const t = String(v == null ? '' : v).trim().slice(0, n || 40); return t || f; };
+  const L = (c.labels && typeof c.labels === 'object') ? c.labels : {};
+  const lines = Array.isArray(c.lines) ? c.lines.slice(0, 30).map(l => ({ name: String((l && l.name) || '').slice(0, 40), amount: Number(l && l.amount) || 0 })) : null;
+  let title = str(c.title, d.title); if (title === 'Monthly Closing') title = 'Closing';
+  return {
+    title,
+    labels: { credit: str(L.credit, d.labels.credit), cash: str(L.cash, d.labels.cash), total: str(L.total, d.labels.total), collection: str(L.collection, d.labels.collection), my: str(L.my, d.labels.my) },
+    lines: lines || d.lines, note: String(c.note || '').slice(0, 400), closedAt: Number(c.closedAt) || 0
+  };
+}
+function closingTemplate(prev) {              // next month: same names, empty amounts
+  const c = normClosing(prev);
+  c.lines.forEach(l => { l.amount = 0; }); c.note = ''; c.closedAt = 0;
+  return c;
+}
+function ensureClosing(m) { if (!m.closing) m.closing = defaultClosing(); return m.closing; }
+function closingTotals(m) {
+  const c = ensureClosing(m), met = computeMetrics(m);
+  const credit = met.creditSales, cashDues = met.cashDues, total = credit + cashDues;
+  const deductions = c.lines.reduce((t, l) => t + (Number(l.amount) || 0), 0), party = met.invDues;
+  return { credit, cashDues, total, deductions, party, my: total - deductions - party, dash: met.myAmount };
+}
+function clMoney(v) { return (v < 0 ? '−' : '') + fmt(Math.abs(v)); }
+function clQuiet(fn) { fn(); suppressHistory = true; try { saveData(null); } finally { suppressHistory = false; } }   // routine typing is not an "undo" step
+function setClosingTitle(val) { const c = ensureClosing(appData[currentMonth]); clQuiet(() => { c.title = String(val).trim().slice(0, 40) || 'Closing'; }); }
+function setClosingLabel(key, val) { const c = ensureClosing(appData[currentMonth]); clQuiet(() => { c.labels[key] = String(val).trim().slice(0, 40) || defaultClosing().labels[key]; }); }
+function setClosingNote(val) { const c = ensureClosing(appData[currentMonth]); clQuiet(() => { c.note = String(val).trim().slice(0, 400); }); }
+function setClosingLine(i, field, val) {
+  const l = ensureClosing(appData[currentMonth]).lines[i]; if (!l) return;
+  clQuiet(() => { if (field === 'amount') l.amount = Number(val) || 0; else l.name = String(val).trim().slice(0, 40); });
+}
+function addClosingLine() {
+  const c = ensureClosing(appData[currentMonth]);
+  if (c.lines.length >= 30) { showToast('Maximum 30 lines'); return; }
+  c.lines.push({ name: '', amount: 0 });
+  saveData('Line added');
+  setTimeout(() => { const els = document.querySelectorAll('#clFlow .cf-row.line .lb .cl-edit'); const e = els[els.length - 1]; if (e) e.focus(); }, 40);
+}
+function removeClosingLine(i) {
+  const c = ensureClosing(appData[currentMonth]), l = c.lines[i]; if (!l) return;
+  c.lines.splice(i, 1);
+  saveData('Removed closing line: ' + (l.name || fmt(l.amount)));
+}
+function clearClosingAmounts() {
+  const c = ensureClosing(appData[currentMonth]);
+  if (!confirm('Set every line amount to 0? The names stay.\nYou can Undo it right after.')) return;
+  c.lines.forEach(l => { l.amount = 0; });
+  saveData('Removed all closing amounts');
+}
+function resetClosingLines() {
+  const c = ensureClosing(appData[currentMonth]);
+  if (!confirm('Go back to the 3 standard lines (Shepon, Manager, Others) with 0 amounts?\nYou can Undo it right after.')) return;
+  c.lines = defaultClosing().lines;
+  saveData('Reset closing lines');
+}
+function copyClosingNames() {
+  const d = defaultClosing();
+  const custom = c => c && (c.title !== d.title || Object.keys(d.labels).some(k => c.labels[k] !== d.labels[k]) || c.lines.length !== d.lines.length || c.lines.some((l, i) => l.name !== (d.lines[i] || {}).name));
+  const keys = Object.keys(appData), idx = keys.indexOf(currentMonth);
+  const prev = keys.slice(idx + 1).concat(keys.slice(0, idx)).map(k => appData[k]).find(m => m && custom(m.closing));   // nearest month whose names you changed
+  if (!prev) { showToast('No other month has changed names to copy'); return; }
+  const c = ensureClosing(appData[currentMonth]), pc = prev.closing;
+  c.title = pc.title; c.labels = { ...pc.labels }; c.lines = pc.lines.map(l => ({ name: l.name, amount: 0 }));
+  saveData('Closing names copied');
+}
+function toggleClosed() {
+  const c = ensureClosing(appData[currentMonth]);
+  if (c.closedAt) { c.closedAt = 0; saveData('Month reopened'); }
+  else { c.closedAt = Date.now(); saveData('Month closed'); }
+}
+function renderClosing() {
+  const m = appData[currentMonth]; if (!m || !document.getElementById('clFlow')) return;
+  const c = ensureClosing(m), t = closingTotals(m), lock = c.closedAt ? 'disabled' : '';
+  const ed = (val, onch, ph) => `<input class="cl-edit" type="text" maxlength="40" value="${esc(val)}" ${lock} onchange="${onch}" placeholder="${esc(ph || '')}" aria-label="${esc(ph || 'name')}">`;
+  document.getElementById('clMonthChip').textContent = currentMonth;
+  document.getElementById('clTitleWrap').innerHTML = `<input class="cl-edit cl-title" type="text" maxlength="40" value="${esc(c.title)}" ${lock} onchange="setClosingTitle(this.value)" aria-label="Page title">`;
+  document.getElementById('clClosed').innerHTML = c.closedAt
+    ? `<div class="cl-closed"><span>🔒 Closed on ${esc(new Date(c.closedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} – editing is locked</span><button onclick="toggleClosed()">Reopen</button></div>` : '';
+  document.getElementById('clFlow').innerHTML = `
+    <div class="cf-row auto"><span class="op"></span><div class="lb">${ed(c.labels.credit, "setClosingLabel('credit', this.value)", 'Label')}<small>from the Sales tab</small></div><b>${clMoney(t.credit)}</b></div>
+    <div class="cf-row auto"><span class="op p">+</span><div class="lb">${ed(c.labels.cash, "setClosingLabel('cash', this.value)", 'Label')}<small>from the Sales tab</small></div><b>${clMoney(t.cashDues)}</b></div>
+    <div class="cf-row sub"><span class="op">=</span><div class="lb">${ed(c.labels.total, "setClosingLabel('total', this.value)", 'Label')}</div><b>${clMoney(t.total)}</b></div>
+    ${c.lines.map((l, i) => `
+    <div class="cf-row line"><span class="op m">−</span><div class="lb">${ed(l.name, `setClosingLine(${i}, 'name', this.value)`, 'Line ' + (i + 1))}</div>
+      <input class="am" type="number" inputmode="numeric" value="${l.amount || ''}" ${lock} placeholder="0" onchange="setClosingLine(${i}, 'amount', this.value)" aria-label="Amount">
+      <button class="rm" ${lock} onclick="removeClosingLine(${i})" aria-label="Remove line">✕</button></div>`).join('')}
+    <div class="cf-add"><button ${lock} onclick="addClosingLine()">+ Add line</button></div>
+    <div class="cf-row auto"><span class="op m">−</span><div class="lb">${ed(c.labels.collection, "setClosingLabel('collection', this.value)", 'Label')}<small>from the Collection tab</small></div><b>${clMoney(t.party)}</b></div>
+    <div class="cf-my ${t.my < 0 ? 'neg' : ''}"><span class="op">=</span><div class="lb">${ed(c.labels.my, "setClosingLabel('my', this.value)", 'Label')}</div><b>${clMoney(t.my)}</b></div>`;
+  document.getElementById('clTools').innerHTML = `
+    <div class="cx-sec"><h3>Options</h3><span>Notes and tools</span></div>
+    <textarea class="cl-note" maxlength="400" ${lock} placeholder="Closing note (optional)" onchange="setClosingNote(this.value)" aria-label="Closing note">${esc(c.note)}</textarea>
+    <div class="cx-sub" style="font-size:11.5px;color:#94a3b8;margin-top:10px;line-height:1.5">${esc(c.labels.my)} = ${esc(c.labels.total)} − ${c.lines.length ? c.lines.map(l => esc(l.name || 'line')).join(' − ') + ' − ' : ''}${esc(c.labels.collection)}.<br>For comparison, the Dashboard “My Amount” (Party Dues − Credit − Cash Due) is <b style="color:#cbd5e1">${clMoney(t.dash)}</b>.</div>
+    <div class="cl-tools">
+      <button ${lock} onclick="copyClosingNames()">Copy names from another month</button>
+      <button ${lock} onclick="clearClosingAmounts()">Clear all amounts</button>
+      <button ${lock} onclick="resetClosingLines()">Reset lines</button>
+      <button onclick="toggleClosed()">${c.closedAt ? 'Reopen month' : 'Close this month'}</button>
+    </div>`;
+}
+function exportClosingCsv() {
+  const m = appData[currentMonth], c = ensureClosing(m), t = closingTotals(m);
+  const rows = [['Item', 'Sign', 'Amount'], [c.labels.credit, '', t.credit], [c.labels.cash, '+', t.cashDues], [c.labels.total, '=', t.total]];
+  c.lines.forEach((l, i) => rows.push([l.name || 'Line ' + (i + 1), '-', l.amount]));
+  rows.push([c.labels.collection, '-', t.party], [c.labels.my, '=', t.my]);
+  downloadBlob(new Blob(['\uFEFF' + rows.map(r => r.map(v => typeof v === 'number' ? v : csvCell(v === '+' || v === '-' || v === '=' ? (v === '+' ? 'plus' : v === '-' ? 'minus' : 'equals') : v)).join(',')).join('\n') + '\n'], { type: 'text/csv;charset=utf-8' }), 'Closing_' + pdfFileName(currentMonth) + '.csv');
+  showToast('Closing CSV downloaded');
+}
+
 // ==================== PDF: party statement + month report ====================
 const PDFC = { W: 1240, H: 1754, M: 70, navy: '#0b2545', navy2: '#173a63', teal: '#0f766e', gold: '#c9a227', goldL: '#e8c56b', ink: '#1e293b', mut: '#64748b', line: '#d6dee9', zebra: '#f4f7fb', red: '#b42318', green: '#0f766e' };
 const PDF_FONT = "'Inter','Segoe UI','Noto Sans','Noto Sans Bengali','Helvetica Neue',Arial,sans-serif";
@@ -3110,6 +3336,7 @@ async function buildMonthReportBlob() {
     { label: 'After cost', value: pdfMoney(k.myAmount - spent), color: (k.myAmount - spent) < 0 ? PDFC.red : PDFC.navy },
     { label: 'Total loss', value: pdfMoney(k.totalLoss) }
   ], 4);
+  { const tt = todayInfo(); d.ensure(50); pt(d.x, 'Today (' + tt.date + '): ' + pdfMoney(tt.amount) + (tt.parties.length ? ' from ' + tt.parties.length + (tt.parties.length === 1 ? ' party' : ' parties') : ''), PDFC.M, d.y + 6, { s: 22, w: 700, c: '#9a6b00' }); d.y += 44; }
   // honorarium + gavicool
   if ((m.honorarium || []).length) {
     pdfHeading(d, 'Honorarium & Gavicool');
@@ -3131,7 +3358,7 @@ async function buildMonthReportBlob() {
     list.map(x => [x.inv.invoice || '', x.inv.customer, pdfMoney(x.sales), { t: pdfMoney(x.col), c: PDFC.green }, { t: x.due > 0 ? pdfMoney(x.due) : 'Cleared', c: x.due > 0 ? PDFC.red : PDFC.green }, x.last ? 'day ' + x.last : '–']),
     ['', 'Total', pdfMoney(k.invSales), { t: pdfMoney(k.invCollected), c: PDFC.green }, { t: pdfMoney(k.invDues), c: PDFC.red }, '']);
   // costs
-  pdfHeading(d, 'Monthly cost');
+  pdfHeading(d, 'Only Cost');
   const by = {}; m.costs.forEach(c => { const cat = costCatOf(c); by[cat] = (by[cat] || 0) + (Number(c.amount) || 0); });
   const crow = COST_LIMIT_CATS.map(c => { const lm = Number(m.costLimits[c]) || 0, sp = by[c] || 0; return [c, pdfMoney(lm), pdfMoney(sp), { t: sp > lm ? 'Over ' + pdfMoney(sp - lm) : pdfMoney(lm - sp), c: sp > lm ? PDFC.red : PDFC.green }]; });
   const other = {}; m.costs.forEach(c => { if (costCatOf(c) === 'Other') { const t = (c.title || '').trim() || 'Other'; other[t] = (other[t] || 0) + (Number(c.amount) || 0); } });
@@ -3227,7 +3454,7 @@ async function buildCostReportBlob() {
   const k = computeMetrics(m);
   const spent = m.costs.reduce((t, c) => t + (Number(c.amount) || 0), 0);
   const budget = COST_LIMIT_CATS.reduce((t, c) => t + (Number(m.costLimits[c]) || 0), 0), left = budget - spent;
-  const d = pdfDoc('Monthly Cost Report', currentMonth);
+  const d = pdfDoc('Only Cost Report', currentMonth);
   pdfBoxes(d, [
     { label: 'Total spent', value: pdfMoney(spent), color: PDFC.red },
     { label: 'Monthly budget', value: pdfMoney(budget) },
@@ -3268,6 +3495,65 @@ async function buildCostReportBlob() {
   pdfFooters(d);
   return canvasesToPdf(d.pages);
 }
+async function buildClosingReportBlob() {
+  const m = appData[currentMonth], c = ensureClosing(m), t = closingTotals(m);
+  const d = pdfDoc(c.title, currentMonth);
+  const sg = v => (v < 0 ? '-' : '') + 'Tk ' + Math.round(Math.abs(v)).toLocaleString('en-IN');
+  pdfBoxes(d, [
+    { label: c.labels.total, value: sg(t.total), color: PDFC.navy },
+    { label: 'Deductions', value: sg(t.deductions), color: PDFC.red, bg: '#fdeceb' },
+    { label: c.labels.collection, value: sg(t.party) },
+    { label: c.labels.my, value: sg(t.my), color: t.my < 0 ? PDFC.red : PDFC.green, bg: t.my < 0 ? '#fdeceb' : '#e6f4ef' }
+  ], 2);
+  pdfHeading(d, 'How ' + c.labels.my + ' is worked out');
+  const sign = (ch, col) => ({ t: ch, c: col });
+  const rows = [
+    ['', c.labels.credit + '  (Sales tab)', sg(t.credit)],
+    [sign('+', PDFC.green), c.labels.cash + '  (Sales tab)', sg(t.cashDues)],
+    [sign('=', PDFC.navy), c.labels.total, { t: sg(t.total), c: PDFC.navy }]
+  ].concat(c.lines.map((l, i) => [sign('-', PDFC.red), l.name || 'Line ' + (i + 1), { t: sg(l.amount), c: PDFC.red }]))
+   .concat([[sign('-', PDFC.red), c.labels.collection + '  (Collection tab)', { t: sg(t.party), c: PDFC.red }]]);
+  pdfTable(d, [{ h: '', w: 1 }, { h: 'Item', w: 7 }, { h: 'Amount', w: 3.2, a: 'right' }], rows, [sign('=', PDFC.green), c.labels.my, { t: sg(t.my), c: t.my < 0 ? PDFC.red : PDFC.green }]);
+  d.ensure(80);
+  pt(d.x, 'Dashboard My Amount (Party Dues - Credit - Cash Due): ' + sg(t.dash), PDFC.M, d.y + 12, { s: 20, c: PDFC.mut }); d.y += 50;
+  if (c.note) {
+    pdfHeading(d, 'Note');
+    pdfWrapLines(d.x, c.note, PDFC.W - 2 * PDFC.M, 23, 500, 8).forEach(ln => { d.ensure(40); pt(d.x, ln, PDFC.M, d.y + 22, { s: 23, c: PDFC.ink }); d.y += 34; });
+  }
+  if (c.closedAt) { d.ensure(60); pt(d.x, 'Month closed on ' + new Date(c.closedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), PDFC.M, d.y + 30, { s: 21, w: 700, c: '#9a6b00' }); }
+  pdfFooters(d);
+  return canvasesToPdf(d.pages);
+}
+async function buildDashboardReportBlob() {
+  const m = appData[currentMonth], k = computeMetrics(m), t = todayInfo();
+  const d = pdfDoc('Dashboard', currentMonth);
+  const paid = (m.invoices || []).filter(i => Object.values(i.daily || {}).some(a => (Number(a) || 0) > 0)).length;
+  pdfBoxes(d, [
+    { label: 'Credit sales', value: pdfMoney(k.creditSales), color: '#3730a3', bg: '#eef0ff' },
+    { label: 'Cash sales', value: pdfMoney(k.cashSales), color: '#0f766e', bg: '#e3f4f1' },
+    { label: 'Total sales', value: pdfMoney(k.totalMonthlySales), color: PDFC.green, bg: '#e6f4ef' }
+  ], 3);
+  pdfBoxes(d, [
+    { label: 'Monthly sales target', value: pdfMoney(k.target) },
+    { label: 'Achievement', value: k.achievement.toFixed(1) + '%', color: k.achievement >= 100 ? PDFC.green : PDFC.ink },
+    { label: k.remainingTarget > 0 ? 'Still needed' : 'Target', value: k.remainingTarget > 0 ? pdfMoney(k.remainingTarget) : 'Achieved', color: k.remainingTarget > 0 ? PDFC.red : PDFC.green }
+  ], 3);
+  pdfBoxes(d, [
+    { label: 'Total collection (party)', value: pdfMoney(k.invCollected), color: PDFC.green, bg: '#e6f4ef' },
+    { label: 'Today collection · ' + t.date, value: pdfMoney(t.amount), color: '#9a6b00', bg: '#fff6dc' }
+  ], 2);
+  d.ensure(60);
+  pt(d.x, paid + (paid === 1 ? ' party has' : ' parties have') + ' paid this month' + (t.parties.length ? ' · today: ' + t.parties.slice(0, 5).map(x => x.n + ' ' + pdfMoney(x.a)).join(', ') : ''), PDFC.M, d.y + 8, { s: 20, c: PDFC.mut });
+  d.y += 44;
+  const hon = (m.honorarium || []).map(h => { const sales = (h.entries || []).reduce((tt, e) => tt + (Number(e.sales) || 0), 0), tg = Number(h.target) || 0; return [h.name, pdfMoney(tg), pdfMoney(sales), (tg > 0 ? Math.round(sales / tg * 100) : 0) + '%']; });
+  if (hon.length) { pdfHeading(d, 'DCC Sales Overview'); pdfTable(d, [{ h: 'Pharmacy', w: 5 }, { h: 'Target', w: 3, a: 'right' }, { h: 'Sales', w: 3, a: 'right' }, { h: 'Achieved', w: 2, a: 'right' }], hon); }
+  const top = (m.invoices || []).map(inv => { const col = Object.values(inv.daily || {}).reduce((a, b) => a + (Number(b) || 0), 0), sales = Number(inv.sales) || 0; return { inv, col, sales, due: sales - col }; }).filter(x => x.due > 0).sort((a, b) => b.due - a.due).slice(0, 10);
+  if (top.length) { pdfHeading(d, 'Top outstanding party dues'); pdfTable(d, [{ h: 'Party', w: 5 }, { h: 'Bill', w: 3, a: 'right' }, { h: 'Collected', w: 3, a: 'right' }, { h: 'Dues', w: 3, a: 'right' }], top.map(x => [x.inv.customer, pdfMoney(x.sales), { t: pdfMoney(x.col), c: PDFC.green }, { t: pdfMoney(x.due), c: PDFC.red }])); }
+  pdfFooters(d);
+  return canvasesToPdf(d.pages);
+}
+function exportDashboardPdf() { return runPdf('Dashboard report', buildDashboardReportBlob, 'Dashboard_Report'); }
+function exportClosingPdf() { return runPdf('Closing report', buildClosingReportBlob, 'Closing'); }
 async function runPdf(label, builder, base) {
   showToast('Preparing ' + label + '…');
   try { await sharePdf(await builder(), base + '_' + pdfFileName(currentMonth) + '.pdf'); }
@@ -3275,7 +3561,7 @@ async function runPdf(label, builder, base) {
 }
 function exportDccPdf() { return runPdf('DCC report', buildDccReportBlob, 'DCC_Report'); }
 function exportSalesPdf() { return runPdf('Sales report', buildSalesReportBlob, 'Sales_Report'); }
-function exportCostPdf() { return runPdf('Monthly Cost report', buildCostReportBlob, 'Monthly_Cost_Report'); }
+function exportCostPdf() { return runPdf('Only Cost report', buildCostReportBlob, 'Only_Cost_Report'); }
 async function exportPartyPdf() {
   const idx = editingPartyIdx;
   if (idx === null || idx === undefined || !appData[currentMonth].invoices[idx]) return;
@@ -3628,7 +3914,14 @@ function buildAllSheets() {
       cb.push([mk, k, lm, sp, lm - sp]);
     });
   });
-  return [['Summary', sum], ['Parties', par], ['Daily Sales', dsl], ['Honorarium', hon], ['Loss & Profit', lp], ['Monthly Cost', cst], ['Cost Budget', cb]];
+  const clo = [['Month', 'Item', 'Sign', 'Amount']];
+  Object.keys(appData).forEach(mk => {
+    const cc = ensureClosing(appData[mk]), tt = closingTotals(appData[mk]);
+    clo.push([mk, cc.labels.credit, '', tt.credit], [mk, cc.labels.cash, '+', tt.cashDues], [mk, cc.labels.total, '=', tt.total]);
+    cc.lines.forEach((l, i) => clo.push([mk, l.name || 'Line ' + (i + 1), '-', Number(l.amount) || 0]));
+    clo.push([mk, cc.labels.collection, '-', tt.party], [mk, cc.labels.my, '=', tt.my]);
+  });
+  return [['Summary', sum], ['Parties', par], ['Daily Sales', dsl], ['Honorarium', hon], ['Loss & Profit', lp], ['Only Cost', cst], ['Cost Budget', cb], ['Closing', clo]];
 }
 function exportAllXlsx() {
   try {
@@ -3876,35 +4169,55 @@ function clearPromise(idx) {
   inv.promise = ''; inv.promiseAmt = 0;
   saveData('Promise cleared: ' + inv.customer);
 }
+function todayInfo() {
+  const now = new Date(), label = now.toLocaleString('en-US', { month: 'long', year: 'numeric' }), day = now.getDate();
+  const m = appData[label];
+  const out = { has: !!m, amount: 0, parties: [], yesterday: 0, day, label, date: now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) };
+  if (!m) return out;
+  (m.invoices || []).forEach(inv => {
+    const a = Number((inv.daily || {})[day]) || 0;
+    if (a > 0) { out.amount += a; out.parties.push({ n: inv.customer, a }); }
+    if (day > 1) out.yesterday += Number((inv.daily || {})[day - 1]) || 0;
+  });
+  out.parties.sort((x, y) => y.a - x.a);
+  return out;
+}
+function renderInvToday() {
+  const el = document.getElementById('invToday');
+  if (!el) return;
+  const t = todayInfo();
+  el.innerHTML = `
+    <div class="hl today">
+      <small>Today Collection · ${esc(t.date)}</small>
+      <b>${fmt(t.amount)}</b>
+      <em>${t.has ? (t.parties.length ? 'from ' + t.parties.length + (t.parties.length === 1 ? ' party' : ' parties') : 'No collection yet today') + (t.day > 1 ? ' · yesterday ' + fmt(t.yesterday) : '') : 'Create ' + esc(t.label) + ' to record today’s collection'} · starts again from 0 every day</em>
+    </div>`;
+}
 function renderDashExtras(mData, m) {
   const el = document.getElementById('dashExtras');
   if (!el) return;
-  const day = favTodayDay();
   const invs = mData.invoices || [];
   let html = '';
-  if (settings.showToday) {
-    const payers = [];
-    let today = 0;
-    invs.forEach(inv => { const a = day ? (Number((inv.daily || {})[day]) || 0) : 0; if (a > 0) { today += a; payers.push({ n: inv.customer, a }); } });
-    payers.sort((x, y) => y.a - x.a);
-    const r = monthRangeISO();
-    const nDays = r ? Number(r.max.slice(8, 10)) : 31;
-    const daysLeft = day ? nDays - day + 1 : 0;
-    const perDay = (day && m.remainingTarget > 0 && daysLeft > 0) ? m.remainingTarget / daysLeft : 0;
-    html += `
-      <div class="td-card">
-        <div class="td-eyebrow">${day ? "Collected today" : 'Collected in ' + esc(currentMonth)}</div>
-        <div class="td-big">${fmt(day ? today : m.invCollected)}</div>
-        <div class="td-sub">${day ? (payers.length ? 'from ' + payers.length + (payers.length === 1 ? ' party' : ' parties') : 'No collection recorded yet today') : 'Open the current month to see today'}</div>
-        <div class="td-stats">
-          <div class="td-stat"><small>This month</small><b>${fmt(m.invCollected)}</b></div>
-          <div class="td-stat"><small>Dues left</small><b>${fmt(m.invDues)}</b></div>
-          <div class="td-stat"><small>${perDay ? 'Need / day' : 'Target'}</small><b>${perDay ? fmt(perDay) : (m.remainingTarget > 0 ? fmt(m.remainingTarget) + ' to go' : 'Achieved')}</b></div>
-        </div>
-        ${perDay ? `<div class="td-sub" style="margin-top:8px">${daysLeft} days left: about ${fmt(perDay)} of sales per day reaches the target.</div>` : ''}
-        ${payers.length ? `<div class="td-chips">${payers.slice(0, 6).map(x => `<span>${esc(x.n)}<b>${fmt(x.a)}</b></span>`).join('')}${payers.length > 6 ? `<span>+${payers.length - 6} more</span>` : ''}</div>` : ''}
+  const t = todayInfo();
+  const payersMonth = invs.filter(i => Object.values(i.daily || {}).some(a => (Number(a) || 0) > 0)).length;
+  const r = monthRangeISO(), dayHere = favTodayDay(), nDays = r ? Number(r.max.slice(8, 10)) : 31;
+  const daysLeft = dayHere ? nDays - dayHere + 1 : 0, perDay = (dayHere && m.remainingTarget > 0 && daysLeft > 0) ? m.remainingTarget / daysLeft : 0;
+  html += `<div class="hl-grid two">`;
+  if (settings.showToday) html += `
+      <div class="hl today">
+        <small>Today Collection · ${esc(t.date)}</small>
+        <b>${fmt(t.amount)}</b>
+        <em>${t.has ? (t.parties.length ? 'from ' + t.parties.length + (t.parties.length === 1 ? ' party' : ' parties') : 'No collection yet today') + (t.day > 1 ? ' · yesterday ' + fmt(t.yesterday) : '') : 'Create ' + esc(t.label) + ' to record today’s collection'}</em>
+        ${t.parties.length ? `<div class="chips">${t.parties.slice(0, 6).map(x => `<span>${esc(x.n)}<i>${fmt(x.a)}</i></span>`).join('')}${t.parties.length > 6 ? `<span>+${t.parties.length - 6} more</span>` : ''}</div>` : ''}
+        ${perDay ? `<em style="margin-top:8px">About ${fmt(perDay)} of sales per day for the last ${daysLeft} days reaches the target.</em>` : ''}
       </div>`;
-  }
+  html += `
+      <div class="hl coll">
+        <small>Total Collection · ${esc(currentMonth)}</small>
+        <b>${fmt(m.invCollected)}</b>
+        <em>Party collection from the Collection tab · ${payersMonth} ${payersMonth === 1 ? 'party' : 'parties'} paid</em>
+      </div>
+    </div>`;
   if (settings.showPromises) {
     const list = invs.map((inv, idx) => ({ inv, idx, pi: promiseInfo(inv) }))
       .filter(x => x.pi && (x.pi.state === 'overdue' || x.pi.state === 'today'))
@@ -4048,11 +4361,11 @@ function renderSettings() {
     </div>
 
     <div class="st-sec"><h4>Features (switch on / off)</h4>
-      ${stSwitch('showToday', "Today's collection card", 'On the Dashboard')}
+      ${stSwitch('showToday', 'Today Collection box', 'Highlighted box on the Dashboard')}
       ${stSwitch('showPromises', 'Promise reminders', 'Parties who promised to pay today or earlier')}
       <div class="st-row"><span>Quick-collect buttons<small>Full / +500 / +1,000 on party cards</small></span>${stSelect('quickCollect', [['off', 'Off'], ['fav', 'Favorites'], ['all', 'All cards']])}</div>
       ${stSwitch('recurringAuto', 'Auto-add recurring costs', 'Rent, wifi… added to the current month')}
-      ${stSwitch('showAfterCost', 'Show “after cost” amount', 'In the Monthly Cost tab (My Amount itself never changes)')}
+      ${stSwitch('showAfterCost', 'Show “after cost” amount', 'In the Only Cost tab (My Amount itself never changes)')}
     </div>
 
     <div class="st-sec"><h4>Rates for ${esc(currentMonth)}</h4>
@@ -4278,6 +4591,7 @@ function createNewMonth() {
       { name: 'Others', amount: 0 }
     ],
     rates: { ...getRates(prev) },
+    closing: closingTemplate(prev && prev.closing),
     costRecurring: JSON.parse(JSON.stringify((prev && prev.costRecurring) || [])),
     recApplied: [],
     costs: [],
@@ -4344,6 +4658,7 @@ function renderAll() {
   renderHonorarium();
   renderSalesAndProfit();
   renderCost();
+  renderClosing();
 }
 
 // Close modals with Escape or by tapping the dark backdrop
