@@ -940,7 +940,7 @@
       <div class="cx-bar">
         <div>
           <div class="cx-title"><span id="clTitleWrap"></span> <span class="cx-month" id="clMonthChip"></span></div>
-          <div class="cx-subt">Sales total, less your lines and the Collection Dues. Every name can be edited.</div>
+          <div class="cx-subt">Collection Dues, less Sales total, plus your lines. Every name can be edited.</div>
         </div>
         <div class="cx-btns">
           <button class="cx-btn pdf" onclick="exportClosingPdf()" title="Closing report for this month">Closing report</button>
@@ -3037,7 +3037,7 @@ function closingTotals(m) {
   const c = ensureClosing(m), met = computeMetrics(m);
   const credit = met.creditSales, cashDues = met.cashDues, total = credit + cashDues;
   const deductions = c.lines.reduce((t, l) => t + (Number(l.amount) || 0), 0), party = met.invDues;
-  return { credit, cashDues, total, deductions, party, my: total - deductions - party, dash: met.myAmount };
+  return { credit, cashDues, total, deductions, party, my: party - total + deductions, dash: met.myAmount };
 }
 function clMoney(v) { return (v < 0 ? '−' : '') + fmt(Math.abs(v)); }
 function clQuiet(fn) { fn(); suppressHistory = true; try { saveData(null); } finally { suppressHistory = false; } }   // routine typing is not an "undo" step
@@ -3096,20 +3096,19 @@ function renderClosing() {
   document.getElementById('clClosed').innerHTML = c.closedAt
     ? `<div class="cl-closed"><span>🔒 Closed on ${esc(new Date(c.closedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} – editing is locked</span><button onclick="toggleClosed()">Reopen</button></div>` : '';
   document.getElementById('clFlow').innerHTML = `
-    <div class="cf-row auto"><span class="op"></span><div class="lb">${ed(c.labels.credit, "setClosingLabel('credit', this.value)", 'Label')}<small>from the Sales tab</small></div><b>${clMoney(t.credit)}</b></div>
-    <div class="cf-row auto"><span class="op p">+</span><div class="lb">${ed(c.labels.cash, "setClosingLabel('cash', this.value)", 'Label')}<small>from the Sales tab</small></div><b>${clMoney(t.cashDues)}</b></div>
-    <div class="cf-row sub"><span class="op">=</span><div class="lb">${ed(c.labels.total, "setClosingLabel('total', this.value)", 'Label')}</div><b>${clMoney(t.total)}</b></div>
+    <div class="cf-row auto"><span class="op"></span><div class="lb">${ed(c.labels.collection, "setClosingLabel('collection', this.value)", 'Label')}<small>from the Collection tab</small></div><b>${clMoney(t.party)}</b></div>
+    <div class="cf-row auto"><span class="op m">−</span><div class="lb">${ed(c.labels.credit, "setClosingLabel('credit', this.value)", 'Label')}<small>from the Sales tab</small></div><b>${clMoney(t.credit)}</b></div>
+    <div class="cf-row auto"><span class="op m">−</span><div class="lb">${ed(c.labels.cash, "setClosingLabel('cash', this.value)", 'Label')}<small>from the Sales tab</small></div><b>${clMoney(t.cashDues)}</b></div>
     ${c.lines.map((l, i) => `
-    <div class="cf-row line"><span class="op m">−</span><div class="lb">${ed(l.name, `setClosingLine(${i}, 'name', this.value)`, 'Line ' + (i + 1))}</div>
+    <div class="cf-row line"><span class="op p">+</span><div class="lb">${ed(l.name, `setClosingLine(${i}, 'name', this.value)`, 'Line ' + (i + 1))}</div>
       <input class="am" type="number" inputmode="numeric" value="${l.amount || ''}" ${lock} placeholder="0" onchange="setClosingLine(${i}, 'amount', this.value)" aria-label="Amount">
       <button class="rm" ${lock} onclick="removeClosingLine(${i})" aria-label="Remove line">✕</button></div>`).join('')}
     <div class="cf-add"><button ${lock} onclick="addClosingLine()">+ Add line</button></div>
-    <div class="cf-row auto"><span class="op m">−</span><div class="lb">${ed(c.labels.collection, "setClosingLabel('collection', this.value)", 'Label')}<small>from the Collection tab</small></div><b>${clMoney(t.party)}</b></div>
     <div class="cf-my ${t.my < 0 ? 'neg' : ''}"><span class="op">=</span><div class="lb">${ed(c.labels.my, "setClosingLabel('my', this.value)", 'Label')}</div><b>${clMoney(t.my)}</b></div>`;
   document.getElementById('clTools').innerHTML = `
     <div class="cx-sec"><h3>Options</h3><span>Notes and tools</span></div>
     <textarea class="cl-note" maxlength="400" ${lock} placeholder="Closing note (optional)" onchange="setClosingNote(this.value)" aria-label="Closing note">${esc(c.note)}</textarea>
-    <div class="cx-sub" style="font-size:11.5px;color:#94a3b8;margin-top:10px;line-height:1.5">${esc(c.labels.my)} = ${esc(c.labels.total)} − ${c.lines.length ? c.lines.map(l => esc(l.name || 'line')).join(' − ') + ' − ' : ''}${esc(c.labels.collection)}.<br>For comparison, the Dashboard “My Amount” (Party Dues − Credit − Cash Due) is <b style="color:#cbd5e1">${clMoney(t.dash)}</b>.</div>
+    <div class="cx-sub" style="font-size:11.5px;color:#94a3b8;margin-top:10px;line-height:1.5">${esc(c.labels.my)} = ${esc(c.labels.collection)} − ${esc(c.labels.total)}${c.lines.length ? ' + ' + c.lines.map(l => esc(l.name || 'line')).join(' + ') : ''}.<br>For comparison, the Dashboard “My Amount” (Party Dues − Credit − Cash Due) is <b style="color:#cbd5e1">${clMoney(t.dash)}</b>.</div>
     <div class="cl-tools">
       <button ${lock} onclick="copyClosingNames()">Copy names from another month</button>
       <button ${lock} onclick="clearClosingAmounts()">Clear all amounts</button>
@@ -3119,9 +3118,9 @@ function renderClosing() {
 }
 function exportClosingCsv() {
   const m = appData[currentMonth], c = ensureClosing(m), t = closingTotals(m);
-  const rows = [['Item', 'Sign', 'Amount'], [c.labels.credit, '', t.credit], [c.labels.cash, '+', t.cashDues], [c.labels.total, '=', t.total]];
-  c.lines.forEach((l, i) => rows.push([l.name || 'Line ' + (i + 1), '-', l.amount]));
-  rows.push([c.labels.collection, '-', t.party], [c.labels.my, '=', t.my]);
+  const rows = [['Item', 'Sign', 'Amount'], [c.labels.collection, '', t.party], [c.labels.credit, '-', t.credit], [c.labels.cash, '-', t.cashDues]];
+  c.lines.forEach((l, i) => rows.push([l.name || 'Line ' + (i + 1), '+', l.amount]));
+  rows.push([c.labels.my, '=', t.my]);
   downloadBlob(new Blob(['\uFEFF' + rows.map(r => r.map(v => typeof v === 'number' ? v : csvCell(v === '+' || v === '-' || v === '=' ? (v === '+' ? 'plus' : v === '-' ? 'minus' : 'equals') : v)).join(',')).join('\n') + '\n'], { type: 'text/csv;charset=utf-8' }), 'Closing_' + pdfFileName(currentMonth) + '.csv');
   showToast('Closing CSV downloaded');
 }
@@ -3501,18 +3500,17 @@ async function buildClosingReportBlob() {
   const sg = v => (v < 0 ? '-' : '') + 'Tk ' + Math.round(Math.abs(v)).toLocaleString('en-IN');
   pdfBoxes(d, [
     { label: c.labels.total, value: sg(t.total), color: PDFC.navy },
-    { label: 'Deductions', value: sg(t.deductions), color: PDFC.red, bg: '#fdeceb' },
+    { label: 'Closing lines', value: sg(t.deductions), color: PDFC.green, bg: '#e6f4ef' },
     { label: c.labels.collection, value: sg(t.party) },
     { label: c.labels.my, value: sg(t.my), color: t.my < 0 ? PDFC.red : PDFC.green, bg: t.my < 0 ? '#fdeceb' : '#e6f4ef' }
   ], 2);
   pdfHeading(d, 'How ' + c.labels.my + ' is worked out');
   const sign = (ch, col) => ({ t: ch, c: col });
   const rows = [
-    ['', c.labels.credit + '  (Sales tab)', sg(t.credit)],
-    [sign('+', PDFC.green), c.labels.cash + '  (Sales tab)', sg(t.cashDues)],
-    [sign('=', PDFC.navy), c.labels.total, { t: sg(t.total), c: PDFC.navy }]
-  ].concat(c.lines.map((l, i) => [sign('-', PDFC.red), l.name || 'Line ' + (i + 1), { t: sg(l.amount), c: PDFC.red }]))
-   .concat([[sign('-', PDFC.red), c.labels.collection + '  (Collection tab)', { t: sg(t.party), c: PDFC.red }]]);
+    ['', c.labels.collection + '  (Collection tab)', sg(t.party)],
+    [sign('-', PDFC.red), c.labels.credit + '  (Sales tab)', sg(t.credit)],
+    [sign('-', PDFC.red), c.labels.cash + '  (Sales tab)', sg(t.cashDues)]
+  ].concat(c.lines.map((l, i) => [sign('+', PDFC.green), l.name || 'Line ' + (i + 1), { t: sg(l.amount), c: PDFC.green }]));
   pdfTable(d, [{ h: '', w: 1 }, { h: 'Item', w: 7 }, { h: 'Amount', w: 3.2, a: 'right' }], rows, [sign('=', PDFC.green), c.labels.my, { t: sg(t.my), c: t.my < 0 ? PDFC.red : PDFC.green }]);
   d.ensure(80);
   pt(d.x, 'Dashboard My Amount (Party Dues - Credit - Cash Due): ' + sg(t.dash), PDFC.M, d.y + 12, { s: 20, c: PDFC.mut }); d.y += 50;
@@ -3917,9 +3915,9 @@ function buildAllSheets() {
   const clo = [['Month', 'Item', 'Sign', 'Amount']];
   Object.keys(appData).forEach(mk => {
     const cc = ensureClosing(appData[mk]), tt = closingTotals(appData[mk]);
-    clo.push([mk, cc.labels.credit, '', tt.credit], [mk, cc.labels.cash, '+', tt.cashDues], [mk, cc.labels.total, '=', tt.total]);
-    cc.lines.forEach((l, i) => clo.push([mk, l.name || 'Line ' + (i + 1), '-', Number(l.amount) || 0]));
-    clo.push([mk, cc.labels.collection, '-', tt.party], [mk, cc.labels.my, '=', tt.my]);
+    clo.push([mk, cc.labels.collection, '', tt.party], [mk, cc.labels.credit, '-', tt.credit], [mk, cc.labels.cash, '-', tt.cashDues]);
+    cc.lines.forEach((l, i) => clo.push([mk, l.name || 'Line ' + (i + 1), '+', Number(l.amount) || 0]));
+    clo.push([mk, cc.labels.my, '=', tt.my]);
   });
   return [['Summary', sum], ['Parties', par], ['Daily Sales', dsl], ['Honorarium', hon], ['Loss & Profit', lp], ['Only Cost', cst], ['Cost Budget', cb], ['Closing', clo]];
 }
