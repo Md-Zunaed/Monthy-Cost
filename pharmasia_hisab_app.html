@@ -556,10 +556,10 @@
       <nav class="hidden md:flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
         <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-emerald-500 text-slate-950 shadow">Dashboard</button>
         <button onclick="switchTab('invoices')" data-tab="invoices" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Collection</button>
-        <button onclick="switchTab('honorarium')" data-tab="honorarium" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">DCC</button>
         <button onclick="switchTab('sales')" data-tab="sales" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Sales</button>
-        <button onclick="switchTab('cost')" data-tab="cost" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Only Cost</button>
+        <button onclick="switchTab('honorarium')" data-tab="honorarium" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">DCC</button>
         <button onclick="switchTab('closing')" data-tab="closing" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Closing</button>
+        <button onclick="switchTab('cost')" data-tab="cost" class="nav-pill px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Cost</button>
       </nav>
 
       <!-- Month Switcher & Data Menu -->
@@ -756,16 +756,14 @@
         </div>
       </div>
 
-      <div class="pdf-row" id="pdfRow">
-        <button class="cx-btn" onclick="exportMonthReportPdf()" title="Collection report for this month">Collection report</button>
-      </div>
-
       <!-- View switch + sort -->
       <div class="dw-toolbar">
         <div class="dw-seg">
           <button id="invViewParty" class="on" onclick="setInvView('party')">Parties</button>
           <button id="invViewDate" onclick="setInvView('date')">Date-wise 1–31</button>
         </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <button class="cx-btn pdf" id="pdfBtnCollection" onclick="exportMonthReportPdf()" title="Collection report for this month">Collection report</button>
         <label class="dw-sort" id="invSortWrap">Sort
           <select id="invSort" onchange="setInvSort(this.value)">
             <option value="due">Largest due first</option>
@@ -776,6 +774,7 @@
             <option value="stale">Not collected for longest</option>
           </select>
         </label>
+        </div>
       </div>
 
       <div id="favFocus"></div>
@@ -787,9 +786,6 @@
 
     <!-- ==================== TAB 3: HONORARIUM & GAVICOOL ==================== -->
     <section id="view-honorarium" class="hidden animate-view space-y-5">
-      <div class="pdf-row" id="pdfRowDcc">
-        <button class="cx-btn" onclick="exportDccPdf()" title="DCC report for this month">DCC report</button>
-      </div>
       
       <!-- Honorarium Cards -->
       <div class="glass-card rounded-2xl p-5">
@@ -798,8 +794,11 @@
             <h2 id="honTitle" class="text-base font-extrabold text-white">Business Honorarium (10% Profit Eligible)</h2>
             <p class="text-xs text-slate-400">Track pharmacy targets & add date-wise sales</p>
           </div>
-          <div class="bg-emerald-500/15 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-300">
-            <span id="honBenefitLabel">10% Benefit</span>: <span id="honTotalBenefit">৳0</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button class="cx-btn pdf" id="pdfBtnDcc" onclick="exportDccPdf()" title="DCC report for this month">DCC report</button>
+            <div class="bg-emerald-500/15 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-300">
+              <span id="honBenefitLabel">10% Benefit</span>: <span id="honTotalBenefit">৳0</span>
+            </div>
           </div>
         </div>
         <div id="honorariumCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -867,9 +866,6 @@
 
     <!-- ==================== TAB 4: MONTHLY SALES & PROFIT ==================== -->
     <section id="view-sales" class="hidden animate-view space-y-5">
-      <div class="pdf-row" id="pdfRowSales">
-        <button class="cx-btn" onclick="exportSalesPdf()" title="Sales report for this month">Sales report</button>
-      </div>
       
       <!-- Daily Credit & Cash Sales Ledger -->
       <div class="glass-card rounded-2xl p-5">
@@ -878,7 +874,10 @@
             <h2 class="text-base font-extrabold text-white">Daily Credit & Cash Sales</h2>
             <p class="text-xs text-slate-400">Date-wise 1 to 31 · tap any day to add a sale</p>
           </div>
-          <button onclick="openQuickModal('sale')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl shadow-lg shadow-emerald-500/20 transition">+ Add Daily Sale</button>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button class="cx-btn pdf" id="pdfBtnSales" onclick="exportSalesPdf()" title="Sales report for this month">Sales report</button>
+            <button onclick="openQuickModal('sale')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl shadow-lg shadow-emerald-500/20 transition">+ Add Daily Sale</button>
+          </div>
         </div>
         
         <div class="sd-wrap">
@@ -898,7 +897,7 @@
     <section id="view-cost" class="hidden animate-view cx">
       <div class="cx-bar">
         <div>
-          <div class="cx-title">Only Cost <span class="cx-month" id="costMonthChip"></span></div>
+          <div class="cx-title">Cost <span class="cx-month" id="costMonthChip"></span></div>
           <div class="cx-subt">Track every expense and note why it happened</div>
         </div>
         <div class="cx-btns">
@@ -906,7 +905,7 @@
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
             Download All
           </button>
-          <button class="cx-btn pdf" onclick="exportCostPdf()" title="Only Cost report for this month">Cost report</button>
+          <button class="cx-btn pdf" onclick="exportCostPdf()" title="Cost report for this month">Cost report</button>
           <button class="cx-btn" onclick="exportCostCSV()">CSV</button>
           <button class="cx-btn pri" onclick="openCostModal()">+ Add Cost</button>
         </div>
@@ -940,7 +939,7 @@
       <div class="cx-bar">
         <div>
           <div class="cx-title"><span id="clTitleWrap"></span> <span class="cx-month" id="clMonthChip"></span></div>
-          <div class="cx-subt">Collection Dues, less Sales total, plus your lines. Every name can be edited.</div>
+          <div class="cx-subt">Credit Sales + Cash Sales, less your lines, compared with Collection Dues. Every name can be edited.</div>
         </div>
         <div class="cx-btns">
           <button class="cx-btn pdf" onclick="exportClosingPdf()" title="Closing report for this month">Closing report</button>
@@ -969,21 +968,21 @@
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
       <span class="text-[10px] font-semibold">Collection</span>
     </button>
-    <button onclick="switchTab('honorarium')" data-tab="honorarium" class="mob-nav flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
-      <span class="text-[10px] font-semibold">DCC</span>
-    </button>
     <button onclick="switchTab('sales')" data-tab="sales" class="mob-nav flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
       <span class="text-[10px] font-semibold">Sales</span>
     </button>
-    <button onclick="switchTab('cost')" data-tab="cost" class="mob-nav flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-      <span class="text-[10px] font-semibold">Only Cost</span>
+    <button onclick="switchTab('honorarium')" data-tab="honorarium" class="mob-nav flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+      <span class="text-[10px] font-semibold">DCC</span>
     </button>
     <button onclick="switchTab('closing')" data-tab="closing" class="mob-nav flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
       <span class="text-[10px] font-semibold">Closing</span>
+    </button>
+    <button onclick="switchTab('cost')" data-tab="cost" class="mob-nav flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl text-slate-400">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+      <span class="text-[10px] font-semibold">Cost</span>
     </button>
   </nav>
 
@@ -1282,10 +1281,10 @@
           <div class="dl-grid">
             <button class="dl-tile" onclick="closeDownloadMenu();exportDashboardPdf()"><b>Dashboard</b><small>Sales, Total &amp; Today Collection, DCC overview</small></button>
             <button class="dl-tile" onclick="closeDownloadMenu();exportMonthReportPdf()"><b>Collection</b><small>Month report: parties, dues, collection, costs</small></button>
-            <button class="dl-tile" onclick="closeDownloadMenu();exportDccPdf()"><b>DCC</b><small>Honorarium, Gavicool boxes, loss &amp; profit, net</small></button>
             <button class="dl-tile" onclick="closeDownloadMenu();exportSalesPdf()"><b>Sales</b><small>Day-by-day credit, cash and paid (1 to 31)</small></button>
-            <button class="dl-tile" onclick="closeDownloadMenu();exportCostPdf()"><b>Only Cost</b><small>Expenses with notes, budget, after cost</small></button>
+            <button class="dl-tile" onclick="closeDownloadMenu();exportDccPdf()"><b>DCC</b><small>Honorarium, Gavicool boxes, loss &amp; profit, net</small></button>
             <button class="dl-tile" onclick="closeDownloadMenu();exportClosingPdf()"><b>Closing</b><small>Sales total, deductions, Collection Dues, My Amount</small></button>
+            <button class="dl-tile" onclick="closeDownloadMenu();exportCostPdf()"><b>Cost</b><small>Expenses with notes, budget, after cost</small></button>
           </div>
         </div>
         <div class="st-sec"><h4>Backup &amp; other exports</h4>
@@ -1293,7 +1292,7 @@
           <button class="st-btn" onclick="exportJSON()"><span>Download backup file (JSON)</span><small>↓</small></button>
           <button class="st-btn" onclick="exportAllXlsx()"><span>Everything as Excel (all months)</span><small>↓</small></button>
           <button class="st-btn" onclick="exportCSV()"><span>Collection of this month (CSV)</span><small>↓</small></button>
-          <button class="st-btn" onclick="exportCostCSV()"><span>Only Cost of this month (CSV)</span><small>↓</small></button>
+          <button class="st-btn" onclick="exportCostCSV()"><span>Cost of this month (CSV)</span><small>↓</small></button>
         </div>
         <div class="st-sec"><h4>Import</h4>
           <button class="st-btn gold" onclick="closeDownloadMenu();document.getElementById('importXlsxFile').click()"><span>Import from Excel (.xlsx)</span><small>monthly sheets</small></button>
@@ -3006,11 +3005,12 @@ function applyImport() {
 }
 
 // ==================== CLOSING ====================
+const CLOSING_OLD_LABELS = { credit: ['Total Credit Sale'], cash: ['Total Cash Dues'], total: ['Total'], collection: ['Collection Dues'] };
 function defaultClosing() {
   return {
     title: 'Closing',
-    labels: { credit: 'Total Credit Sale', cash: 'Total Cash Dues', total: 'Total', collection: 'Collection Dues', my: 'My Amount' },
-    lines: [{ name: 'Shepon', amount: 0 }, { name: 'Manager', amount: 0 }, { name: 'Others', amount: 0 }],
+    labels: { credit: 'Credit Sales', cash: 'Cash Sales', total: 'Total Sales', remaining: 'Remaining Dues', collection: 'Collection Dues Now', remainingAmt: 'Remaining Dues Amount', my: 'My Amount' },
+    lines: [{ name: 'Office Deposit', amount: 0 }, { name: 'Manager', amount: 0 }, { name: 'Others', amount: 0 }],
     note: '', closedAt: 0
   };
 }
@@ -3019,13 +3019,12 @@ function normClosing(c) {
   if (!c || typeof c !== 'object') return d;
   const str = (v, f, n) => { const t = String(v == null ? '' : v).trim().slice(0, n || 40); return t || f; };
   const L = (c.labels && typeof c.labels === 'object') ? c.labels : {};
-  const lines = Array.isArray(c.lines) ? c.lines.slice(0, 30).map(l => ({ name: String((l && l.name) || '').slice(0, 40), amount: Number(l && l.amount) || 0 })) : null;
+  const lab = k => { const v = str(L[k], d.labels[k]); return (CLOSING_OLD_LABELS[k] || []).includes(v) ? d.labels[k] : v; };   // earlier default names -> new ones
+  let lines = Array.isArray(c.lines) ? c.lines.slice(0, 30).map(l => ({ name: String((l && l.name) || '').slice(0, 40), amount: Number(l && l.amount) || 0 })) : null;
+  if (lines && lines.length >= 3 && lines[0].name === 'Shepon' && lines[1].name === 'Manager' && lines[2].name === 'Others') lines[0].name = 'Office Deposit';
   let title = str(c.title, d.title); if (title === 'Monthly Closing') title = 'Closing';
-  return {
-    title,
-    labels: { credit: str(L.credit, d.labels.credit), cash: str(L.cash, d.labels.cash), total: str(L.total, d.labels.total), collection: str(L.collection, d.labels.collection), my: str(L.my, d.labels.my) },
-    lines: lines || d.lines, note: String(c.note || '').slice(0, 400), closedAt: Number(c.closedAt) || 0
-  };
+  const labels = {}; Object.keys(d.labels).forEach(k => { labels[k] = lab(k); });
+  return { title, labels, lines: lines || d.lines, note: String(c.note || '').slice(0, 400), closedAt: Number(c.closedAt) || 0 };
 }
 function closingTemplate(prev) {              // next month: same names, empty amounts
   const c = normClosing(prev);
@@ -3035,9 +3034,11 @@ function closingTemplate(prev) {              // next month: same names, empty a
 function ensureClosing(m) { if (!m.closing) m.closing = defaultClosing(); return m.closing; }
 function closingTotals(m) {
   const c = ensureClosing(m), met = computeMetrics(m);
-  const credit = met.creditSales, cashDues = met.cashDues, total = credit + cashDues;
-  const deductions = c.lines.reduce((t, l) => t + (Number(l.amount) || 0), 0), party = met.invDues;
-  return { credit, cashDues, total, deductions, party, my: party - total + deductions, dash: met.myAmount };
+  const credit = met.creditSales, cash = met.cashSales, total = credit + cash;            // Sales tab: Credit Sales + Cash Sales = Total Sales
+  const deductions = c.lines.reduce((t, l) => t + (Number(l.amount) || 0), 0);
+  const remaining = total - deductions;                                                   // Remaining Dues
+  const collection = met.invDues;                                                         // Collection tab: Collection Dues Now
+  return { credit, cash, total, deductions, remaining, collection, my: collection - remaining, dash: met.myAmount };
 }
 function clMoney(v) { return (v < 0 ? '−' : '') + fmt(Math.abs(v)); }
 function clQuiet(fn) { fn(); suppressHistory = true; try { saveData(null); } finally { suppressHistory = false; } }   // routine typing is not an "undo" step
@@ -3068,7 +3069,7 @@ function clearClosingAmounts() {
 }
 function resetClosingLines() {
   const c = ensureClosing(appData[currentMonth]);
-  if (!confirm('Go back to the 3 standard lines (Shepon, Manager, Others) with 0 amounts?\nYou can Undo it right after.')) return;
+  if (!confirm('Go back to the 3 standard lines (Office Deposit, Manager, Others) with 0 amounts?\nYou can Undo it right after.')) return;
   c.lines = defaultClosing().lines;
   saveData('Reset closing lines');
 }
@@ -3091,24 +3092,28 @@ function renderClosing() {
   const m = appData[currentMonth]; if (!m || !document.getElementById('clFlow')) return;
   const c = ensureClosing(m), t = closingTotals(m), lock = c.closedAt ? 'disabled' : '';
   const ed = (val, onch, ph) => `<input class="cl-edit" type="text" maxlength="40" value="${esc(val)}" ${lock} onchange="${onch}" placeholder="${esc(ph || '')}" aria-label="${esc(ph || 'name')}">`;
+  const lbl = k => ed(c.labels[k], `setClosingLabel('${k}', this.value)`, 'Label');
   document.getElementById('clMonthChip').textContent = currentMonth;
   document.getElementById('clTitleWrap').innerHTML = `<input class="cl-edit cl-title" type="text" maxlength="40" value="${esc(c.title)}" ${lock} onchange="setClosingTitle(this.value)" aria-label="Page title">`;
   document.getElementById('clClosed').innerHTML = c.closedAt
     ? `<div class="cl-closed"><span>🔒 Closed on ${esc(new Date(c.closedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} – editing is locked</span><button onclick="toggleClosed()">Reopen</button></div>` : '';
   document.getElementById('clFlow').innerHTML = `
-    <div class="cf-row auto"><span class="op"></span><div class="lb">${ed(c.labels.collection, "setClosingLabel('collection', this.value)", 'Label')}<small>from the Collection tab</small></div><b>${clMoney(t.party)}</b></div>
-    <div class="cf-row auto"><span class="op m">−</span><div class="lb">${ed(c.labels.credit, "setClosingLabel('credit', this.value)", 'Label')}<small>from the Sales tab</small></div><b>${clMoney(t.credit)}</b></div>
-    <div class="cf-row auto"><span class="op m">−</span><div class="lb">${ed(c.labels.cash, "setClosingLabel('cash', this.value)", 'Label')}<small>from the Sales tab</small></div><b>${clMoney(t.cashDues)}</b></div>
+    <div class="cf-row auto"><span class="op"></span><div class="lb">${lbl('credit')}<small>from the Sales tab</small></div><b>${clMoney(t.credit)}</b></div>
+    <div class="cf-row auto"><span class="op p">+</span><div class="lb">${lbl('cash')}<small>from the Sales tab</small></div><b>${clMoney(t.cash)}</b></div>
+    <div class="cf-row sub"><span class="op">=</span><div class="lb">${lbl('total')}</div><b>${clMoney(t.total)}</b></div>
     ${c.lines.map((l, i) => `
-    <div class="cf-row line"><span class="op p">+</span><div class="lb">${ed(l.name, `setClosingLine(${i}, 'name', this.value)`, 'Line ' + (i + 1))}</div>
+    <div class="cf-row line"><span class="op m">−</span><div class="lb">${ed(l.name, `setClosingLine(${i}, 'name', this.value)`, 'Line ' + (i + 1))}</div>
       <input class="am" type="number" inputmode="numeric" value="${l.amount || ''}" ${lock} placeholder="0" onchange="setClosingLine(${i}, 'amount', this.value)" aria-label="Amount">
       <button class="rm" ${lock} onclick="removeClosingLine(${i})" aria-label="Remove line">✕</button></div>`).join('')}
     <div class="cf-add"><button ${lock} onclick="addClosingLine()">+ Add line</button></div>
-    <div class="cf-my ${t.my < 0 ? 'neg' : ''}"><span class="op">=</span><div class="lb">${ed(c.labels.my, "setClosingLabel('my', this.value)", 'Label')}</div><b>${clMoney(t.my)}</b></div>`;
+    <div class="cf-row sub"><span class="op">=</span><div class="lb">${lbl('remaining')}<small>${esc(c.labels.total)} less the lines above</small></div><b>${clMoney(t.remaining)}</b></div>
+    <div class="cf-row auto"><span class="op"></span><div class="lb">${lbl('collection')}<small>from the Collection tab</small></div><b>${clMoney(t.collection)}</b></div>
+    <div class="cf-row auto"><span class="op m">−</span><div class="lb">${lbl('remainingAmt')}<small>the ${esc(c.labels.remaining)} from above</small></div><b>${clMoney(t.remaining)}</b></div>
+    <div class="cf-my ${t.my < 0 ? 'neg' : ''}"><span class="op">=</span><div class="lb">${lbl('my')}</div><b>${clMoney(t.my)}</b></div>`;
   document.getElementById('clTools').innerHTML = `
     <div class="cx-sec"><h3>Options</h3><span>Notes and tools</span></div>
     <textarea class="cl-note" maxlength="400" ${lock} placeholder="Closing note (optional)" onchange="setClosingNote(this.value)" aria-label="Closing note">${esc(c.note)}</textarea>
-    <div class="cx-sub" style="font-size:11.5px;color:#94a3b8;margin-top:10px;line-height:1.5">${esc(c.labels.my)} = ${esc(c.labels.collection)} − ${esc(c.labels.total)}${c.lines.length ? ' + ' + c.lines.map(l => esc(l.name || 'line')).join(' + ') : ''}.<br>For comparison, the Dashboard “My Amount” (Party Dues − Credit − Cash Due) is <b style="color:#cbd5e1">${clMoney(t.dash)}</b>.</div>
+    <div class="cx-sub" style="font-size:11.5px;color:#94a3b8;margin-top:10px;line-height:1.5">${esc(c.labels.remaining)} = ${esc(c.labels.total)}${c.lines.length ? ' − ' + c.lines.map(l => esc(l.name || 'line')).join(' − ') : ''}.<br>${esc(c.labels.my)} = ${esc(c.labels.collection)} − ${esc(c.labels.remainingAmt)}.<br>For comparison, the Dashboard “My Amount” (Party Dues − Credit − Cash Due) is <b style="color:#cbd5e1">${clMoney(t.dash)}</b>.</div>
     <div class="cl-tools">
       <button ${lock} onclick="copyClosingNames()">Copy names from another month</button>
       <button ${lock} onclick="clearClosingAmounts()">Clear all amounts</button>
@@ -3116,12 +3121,18 @@ function renderClosing() {
       <button onclick="toggleClosed()">${c.closedAt ? 'Reopen month' : 'Close this month'}</button>
     </div>`;
 }
-function exportClosingCsv() {
+function closingRows() {
   const m = appData[currentMonth], c = ensureClosing(m), t = closingTotals(m);
-  const rows = [['Item', 'Sign', 'Amount'], [c.labels.collection, '', t.party], [c.labels.credit, '-', t.credit], [c.labels.cash, '-', t.cashDues]];
-  c.lines.forEach((l, i) => rows.push([l.name || 'Line ' + (i + 1), '+', l.amount]));
-  rows.push([c.labels.my, '=', t.my]);
-  downloadBlob(new Blob(['\uFEFF' + rows.map(r => r.map(v => typeof v === 'number' ? v : csvCell(v === '+' || v === '-' || v === '=' ? (v === '+' ? 'plus' : v === '-' ? 'minus' : 'equals') : v)).join(',')).join('\n') + '\n'], { type: 'text/csv;charset=utf-8' }), 'Closing_' + pdfFileName(currentMonth) + '.csv');
+  const rows = [[c.labels.credit, '', t.credit, 'Sales tab'], [c.labels.cash, '+', t.cash, 'Sales tab'], [c.labels.total, '=', t.total, '']];
+  c.lines.forEach((l, i) => rows.push([l.name || 'Line ' + (i + 1), '-', Number(l.amount) || 0, '']));
+  rows.push([c.labels.remaining, '=', t.remaining, ''], [c.labels.collection, '', t.collection, 'Collection tab'], [c.labels.remainingAmt, '-', t.remaining, ''], [c.labels.my, '=', t.my, '']);
+  return { c, t, rows };
+}
+function exportClosingCsv() {
+  const { rows } = closingRows();
+  const word = v => v === '+' ? 'plus' : v === '-' ? 'minus' : v === '=' ? 'equals' : v;
+  const all = [['Item', 'Sign', 'Amount', 'Source']].concat(rows);
+  downloadBlob(new Blob(['\uFEFF' + all.map(r => r.map(v => typeof v === 'number' ? v : csvCell(word(v))).join(',')).join('\n') + '\n'], { type: 'text/csv;charset=utf-8' }), 'Closing_' + pdfFileName(currentMonth) + '.csv');
   showToast('Closing CSV downloaded');
 }
 
@@ -3357,7 +3368,7 @@ async function buildMonthReportBlob() {
     list.map(x => [x.inv.invoice || '', x.inv.customer, pdfMoney(x.sales), { t: pdfMoney(x.col), c: PDFC.green }, { t: x.due > 0 ? pdfMoney(x.due) : 'Cleared', c: x.due > 0 ? PDFC.red : PDFC.green }, x.last ? 'day ' + x.last : '–']),
     ['', 'Total', pdfMoney(k.invSales), { t: pdfMoney(k.invCollected), c: PDFC.green }, { t: pdfMoney(k.invDues), c: PDFC.red }, '']);
   // costs
-  pdfHeading(d, 'Only Cost');
+  pdfHeading(d, 'Cost');
   const by = {}; m.costs.forEach(c => { const cat = costCatOf(c); by[cat] = (by[cat] || 0) + (Number(c.amount) || 0); });
   const crow = COST_LIMIT_CATS.map(c => { const lm = Number(m.costLimits[c]) || 0, sp = by[c] || 0; return [c, pdfMoney(lm), pdfMoney(sp), { t: sp > lm ? 'Over ' + pdfMoney(sp - lm) : pdfMoney(lm - sp), c: sp > lm ? PDFC.red : PDFC.green }]; });
   const other = {}; m.costs.forEach(c => { if (costCatOf(c) === 'Other') { const t = (c.title || '').trim() || 'Other'; other[t] = (other[t] || 0) + (Number(c.amount) || 0); } });
@@ -3453,7 +3464,7 @@ async function buildCostReportBlob() {
   const k = computeMetrics(m);
   const spent = m.costs.reduce((t, c) => t + (Number(c.amount) || 0), 0);
   const budget = COST_LIMIT_CATS.reduce((t, c) => t + (Number(m.costLimits[c]) || 0), 0), left = budget - spent;
-  const d = pdfDoc('Only Cost Report', currentMonth);
+  const d = pdfDoc('Cost Report', currentMonth);
   pdfBoxes(d, [
     { label: 'Total spent', value: pdfMoney(spent), color: PDFC.red },
     { label: 'Monthly budget', value: pdfMoney(budget) },
@@ -3500,17 +3511,21 @@ async function buildClosingReportBlob() {
   const sg = v => (v < 0 ? '-' : '') + 'Tk ' + Math.round(Math.abs(v)).toLocaleString('en-IN');
   pdfBoxes(d, [
     { label: c.labels.total, value: sg(t.total), color: PDFC.navy },
-    { label: 'Closing lines', value: sg(t.deductions), color: PDFC.green, bg: '#e6f4ef' },
-    { label: c.labels.collection, value: sg(t.party) },
+    { label: c.labels.remaining, value: sg(t.remaining), color: PDFC.red, bg: '#fdeceb' },
+    { label: c.labels.collection, value: sg(t.collection) },
     { label: c.labels.my, value: sg(t.my), color: t.my < 0 ? PDFC.red : PDFC.green, bg: t.my < 0 ? '#fdeceb' : '#e6f4ef' }
   ], 2);
   pdfHeading(d, 'How ' + c.labels.my + ' is worked out');
   const sign = (ch, col) => ({ t: ch, c: col });
   const rows = [
-    ['', c.labels.collection + '  (Collection tab)', sg(t.party)],
-    [sign('-', PDFC.red), c.labels.credit + '  (Sales tab)', sg(t.credit)],
-    [sign('-', PDFC.red), c.labels.cash + '  (Sales tab)', sg(t.cashDues)]
-  ].concat(c.lines.map((l, i) => [sign('+', PDFC.green), l.name || 'Line ' + (i + 1), { t: sg(l.amount), c: PDFC.green }]));
+    ['', c.labels.credit + '  (Sales tab)', sg(t.credit)],
+    [sign('+', PDFC.green), c.labels.cash + '  (Sales tab)', sg(t.cash)],
+    [sign('=', PDFC.navy), c.labels.total, { t: sg(t.total), c: PDFC.navy }]
+  ].concat(c.lines.map((l, i) => [sign('-', PDFC.red), l.name || 'Line ' + (i + 1), { t: sg(l.amount), c: PDFC.red }]))
+   .concat([
+    [sign('=', PDFC.navy), c.labels.remaining, { t: sg(t.remaining), c: PDFC.navy }],
+    ['', c.labels.collection + '  (Collection tab)', sg(t.collection)],
+    [sign('-', PDFC.red), c.labels.remainingAmt, { t: sg(t.remaining), c: PDFC.red }]]);
   pdfTable(d, [{ h: '', w: 1 }, { h: 'Item', w: 7 }, { h: 'Amount', w: 3.2, a: 'right' }], rows, [sign('=', PDFC.green), c.labels.my, { t: sg(t.my), c: t.my < 0 ? PDFC.red : PDFC.green }]);
   d.ensure(80);
   pt(d.x, 'Dashboard My Amount (Party Dues - Credit - Cash Due): ' + sg(t.dash), PDFC.M, d.y + 12, { s: 20, c: PDFC.mut }); d.y += 50;
@@ -3559,7 +3574,7 @@ async function runPdf(label, builder, base) {
 }
 function exportDccPdf() { return runPdf('DCC report', buildDccReportBlob, 'DCC_Report'); }
 function exportSalesPdf() { return runPdf('Sales report', buildSalesReportBlob, 'Sales_Report'); }
-function exportCostPdf() { return runPdf('Only Cost report', buildCostReportBlob, 'Only_Cost_Report'); }
+function exportCostPdf() { return runPdf('Cost report', buildCostReportBlob, 'Cost_Report'); }
 async function exportPartyPdf() {
   const idx = editingPartyIdx;
   if (idx === null || idx === undefined || !appData[currentMonth].invoices[idx]) return;
@@ -3912,14 +3927,12 @@ function buildAllSheets() {
       cb.push([mk, k, lm, sp, lm - sp]);
     });
   });
-  const clo = [['Month', 'Item', 'Sign', 'Amount']];
+  const clo = [['Month', 'Item', 'Sign', 'Amount', 'Source']];
   Object.keys(appData).forEach(mk => {
-    const cc = ensureClosing(appData[mk]), tt = closingTotals(appData[mk]);
-    clo.push([mk, cc.labels.collection, '', tt.party], [mk, cc.labels.credit, '-', tt.credit], [mk, cc.labels.cash, '-', tt.cashDues]);
-    cc.lines.forEach((l, i) => clo.push([mk, l.name || 'Line ' + (i + 1), '+', Number(l.amount) || 0]));
-    clo.push([mk, cc.labels.my, '=', tt.my]);
+    const keep = currentMonth; currentMonth = mk;
+    try { closingRows().rows.forEach(r => clo.push([mk, r[0], r[1], r[2], r[3]])); } finally { currentMonth = keep; }
   });
-  return [['Summary', sum], ['Parties', par], ['Daily Sales', dsl], ['Honorarium', hon], ['Loss & Profit', lp], ['Only Cost', cst], ['Cost Budget', cb], ['Closing', clo]];
+  return [['Summary', sum], ['Parties', par], ['Daily Sales', dsl], ['Honorarium', hon], ['Loss & Profit', lp], ['Cost', cst], ['Cost Budget', cb], ['Closing', clo]];
 }
 function exportAllXlsx() {
   try {
@@ -4363,7 +4376,7 @@ function renderSettings() {
       ${stSwitch('showPromises', 'Promise reminders', 'Parties who promised to pay today or earlier')}
       <div class="st-row"><span>Quick-collect buttons<small>Full / +500 / +1,000 on party cards</small></span>${stSelect('quickCollect', [['off', 'Off'], ['fav', 'Favorites'], ['all', 'All cards']])}</div>
       ${stSwitch('recurringAuto', 'Auto-add recurring costs', 'Rent, wifi… added to the current month')}
-      ${stSwitch('showAfterCost', 'Show “after cost” amount', 'In the Only Cost tab (My Amount itself never changes)')}
+      ${stSwitch('showAfterCost', 'Show “after cost” amount', 'In the Cost tab (My Amount itself never changes)')}
     </div>
 
     <div class="st-sec"><h4>Rates for ${esc(currentMonth)}</h4>
