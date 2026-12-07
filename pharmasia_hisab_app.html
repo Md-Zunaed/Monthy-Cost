@@ -312,7 +312,6 @@
     /* ===== Theme / text size / lock / settings ===== */
     html[data-theme="light"] { filter: invert(1) hue-rotate(180deg); background:#fff; }
     html[data-theme="light"] img, html[data-theme="light"] .cx-brand, html[data-theme="light"] .no-inv { filter: invert(1) hue-rotate(180deg); }
-    html[data-font="small"] { zoom: 0.88; }
     html[data-font="large"] { zoom: 1.14; }
     html[data-font="xl"] { zoom: 1.28; }
     /* Compact density – more cards on small screens */
@@ -624,36 +623,36 @@
           <span>Install App</span>
         </button>
 
-        <button id="undoBtn" onclick="undoLast()" title="Undo last change" aria-label="Undo last change" class="ud-btn off"><svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M3 10h10a6 6 0 010 12H8M3 10l5-5M3 10l5 5"/></svg><span class="hidden sm:inline">Undo</span><b id="undoBadge">0</b></button>
+        <button id="undoBtn" data-tb="undo" onclick="undoLast()" title="Undo last change" aria-label="Undo last change" class="ud-btn off"><svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M3 10h10a6 6 0 010 12H8M3 10l5-5M3 10l5 5"/></svg><span class="hidden sm:inline">Undo</span><b id="undoBadge">0</b></button>
 
-        <button onclick="openCloudModal()" title="PC & Phone Auto Sync" class="px-2.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-bold transition active:scale-95 flex items-center gap-1.5">
+        <button id="tbSyncBtn" data-tb="sync" onclick="openCloudModal()" title="PC & Phone Auto Sync" class="px-2.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-bold transition active:scale-95 flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           <span class="hidden sm:inline">Sync</span>
         </button>
 
-        <div class="relative">
+        <div class="relative" id="tbMonthWrap" data-tb="month">
           <select id="monthSelect" onchange="switchMonth(this.value)" class="appearance-none bg-slate-900 border border-slate-700/80 hover:border-emerald-500/50 text-white text-xs sm:text-sm font-semibold rounded-xl pl-3 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 cursor-pointer transition">
           </select>
           <svg class="w-4 h-4 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </div>
 
-        <button onclick="openNewMonthModal()" title="Create New Month" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-emerald-400 transition active:scale-95">
+        <button id="tbNewMonth" data-tb="newMonth" onclick="openNewMonthModal()" title="Create New Month" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-emerald-400 transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
         </button>
 
-        <button onclick="toggleArchiveCurrentMonth()" title="Archive / unarchive this month" aria-label="Archive month" id="archiveMonthBtn" class="p-2 rounded-xl bg-slate-800/90 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-500/50 text-amber-300 transition active:scale-95">
+        <button id="archiveMonthBtn" data-tb="archive" onclick="toggleArchiveCurrentMonth()" title="Archive / unarchive this month" aria-label="Archive month" class="p-2 rounded-xl bg-slate-800/90 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-500/50 text-amber-300 transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
         </button>
 
-        <button onclick="deleteCurrentMonth()" title="Delete this month" aria-label="Delete this month" class="p-2 rounded-xl bg-slate-800/90 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/50 text-rose-400 transition active:scale-95">
+        <button id="tbDeleteMonth" data-tb="deleteMonth" onclick="deleteCurrentMonth()" title="Delete this month" aria-label="Delete this month" class="p-2 rounded-xl bg-slate-800/90 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/50 text-rose-400 transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3m-7 0h8"/></svg>
         </button>
 
-        <button onclick="openDownloadMenu()" title="Download, share &amp; import" aria-label="Download, share and import" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-emerald-300 transition active:scale-95">
+        <button id="tbDownload" data-tb="download" onclick="openDownloadMenu()" title="Download, share &amp; import" aria-label="Download, share and import" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-emerald-300 transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
         </button>
 
-        <button onclick="openSettingsModal()" title="Settings" aria-label="Settings" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition active:scale-95">
+        <button id="tbSettings" onclick="openSettingsModal()" title="Settings" aria-label="Settings" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
@@ -1356,7 +1355,6 @@
         <div class="st-sec"><h4>Backup &amp; other exports</h4>
           <button class="st-btn green" onclick="closeDownloadMenu();shareBackup()"><span>Share / save to Google Drive</span><small>WhatsApp, Drive, Files</small></button>
           <button class="st-btn" onclick="closeDownloadMenu();exportJSON()"><span>Download all months (JSON)</span><small>↓ full backup</small></button>
-          <button class="st-btn" onclick="closeDownloadMenu();exportMonthJSON()"><span>Download this month only (JSON)</span><small>↓ current month · single file</small></button>
           <button class="st-btn gold" onclick="closeDownloadMenu();forceCloudBackup()"><span>Push backup to Firebase Sync</span><small>PC ↔ Phone cloud</small></button>
           <button class="st-btn" onclick="closeDownloadMenu();exportAllXlsx()"><span>Everything as Excel (all months)</span><small>↓</small></button>
           <button class="st-btn" onclick="exportCSV()"><span>Collection of this month (CSV)</span><small>↓</small></button>
@@ -2709,7 +2707,7 @@ function renderHonEntries() {
           <span class="text-slate-300 font-medium">${esc(e.date)}</span>
           <div class="flex items-center gap-2">
             <input type="number" value="${e.sales}" onchange="appData[currentMonth].honorarium[editingHonIdx].entries[${i}].sales=Number(this.value)||0" class="w-24 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-right font-bold text-emerald-400" />
-            <button onclick="deleteHonEntry(${i})" class="text-rose-400 hover:text-rose-300 font-bold px-1">✕</button>
+            <button onclick="appData[currentMonth].honorarium[editingHonIdx].entries.splice(${i},1);renderHonEntries()" class="text-rose-400 hover:text-rose-300 font-bold px-1">✕</button>
           </div>
         </div>
       `).join('')
@@ -2722,13 +2720,6 @@ function addHonEntry() {
   if (!dt || sl <= 0) return;
   appData[currentMonth].honorarium[editingHonIdx].entries.push({ date: dt, sales: sl });
   document.getElementById('hmNewSales').value = '';
-  renderHonEntries();
-}
-function deleteHonEntry(i) {
-  const h = appData[currentMonth].honorarium[editingHonIdx];
-  if (!h || !h.entries || !h.entries[i]) return;
-  if (!confirm('Delete this honorarium entry (' + (h.entries[i].date || '') + ' · ৳' + (h.entries[i].sales || 0) + ')?\nYou can Undo after you save.')) return;
-  h.entries.splice(i, 1);
   renderHonEntries();
 }
 
@@ -3381,7 +3372,6 @@ function addClosingLine() {
 }
 function removeClosingLine(i) {
   const c = ensureClosing(appData[currentMonth]), l = c.lines[i]; if (!l) return;
-  if (!confirm('Delete closing line "' + (l.name || fmt(l.amount)) + '"?\nYou can Undo it right after.')) return;
   c.lines.splice(i, 1);
   saveData('Removed closing line: ' + (l.name || fmt(l.amount)));
 }
@@ -4318,12 +4308,10 @@ function staleLabel(p) {
 }
 function removeLossRow(i) {
   const list = appData[currentMonth].losses, n = (list[i] || {}).name || 'expense';
-  if (!confirm('Delete expense "' + n + '"?\nYou can Undo it right after.')) return;
   list.splice(i, 1); saveData('Removed expense: ' + n);
 }
 function removeProfitRow(i) {
   const list = appData[currentMonth].profits, n = (list[i] || {}).name || 'profit';
-  if (!confirm('Delete profit "' + n + '"?\nYou can Undo it right after.')) return;
   list.splice(i, 1); saveData('Removed profit: ' + n);
 }
 
@@ -4633,7 +4621,18 @@ const DEFAULT_SETTINGS = {
   lockOn: false, pinHash: '', pinSalt: '', pinLen: 4, lockAfter: 60,
   backupReminder: true, backupDays: 7, lastBackupAt: 0, lastPromptAt: 0, installedAt: 0,
   syncWarn: true, showToday: true, showPromises: true, quickCollect: 'fav', recurringAuto: true, showAfterCost: true,
-  showArchived: false
+  showArchived: false,
+  // Top bar / screen visibility (true = show)
+  showUndo: true,
+  showSyncBtn: true,
+  showMonthSelect: true,
+  showNewMonth: true,
+  showArchiveBtn: false,
+  showDeleteMonthBtn: false,
+  showDownload: true,
+  showSyncBadge: true,
+  showFab: true,
+  showPdfButtons: true
 };
 const ARCH_KEY = 'pharmasia_archived_months_v1';
 function loadArchivedSet() {
@@ -4658,6 +4657,29 @@ function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringif
 function resolveTheme() {
   return settings.theme === 'auto' ? ((window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark') : settings.theme;
 }
+function applyToolbarVisibility() {
+  const map = {
+    undo: settings.showUndo,
+    sync: settings.showSyncBtn,
+    month: settings.showMonthSelect,
+    newMonth: settings.showNewMonth,
+    archive: settings.showArchiveBtn,
+    deleteMonth: settings.showDeleteMonthBtn,
+    download: settings.showDownload
+  };
+  Object.keys(map).forEach(k => {
+    document.querySelectorAll('[data-tb="' + k + '"]').forEach(el => {
+      el.style.display = map[k] ? '' : 'none';
+    });
+  });
+  const badge = document.getElementById('syncStatusBadge');
+  if (badge) badge.style.display = settings.showSyncBadge ? '' : 'none';
+  const fab = document.getElementById('fabBtn');
+  if (fab) fab.style.display = settings.showFab ? '' : 'none';
+  document.querySelectorAll('.pdf-row, #pdfBtnCollection').forEach(el => {
+    el.style.display = settings.showPdfButtons ? '' : 'none';
+  });
+}
 function applySettings() {
   const h = document.documentElement, t = resolveTheme();
   h.setAttribute('data-theme', t);
@@ -4665,6 +4687,7 @@ function applySettings() {
   if (settings.compact) h.setAttribute('data-compact', '1'); else h.removeAttribute('data-compact');
   const m = document.querySelector('meta[name="theme-color"]');
   if (m) m.setAttribute('content', t === 'light' ? '#f1f5f9' : '#10b981');
+  try { applyToolbarVisibility(); } catch (e) { /* ignore */ }
 }
 function setSetting(k, v) { settings[k] = v; saveSettings(); applySettings(); renderSettings(); try { initMonthDropdown(); renderAll(); } catch (e) { /* not ready */ } }
 function toggleSetting(k) { setSetting(k, !settings[k]); }
@@ -4691,9 +4714,8 @@ function renderSettings() {
   el.innerHTML = `
     <div class="st-sec"><h4>Appearance</h4>
       <div class="st-row"><span>Theme<small>Light is easier to read in sunlight</small></span>${stSeg('theme', [['dark', 'Dark'], ['light', 'Light'], ['auto', 'Auto']])}</div>
-      <div class="st-row"><span>Text size<small>Changes apply right away (preview)</small></span>${stSeg('font', [['small', 'Small'], ['normal', 'Normal'], ['large', 'Large'], ['xl', 'Extra']])}</div>
+      <div class="st-row"><span>Text size</span>${stSeg('font', [['normal', 'Normal'], ['large', 'Large'], ['xl', 'Extra']])}</div>
       ${stSwitch('compact', 'Compact mode', 'Smaller cards – more on one screen')}
-      ${stSwitch('showArchived', 'Show archived months', 'Archived months appear in the month list')}
     </div>
 
     <div class="st-sec"><h4>Security</h4>
@@ -4712,12 +4734,27 @@ function renderSettings() {
       <div class="st-note">Backups, exports, PDFs and imports are in the Download menu (the ↓ button at the top).</div>
     </div>
 
-    <div class="st-sec"><h4>Features (switch on / off)</h4>
+    <div class="st-sec"><h4>Top bar buttons</h4>
+      <div class="st-note" style="margin-bottom:8px">Turn off anything you do not use. Settings gear always stays.</div>
+      ${stSwitch('showUndo', 'Undo button', 'Top bar undo')}
+      ${stSwitch('showSyncBtn', 'Sync button', 'Top bar Google sync')}
+      ${stSwitch('showMonthSelect', 'Month dropdown', 'Switch month at the top')}
+      ${stSwitch('showNewMonth', '+ New month', 'Create a new month from the top')}
+      ${stSwitch('showArchiveBtn', 'Archive button', 'Archive current month from the top')}
+      ${stSwitch('showDeleteMonthBtn', 'Delete month button', 'Delete current month from the top')}
+      ${stSwitch('showDownload', 'Download button', '↓ download / import menu')}
+      ${stSwitch('showSyncBadge', 'Sync status badge', '“Google synced / Local only” under the title')}
+    </div>
+
+    <div class="st-sec"><h4>On-screen extras</h4>
+      ${stSwitch('showFab', 'Quick Entry floating button', 'Green + button at the bottom')}
+      ${stSwitch('showPdfButtons', 'PDF report buttons', 'Dashboard / Collection PDF shortcuts')}
       ${stSwitch('showToday', 'Today Collection box', 'Highlighted box on the Dashboard')}
       ${stSwitch('showPromises', 'Promise reminders', 'Parties who promised to pay today or earlier')}
       <div class="st-row"><span>Quick-collect buttons<small>Full / +500 / +1,000 on party cards</small></span>${stSelect('quickCollect', [['off', 'Off'], ['fav', 'Favorites'], ['all', 'All cards']])}</div>
       ${stSwitch('recurringAuto', 'Auto-add recurring costs', 'Rent, wifi… added to the current month')}
       ${stSwitch('showAfterCost', 'Show “after cost” amount', 'In the Cost tab (My Amount itself never changes)')}
+      ${stSwitch('showArchived', 'Show archived months', 'Archived months appear in the month list')}
     </div>
 
     <div class="st-sec"><h4>Rates for ${esc(currentMonth)}</h4>
@@ -4731,6 +4768,14 @@ function renderSettings() {
       ${stSwitch('syncWarn', 'Warn me before overwriting', 'If two devices changed data, I choose which one to keep')}
       ${syncConflict ? '<button class="st-btn red" onclick="reopenConflict()"><span>Sync is paused – resolve the conflict</span><small>open</small></button>' : ''}
       <button class="st-btn" onclick="closeSettingsModal();openCloudModal()"><span>Google account sync</span><small>open</small></button>
+    </div>
+
+    <div class="st-sec"><h4>This month · ${esc(currentMonth || '')}</h4>
+      <button class="st-btn" id="settingsArchiveBtn" onclick="toggleArchiveCurrentMonth();renderSettings()" style="border-color:rgba(251,191,36,.4)">
+        <span>${archivedMonths.has(currentMonth) ? 'Unarchive this month' : 'Archive this month'}</span>
+        <small>${archivedMonths.has(currentMonth) ? 'show again' : 'hide from list'}</small>
+      </button>
+      <button class="st-btn red" onclick="closeSettingsModal();deleteCurrentMonth()"><span>Delete this month</span><small>asks first</small></button>
     </div>
 
     <div class="st-sec"><h4>Danger zone</h4>
@@ -4971,17 +5016,6 @@ function exportJSON() {
   markBackup();
   downloadBlob(new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' }), `Pharmasia_Backup_AllMonths_${todayISO()}.json`);
   showToast('All months JSON downloaded');
-}
-
-function exportMonthJSON() {
-  const name = currentMonth || 'month';
-  const one = {};
-  one[name] = appData[name];
-  if (!appData[name]) { showToast('No data for this month'); return; }
-  markBackup();
-  const safe = String(name).replace(/\s+/g, '_');
-  downloadBlob(new Blob([JSON.stringify(one, null, 2)], { type: 'application/json' }), `Pharmasia_${safe}_${todayISO()}.json`);
-  showToast('This month JSON downloaded');
 }
 
 function exportAllMonthsJSON() {
