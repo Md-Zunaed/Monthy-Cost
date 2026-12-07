@@ -1,5 +1,5 @@
 /* Monthly Cost service worker – offline app shell + optional local CSS */
-const CACHE = 'pharmasia-v16';
+const CACHE = 'pharmasia-v17';
 const SHELL = [
   './',
   './index.html',

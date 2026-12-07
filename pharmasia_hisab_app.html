@@ -640,14 +640,6 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
         </button>
 
-        <button onclick="toggleArchiveCurrentMonth()" title="Archive / unarchive this month" aria-label="Archive month" id="archiveMonthBtn" class="p-2 rounded-xl bg-slate-800/90 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-500/50 text-amber-300 transition active:scale-95">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
-        </button>
-
-        <button onclick="deleteCurrentMonth()" title="Delete this month" aria-label="Delete this month" class="p-2 rounded-xl bg-slate-800/90 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/50 text-rose-400 transition active:scale-95">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3m-7 0h8"/></svg>
-        </button>
-
         <button onclick="openDownloadMenu()" title="Download, share &amp; import" aria-label="Download, share and import" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-emerald-300 transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
         </button>
@@ -4719,6 +4711,14 @@ function renderSettings() {
       ${stSwitch('syncWarn', 'Warn me before overwriting', 'If two devices changed data, I choose which one to keep')}
       ${syncConflict ? '<button class="st-btn red" onclick="reopenConflict()"><span>Sync is paused – resolve the conflict</span><small>open</small></button>' : ''}
       <button class="st-btn" onclick="closeSettingsModal();openCloudModal()"><span>Google account sync</span><small>open</small></button>
+    </div>
+
+    <div class="st-sec"><h4>This month · ${esc(currentMonth || '')}</h4>
+      <button class="st-btn" id="archiveMonthBtn" onclick="toggleArchiveCurrentMonth();renderSettings()" style="border-color:rgba(251,191,36,.4)">
+        <span>${archivedMonths.has(currentMonth) ? 'Unarchive this month' : 'Archive this month'}</span>
+        <small>${archivedMonths.has(currentMonth) ? 'show again' : 'hide from list'}</small>
+      </button>
+      <button class="st-btn red" onclick="closeSettingsModal();deleteCurrentMonth()"><span>Delete this month</span><small>asks first</small></button>
     </div>
 
     <div class="st-sec"><h4>Danger zone</h4>
