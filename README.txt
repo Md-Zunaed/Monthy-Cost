@@ -53,6 +53,10 @@ NOTUN FEATURES (ei package)
   • IndexedDB dual storage + localStorage
   • Download: all-months JSON, Share to Drive, Push Firebase backup
   • Undo (last 3), PIN lock, theme dark/light/auto, PDF reports, Excel export
+  • Settings: Text size Small + Normal / Large / Extra
+  • Settings → Top bar buttons (show/hide Undo, Sync, Month, + New, Archive, Delete, Download, Sync badge)
+  • Settings → On-screen extras (FAB, PDF buttons, Today box, Promises, etc.)
+
 
 ══════════════════════════════════════
 
