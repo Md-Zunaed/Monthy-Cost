@@ -623,36 +623,36 @@
           <span>Install App</span>
         </button>
 
-        <button id="undoBtn" data-tb="undo" onclick="undoLast()" title="Undo last change" aria-label="Undo last change" class="ud-btn off"><svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M3 10h10a6 6 0 010 12H8M3 10l5-5M3 10l5 5"/></svg><span class="hidden sm:inline">Undo</span><b id="undoBadge">0</b></button>
+        <button id="undoBtn" onclick="undoLast()" title="Undo last change" aria-label="Undo last change" class="ud-btn off"><svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M3 10h10a6 6 0 010 12H8M3 10l5-5M3 10l5 5"/></svg><span class="hidden sm:inline">Undo</span><b id="undoBadge">0</b></button>
 
-        <button id="tbSyncBtn" data-tb="sync" onclick="openCloudModal()" title="PC & Phone Auto Sync" class="px-2.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-bold transition active:scale-95 flex items-center gap-1.5">
+        <button onclick="openCloudModal()" title="PC & Phone Auto Sync" class="px-2.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-bold transition active:scale-95 flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           <span class="hidden sm:inline">Sync</span>
         </button>
 
-        <div class="relative" id="tbMonthWrap" data-tb="month">
+        <div class="relative">
           <select id="monthSelect" onchange="switchMonth(this.value)" class="appearance-none bg-slate-900 border border-slate-700/80 hover:border-emerald-500/50 text-white text-xs sm:text-sm font-semibold rounded-xl pl-3 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 cursor-pointer transition">
           </select>
           <svg class="w-4 h-4 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </div>
 
-        <button id="tbNewMonth" data-tb="newMonth" onclick="openNewMonthModal()" title="Create New Month" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-emerald-400 transition active:scale-95">
+        <button onclick="openNewMonthModal()" title="Create New Month" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-emerald-400 transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
         </button>
 
-        <button id="archiveMonthBtn" data-tb="archive" onclick="toggleArchiveCurrentMonth()" title="Archive / unarchive this month" aria-label="Archive month" class="p-2 rounded-xl bg-slate-800/90 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-500/50 text-amber-300 transition active:scale-95">
+        <button onclick="toggleArchiveCurrentMonth()" title="Archive / unarchive this month" aria-label="Archive month" id="archiveMonthBtn" class="p-2 rounded-xl bg-slate-800/90 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-500/50 text-amber-300 transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
         </button>
 
-        <button id="tbDeleteMonth" data-tb="deleteMonth" onclick="deleteCurrentMonth()" title="Delete this month" aria-label="Delete this month" class="p-2 rounded-xl bg-slate-800/90 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/50 text-rose-400 transition active:scale-95">
+        <button onclick="deleteCurrentMonth()" title="Delete this month" aria-label="Delete this month" class="p-2 rounded-xl bg-slate-800/90 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/50 text-rose-400 transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3m-7 0h8"/></svg>
         </button>
 
-        <button id="tbDownload" data-tb="download" onclick="openDownloadMenu()" title="Download, share &amp; import" aria-label="Download, share and import" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-emerald-300 transition active:scale-95">
+        <button onclick="openDownloadMenu()" title="Download, share &amp; import" aria-label="Download, share and import" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-emerald-300 transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
         </button>
 
-        <button id="tbSettings" onclick="openSettingsModal()" title="Settings" aria-label="Settings" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition active:scale-95">
+        <button onclick="openSettingsModal()" title="Settings" aria-label="Settings" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
@@ -1058,7 +1058,7 @@
           <h3 id="pmTitle" class="text-lg font-extrabold text-white mt-1">Pharmacy Name</h3>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex:none">
-          <button onclick="sharePartyDue(editingPartyIdx, 'wa')" class="pm-pdf" style="border-color:rgba(37,211,102,.45);background:rgba(37,211,102,.12);color:#86efac" title="WhatsApp due" aria-label="Share due on WhatsApp">WA</button>
+          <button onclick="sharePartyDue(editingPartyIdx, 'wa')" class="pm-pdf" style="border-color:rgba(37,211,102,.45);background:rgba(37,211,102,.12);color:#86efac;width:36px;height:36px;padding:0;justify-content:center" title="WhatsApp due" aria-label="Share due on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 1.82c4.42 0 8.09 3.67 8.09 8.09 0 4.42-3.67 8.09-8.09 8.09-1.4 0-2.76-.36-3.96-1.04l-.28-.16-3.12.82.83-3.04-.18-.3a8.05 8.05 0 01-1.23-4.37c0-4.42 3.67-8.09 8.09-8.09zm4.57 10.38c-.25-.13-1.47-.72-1.7-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.39 1.01 2.56.12.17 1.75 2.67 4.23 3.74 1.48.64 1.96.69 2.66.58.43-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.3z"/></svg></button>
           <button onclick="sharePartyDue(editingPartyIdx, 'sms')" class="pm-pdf" style="border-color:rgba(96,165,250,.45);background:rgba(59,130,246,.12);color:#93c5fd" title="SMS due" aria-label="Share due by SMS">SMS</button>
           <button onclick="exportPartyPdf()" class="pm-pdf" title="Statement (PDF) – share on WhatsApp" aria-label="Share statement as PDF"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>PDF</button>
           <button onclick="deleteCurrentParty()" class="pm-trash" title="Delete this party" aria-label="Delete this party"><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg></button>
@@ -1101,7 +1101,7 @@
       </div>
 
       <!-- Edit Party Name & Invoice Amount -->
-      <div class="grid grid-cols-2 gap-2.5 mb-4">
+      <div class="grid grid-cols-2 gap-2.5 mb-3">
         <div>
           <label class="block text-[11px] text-slate-400 mb-1">Party Name</label>
           <input id="pmEditName" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
@@ -1110,6 +1110,14 @@
           <label class="block text-[11px] text-slate-400 mb-1">Invoice Sales (৳)</label>
           <input id="pmEditSales" type="number" oninput="recalcPartyModalPreview()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white" />
         </div>
+      </div>
+      <div class="mb-4 p-3 rounded-xl bg-slate-900/80 border border-slate-700/80">
+        <div class="text-[11px] font-bold text-slate-300 mb-2">Add new sale to this invoice</div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <input id="pmAddSaleAmt" type="number" min="0" placeholder="Amount ৳" class="flex-1 min-w-[100px] bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-emerald-300" />
+          <button type="button" onclick="addSaleToPartyModal()" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold">+ Add sale</button>
+        </div>
+        <div class="text-[10px] text-slate-500 mt-1.5">Adds to Invoice Sales total (does not change day collection)</div>
       </div>
 
       <div class="pm-extra">
@@ -1131,12 +1139,9 @@
         <div id="pmDaysGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
       </div>
 
-      <div class="pm-foot flex items-center justify-between pt-3 border-t border-slate-800">
-        <button onclick="deleteCurrentParty()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold border border-rose-500/30">Delete Party</button>
-        <div class="flex gap-2">
-          <button onclick="closePartyModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
-          <button onclick="savePartyModal()" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-lg shadow-emerald-500/20">Save Changes</button>
-        </div>
+      <div class="pm-foot flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+        <button onclick="closePartyModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="savePartyModal()" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-lg shadow-emerald-500/20">Save Changes</button>
       </div>
     </div>
   </div>
@@ -2398,18 +2403,16 @@ function renderInvoices() {
         return `
           <div onclick="openPartyModal(${p.idx})" class="glass-card rounded-2xl p-4 cursor-pointer flex flex-col justify-between${p.fav ? ' fv-card' : ''}">
             <div>
-              <div class="flex items-start justify-between gap-2">
-                <div>
+              <div class="flex items-start justify-between gap-2 min-w-0">
+                <div class="min-w-0 flex-1">
                   <span class="text-[10px] font-bold text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md">Inv #${p.invoice || p.idx + 1}</span>
-                  <h3 class="text-sm sm:text-base font-bold text-white mt-1.5">${esc(p.customer)}</h3>
+                  <h3 class="text-sm font-bold text-white mt-1.5 leading-snug break-words">${esc(p.customer)}</h3>
                 </div>
-                <div style="display:flex;align-items:center;gap:6px;flex:none">
-                  ${p.due > 0 ? `<button class="wa-btn" title="WhatsApp due" aria-label="WhatsApp" onclick="event.stopPropagation();sharePartyDue(${p.idx}, 'wa')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 1.82c4.42 0 8.09 3.67 8.09 8.09 0 4.42-3.67 8.09-8.09 8.09-1.4 0-2.76-.36-3.96-1.04l-.28-.16-3.12.82.83-3.04-.18-.3a8.05 8.05 0 01-1.23-4.37c0-4.42 3.67-8.09 8.09-8.09zm4.57 10.38c-.25-.13-1.47-.72-1.7-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.39 1.01 2.56.12.17 1.75 2.67 4.23 3.74 1.48.64 1.96.69 2.66.58.43-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.3z"/></svg></button>
-                  <button class="sms-btn" title="SMS due" aria-label="SMS" onclick="event.stopPropagation();sharePartyDue(${p.idx}, 'sms')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12c0 4.4-4 8-9 8a9.7 9.7 0 01-4.2-.9L3 21l1.1-3.7A7.8 7.8 0 013 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg></button>` : ''}
+                <div style="display:flex;align-items:center;gap:5px;flex:none;flex-shrink:0">
                   <button class="fv-star ${p.fav ? 'on' : ''}" aria-pressed="${p.fav}" aria-label="${p.fav ? 'Remove from favorites' : 'Add to favorites'}" onclick="event.stopPropagation();toggleFav(${p.idx})">${p.fav
                     ? '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M11.48 3.5a.56.56 0 011.04 0l2.13 5.11 5.52.44c.5.04.7.66.32.99l-4.2 3.6 1.28 5.38a.56.56 0 01-.84.61L12 16.78l-4.73 2.85a.56.56 0 01-.84-.61l1.28-5.38-4.2-3.6a.56.56 0 01.32-.99l5.52-.44 2.13-5.11z"/></svg>'
                     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M11.48 3.5a.56.56 0 011.04 0l2.13 5.11 5.52.44c.5.04.7.66.32.99l-4.2 3.6 1.28 5.38a.56.56 0 01-.84.61L12 16.78l-4.73 2.85a.56.56 0 01-.84-.61l1.28-5.38-4.2-3.6a.56.56 0 01.32-.99l5.52-.44 2.13-5.11z"/></svg>'}</button>
-                  <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">BILL ${fmt(p.sales)}</span>
+                  <span class="px-2 py-1 rounded-full text-[10px] font-extrabold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 whitespace-nowrap">BILL ${fmt(p.sales)}</span>
                 </div>
               </div>
 
@@ -2566,6 +2569,19 @@ function quickAddDayAmount(amt) {
   onDayInputChange(day);
 }
 
+function addSaleToPartyModal() {
+  const el = document.getElementById('pmAddSaleAmt');
+  const salesEl = document.getElementById('pmEditSales');
+  if (!el || !salesEl) return;
+  const add = Number(el.value) || 0;
+  if (add <= 0) { showToast('Enter a sale amount greater than 0'); return; }
+  const cur = Number(salesEl.value) || 0;
+  salesEl.value = cur + add;
+  el.value = '';
+  try { recalcPartyModalPreview(); } catch (e) { /* ignore */ }
+  showToast('Added ৳' + add + ' to invoice sales');
+}
+
 function savePartyModal() {
   const inv = appData[currentMonth].invoices[editingPartyIdx];
   inv.customer = document.getElementById('pmEditName').value.trim() || inv.customer;
@@ -2583,10 +2599,14 @@ function savePartyModal() {
   saveData(`Updated ${inv.customer}`);
 }
 
+function renumberInvoices(m) {
+  (m.invoices || []).forEach((inv, i) => { inv.invoice = i + 1; });
+}
 function deleteCurrentParty() {
   const inv = appData[currentMonth].invoices[editingPartyIdx];
   if (!confirm('Delete "' + inv.customer + '"?\nYou can Undo it right after.')) return;
   appData[currentMonth].invoices.splice(editingPartyIdx, 1);
+  renumberInvoices(appData[currentMonth]);
   closePartyModal();
   saveData(`Removed ${inv.customer}`);
 }
@@ -4621,18 +4641,7 @@ const DEFAULT_SETTINGS = {
   lockOn: false, pinHash: '', pinSalt: '', pinLen: 4, lockAfter: 60,
   backupReminder: true, backupDays: 7, lastBackupAt: 0, lastPromptAt: 0, installedAt: 0,
   syncWarn: true, showToday: true, showPromises: true, quickCollect: 'fav', recurringAuto: true, showAfterCost: true,
-  showArchived: false,
-  // Top bar / screen visibility (true = show)
-  showUndo: true,
-  showSyncBtn: true,
-  showMonthSelect: true,
-  showNewMonth: true,
-  showArchiveBtn: false,
-  showDeleteMonthBtn: false,
-  showDownload: true,
-  showSyncBadge: true,
-  showFab: true,
-  showPdfButtons: true
+  showArchived: false
 };
 const ARCH_KEY = 'pharmasia_archived_months_v1';
 function loadArchivedSet() {
@@ -4657,29 +4666,6 @@ function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringif
 function resolveTheme() {
   return settings.theme === 'auto' ? ((window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark') : settings.theme;
 }
-function applyToolbarVisibility() {
-  const map = {
-    undo: settings.showUndo,
-    sync: settings.showSyncBtn,
-    month: settings.showMonthSelect,
-    newMonth: settings.showNewMonth,
-    archive: settings.showArchiveBtn,
-    deleteMonth: settings.showDeleteMonthBtn,
-    download: settings.showDownload
-  };
-  Object.keys(map).forEach(k => {
-    document.querySelectorAll('[data-tb="' + k + '"]').forEach(el => {
-      el.style.display = map[k] ? '' : 'none';
-    });
-  });
-  const badge = document.getElementById('syncStatusBadge');
-  if (badge) badge.style.display = settings.showSyncBadge ? '' : 'none';
-  const fab = document.getElementById('fabBtn');
-  if (fab) fab.style.display = settings.showFab ? '' : 'none';
-  document.querySelectorAll('.pdf-row, #pdfBtnCollection').forEach(el => {
-    el.style.display = settings.showPdfButtons ? '' : 'none';
-  });
-}
 function applySettings() {
   const h = document.documentElement, t = resolveTheme();
   h.setAttribute('data-theme', t);
@@ -4687,7 +4673,6 @@ function applySettings() {
   if (settings.compact) h.setAttribute('data-compact', '1'); else h.removeAttribute('data-compact');
   const m = document.querySelector('meta[name="theme-color"]');
   if (m) m.setAttribute('content', t === 'light' ? '#f1f5f9' : '#10b981');
-  try { applyToolbarVisibility(); } catch (e) { /* ignore */ }
 }
 function setSetting(k, v) { settings[k] = v; saveSettings(); applySettings(); renderSettings(); try { initMonthDropdown(); renderAll(); } catch (e) { /* not ready */ } }
 function toggleSetting(k) { setSetting(k, !settings[k]); }
@@ -4716,6 +4701,7 @@ function renderSettings() {
       <div class="st-row"><span>Theme<small>Light is easier to read in sunlight</small></span>${stSeg('theme', [['dark', 'Dark'], ['light', 'Light'], ['auto', 'Auto']])}</div>
       <div class="st-row"><span>Text size</span>${stSeg('font', [['normal', 'Normal'], ['large', 'Large'], ['xl', 'Extra']])}</div>
       ${stSwitch('compact', 'Compact mode', 'Smaller cards – more on one screen')}
+      ${stSwitch('showArchived', 'Show archived months', 'Archived months appear in the month list')}
     </div>
 
     <div class="st-sec"><h4>Security</h4>
@@ -4734,27 +4720,12 @@ function renderSettings() {
       <div class="st-note">Backups, exports, PDFs and imports are in the Download menu (the ↓ button at the top).</div>
     </div>
 
-    <div class="st-sec"><h4>Top bar buttons</h4>
-      <div class="st-note" style="margin-bottom:8px">Turn off anything you do not use. Settings gear always stays.</div>
-      ${stSwitch('showUndo', 'Undo button', 'Top bar undo')}
-      ${stSwitch('showSyncBtn', 'Sync button', 'Top bar Google sync')}
-      ${stSwitch('showMonthSelect', 'Month dropdown', 'Switch month at the top')}
-      ${stSwitch('showNewMonth', '+ New month', 'Create a new month from the top')}
-      ${stSwitch('showArchiveBtn', 'Archive button', 'Archive current month from the top')}
-      ${stSwitch('showDeleteMonthBtn', 'Delete month button', 'Delete current month from the top')}
-      ${stSwitch('showDownload', 'Download button', '↓ download / import menu')}
-      ${stSwitch('showSyncBadge', 'Sync status badge', '“Google synced / Local only” under the title')}
-    </div>
-
-    <div class="st-sec"><h4>On-screen extras</h4>
-      ${stSwitch('showFab', 'Quick Entry floating button', 'Green + button at the bottom')}
-      ${stSwitch('showPdfButtons', 'PDF report buttons', 'Dashboard / Collection PDF shortcuts')}
+    <div class="st-sec"><h4>Features (switch on / off)</h4>
       ${stSwitch('showToday', 'Today Collection box', 'Highlighted box on the Dashboard')}
       ${stSwitch('showPromises', 'Promise reminders', 'Parties who promised to pay today or earlier')}
       <div class="st-row"><span>Quick-collect buttons<small>Full / +500 / +1,000 on party cards</small></span>${stSelect('quickCollect', [['off', 'Off'], ['fav', 'Favorites'], ['all', 'All cards']])}</div>
       ${stSwitch('recurringAuto', 'Auto-add recurring costs', 'Rent, wifi… added to the current month')}
       ${stSwitch('showAfterCost', 'Show “after cost” amount', 'In the Cost tab (My Amount itself never changes)')}
-      ${stSwitch('showArchived', 'Show archived months', 'Archived months appear in the month list')}
     </div>
 
     <div class="st-sec"><h4>Rates for ${esc(currentMonth)}</h4>
@@ -4768,14 +4739,6 @@ function renderSettings() {
       ${stSwitch('syncWarn', 'Warn me before overwriting', 'If two devices changed data, I choose which one to keep')}
       ${syncConflict ? '<button class="st-btn red" onclick="reopenConflict()"><span>Sync is paused – resolve the conflict</span><small>open</small></button>' : ''}
       <button class="st-btn" onclick="closeSettingsModal();openCloudModal()"><span>Google account sync</span><small>open</small></button>
-    </div>
-
-    <div class="st-sec"><h4>This month · ${esc(currentMonth || '')}</h4>
-      <button class="st-btn" id="settingsArchiveBtn" onclick="toggleArchiveCurrentMonth();renderSettings()" style="border-color:rgba(251,191,36,.4)">
-        <span>${archivedMonths.has(currentMonth) ? 'Unarchive this month' : 'Archive this month'}</span>
-        <small>${archivedMonths.has(currentMonth) ? 'show again' : 'hide from list'}</small>
-      </button>
-      <button class="st-btn red" onclick="closeSettingsModal();deleteCurrentMonth()"><span>Delete this month</span><small>asks first</small></button>
     </div>
 
     <div class="st-sec"><h4>Danger zone</h4>
