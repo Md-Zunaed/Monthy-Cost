@@ -312,6 +312,7 @@
     /* ===== Theme / text size / lock / settings ===== */
     html[data-theme="light"] { filter: invert(1) hue-rotate(180deg); background:#fff; }
     html[data-theme="light"] img, html[data-theme="light"] .cx-brand, html[data-theme="light"] .no-inv { filter: invert(1) hue-rotate(180deg); }
+    html[data-font="small"] { zoom: 0.88; }
     html[data-font="large"] { zoom: 1.14; }
     html[data-font="xl"] { zoom: 1.28; }
     /* Compact density – more cards on small screens */
@@ -638,6 +639,14 @@
 
         <button onclick="openNewMonthModal()" title="Create New Month" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-emerald-400 transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
+        </button>
+
+        <button onclick="toggleArchiveCurrentMonth()" title="Archive / unarchive this month" aria-label="Archive month" id="archiveMonthBtn" class="p-2 rounded-xl bg-slate-800/90 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-500/50 text-amber-300 transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+        </button>
+
+        <button onclick="deleteCurrentMonth()" title="Delete this month" aria-label="Delete this month" class="p-2 rounded-xl bg-slate-800/90 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/50 text-rose-400 transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3m-7 0h8"/></svg>
         </button>
 
         <button onclick="openDownloadMenu()" title="Download, share &amp; import" aria-label="Download, share and import" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-emerald-300 transition active:scale-95">
@@ -1347,6 +1356,7 @@
         <div class="st-sec"><h4>Backup &amp; other exports</h4>
           <button class="st-btn green" onclick="closeDownloadMenu();shareBackup()"><span>Share / save to Google Drive</span><small>WhatsApp, Drive, Files</small></button>
           <button class="st-btn" onclick="closeDownloadMenu();exportJSON()"><span>Download all months (JSON)</span><small>↓ full backup</small></button>
+          <button class="st-btn" onclick="closeDownloadMenu();exportMonthJSON()"><span>Download this month only (JSON)</span><small>↓ current month · single file</small></button>
           <button class="st-btn gold" onclick="closeDownloadMenu();forceCloudBackup()"><span>Push backup to Firebase Sync</span><small>PC ↔ Phone cloud</small></button>
           <button class="st-btn" onclick="closeDownloadMenu();exportAllXlsx()"><span>Everything as Excel (all months)</span><small>↓</small></button>
           <button class="st-btn" onclick="exportCSV()"><span>Collection of this month (CSV)</span><small>↓</small></button>
@@ -2699,7 +2709,7 @@ function renderHonEntries() {
           <span class="text-slate-300 font-medium">${esc(e.date)}</span>
           <div class="flex items-center gap-2">
             <input type="number" value="${e.sales}" onchange="appData[currentMonth].honorarium[editingHonIdx].entries[${i}].sales=Number(this.value)||0" class="w-24 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-right font-bold text-emerald-400" />
-            <button onclick="appData[currentMonth].honorarium[editingHonIdx].entries.splice(${i},1);renderHonEntries()" class="text-rose-400 hover:text-rose-300 font-bold px-1">✕</button>
+            <button onclick="deleteHonEntry(${i})" class="text-rose-400 hover:text-rose-300 font-bold px-1">✕</button>
           </div>
         </div>
       `).join('')
@@ -2712,6 +2722,13 @@ function addHonEntry() {
   if (!dt || sl <= 0) return;
   appData[currentMonth].honorarium[editingHonIdx].entries.push({ date: dt, sales: sl });
   document.getElementById('hmNewSales').value = '';
+  renderHonEntries();
+}
+function deleteHonEntry(i) {
+  const h = appData[currentMonth].honorarium[editingHonIdx];
+  if (!h || !h.entries || !h.entries[i]) return;
+  if (!confirm('Delete this honorarium entry (' + (h.entries[i].date || '') + ' · ৳' + (h.entries[i].sales || 0) + ')?\nYou can Undo after you save.')) return;
+  h.entries.splice(i, 1);
   renderHonEntries();
 }
 
@@ -3364,6 +3381,7 @@ function addClosingLine() {
 }
 function removeClosingLine(i) {
   const c = ensureClosing(appData[currentMonth]), l = c.lines[i]; if (!l) return;
+  if (!confirm('Delete closing line "' + (l.name || fmt(l.amount)) + '"?\nYou can Undo it right after.')) return;
   c.lines.splice(i, 1);
   saveData('Removed closing line: ' + (l.name || fmt(l.amount)));
 }
@@ -4300,10 +4318,12 @@ function staleLabel(p) {
 }
 function removeLossRow(i) {
   const list = appData[currentMonth].losses, n = (list[i] || {}).name || 'expense';
+  if (!confirm('Delete expense "' + n + '"?\nYou can Undo it right after.')) return;
   list.splice(i, 1); saveData('Removed expense: ' + n);
 }
 function removeProfitRow(i) {
   const list = appData[currentMonth].profits, n = (list[i] || {}).name || 'profit';
+  if (!confirm('Delete profit "' + n + '"?\nYou can Undo it right after.')) return;
   list.splice(i, 1); saveData('Removed profit: ' + n);
 }
 
@@ -4671,7 +4691,7 @@ function renderSettings() {
   el.innerHTML = `
     <div class="st-sec"><h4>Appearance</h4>
       <div class="st-row"><span>Theme<small>Light is easier to read in sunlight</small></span>${stSeg('theme', [['dark', 'Dark'], ['light', 'Light'], ['auto', 'Auto']])}</div>
-      <div class="st-row"><span>Text size</span>${stSeg('font', [['normal', 'Normal'], ['large', 'Large'], ['xl', 'Extra']])}</div>
+      <div class="st-row"><span>Text size<small>Changes apply right away (preview)</small></span>${stSeg('font', [['small', 'Small'], ['normal', 'Normal'], ['large', 'Large'], ['xl', 'Extra']])}</div>
       ${stSwitch('compact', 'Compact mode', 'Smaller cards – more on one screen')}
       ${stSwitch('showArchived', 'Show archived months', 'Archived months appear in the month list')}
     </div>
@@ -4711,14 +4731,6 @@ function renderSettings() {
       ${stSwitch('syncWarn', 'Warn me before overwriting', 'If two devices changed data, I choose which one to keep')}
       ${syncConflict ? '<button class="st-btn red" onclick="reopenConflict()"><span>Sync is paused – resolve the conflict</span><small>open</small></button>' : ''}
       <button class="st-btn" onclick="closeSettingsModal();openCloudModal()"><span>Google account sync</span><small>open</small></button>
-    </div>
-
-    <div class="st-sec"><h4>This month · ${esc(currentMonth || '')}</h4>
-      <button class="st-btn" id="archiveMonthBtn" onclick="toggleArchiveCurrentMonth();renderSettings()" style="border-color:rgba(251,191,36,.4)">
-        <span>${archivedMonths.has(currentMonth) ? 'Unarchive this month' : 'Archive this month'}</span>
-        <small>${archivedMonths.has(currentMonth) ? 'show again' : 'hide from list'}</small>
-      </button>
-      <button class="st-btn red" onclick="closeSettingsModal();deleteCurrentMonth()"><span>Delete this month</span><small>asks first</small></button>
     </div>
 
     <div class="st-sec"><h4>Danger zone</h4>
@@ -4959,6 +4971,17 @@ function exportJSON() {
   markBackup();
   downloadBlob(new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' }), `Pharmasia_Backup_AllMonths_${todayISO()}.json`);
   showToast('All months JSON downloaded');
+}
+
+function exportMonthJSON() {
+  const name = currentMonth || 'month';
+  const one = {};
+  one[name] = appData[name];
+  if (!appData[name]) { showToast('No data for this month'); return; }
+  markBackup();
+  const safe = String(name).replace(/\s+/g, '_');
+  downloadBlob(new Blob([JSON.stringify(one, null, 2)], { type: 'application/json' }), `Pharmasia_${safe}_${todayISO()}.json`);
+  showToast('This month JSON downloaded');
 }
 
 function exportAllMonthsJSON() {
