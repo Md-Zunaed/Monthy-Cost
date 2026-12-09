@@ -746,10 +746,10 @@
       <div class="glass-card rounded-2xl p-5">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h3 class="text-sm font-bold text-white">Top Outstanding Party Dues</h3>
-            <p class="text-[11px] text-slate-400">Tap any party to record today's collection immediately</p>
+            <h3 class="text-sm font-bold text-white">★ Favorite Parties</h3>
+            <p class="text-[11px] text-slate-400">Star-marked parties from Collection · tap to collect</p>
           </div>
-          <button onclick="switchTab('invoices')" class="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl border border-slate-700 transition">View All</button>
+          <button onclick="switchTab('invoices');setInvFilter('fav')" class="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl border border-slate-700 transition">View Favorites</button>
         </div>
         <div id="dashDuesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
@@ -1503,8 +1503,8 @@ function getEmptySeed() {
     }
   });
 }
-const APP_VERSION = '1.6.2';
-const SW_CACHE = 'pharmasia-v25';
+const APP_VERSION = '1.6.3';
+const SW_CACHE = 'pharmasia-v28';
 const STORAGE_KEY = 'pharmasia_premium_v2';
 const CLOUD_SETTINGS_KEY = 'pharmasia_cloud_settings_v1';
 const IDB_NAME = 'pharmasia_db_v1';
@@ -1656,6 +1656,12 @@ function setupPwaSupport() {
   const linkEl = document.getElementById('dynamicManifestLink');
   if (linkEl) linkEl.href = './manifest.webmanifest';
   if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
     navigator.serviceWorker.register('./sw.js').then(reg => {
       // Check for updates when app opens
       try { reg.update(); } catch (e) { /* ignore */ }
@@ -1664,7 +1670,8 @@ function setupPwaSupport() {
         if (!nw) return;
         nw.addEventListener('statechange', () => {
           if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-            showToast('Update ready – reopen app to apply');
+            showToast('Update found – applying…');
+            try { nw.postMessage('SKIP_WAITING'); } catch (e) { /* ignore */ }
           }
         });
       });
@@ -2292,31 +2299,39 @@ function renderDashboard() {
     `;
   }
 
-  // Top Outstanding Dues Cards (Clickable for 1-tap collection)
-  const dueList = (mData.invoices || [])
+  // Favorite Parties (star-marked from Collection) – all favorites, no limit
+  const favDay = favTodayDay();
+  const favList = (mData.invoices || [])
     .map((inv, idx) => {
       const col = Object.values(inv.daily || {}).reduce((a, b) => a + (Number(b) || 0), 0);
-      return { ...inv, idx, col, due: (Number(inv.sales) || 0) - col };
+      const sales = Number(inv.sales) || 0;
+      const due = sales - col;
+      const todayAmt = favDay ? (Number((inv.daily || {})[favDay]) || 0) : 0;
+      return { ...inv, idx, col, sales, due, todayAmt };
     })
-    .filter(x => x.due > 0)
-    .sort((a, b) => b.due - a.due)
-    .slice(0, 6);
+    .filter(x => !!x.fav)
+    .sort((a, b) => {
+      const aDone = a.todayAmt > 0 ? 1 : 0;
+      const bDone = b.todayAmt > 0 ? 1 : 0;
+      if (aDone !== bDone) return aDone - bDone;
+      return b.due - a.due;
+    });
 
-  document.getElementById('dashDuesList').innerHTML = dueList.length
-    ? dueList.map(d => `
+  document.getElementById('dashDuesList').innerHTML = favList.length
+    ? favList.map(d => `
         <div onclick="openPartyModal(${d.idx})" class="bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/40 rounded-xl p-3.5 cursor-pointer transition flex items-center justify-between">
-          <div>
-            <div class="text-[10px] font-bold text-slate-400">Inv #${d.invoice || d.idx + 1}</div>
-            <div class="text-xs sm:text-sm font-bold text-white">${esc(d.customer)}</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Paid: ${fmt(d.col)} / ${fmt(d.sales)}</div>
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold text-amber-400/90">★ Favorite · Inv #${d.invoice || d.idx + 1}</div>
+            <div class="text-xs sm:text-sm font-bold text-white truncate">${esc(d.customer)}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Paid: ${fmt(d.col)} / ${fmt(d.sales)}${favDay && d.todayAmt > 0 ? ' · <span class="text-emerald-400">today ' + fmt(d.todayAmt) + '</span>' : ''}</div>
           </div>
-          <div class="text-right">
-            <div class="text-xs sm:text-sm font-extrabold text-rose-400">${fmt(d.due)}</div>
-            <span class="inline-block mt-1 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">+ Collect</span>
+          <div class="text-right flex-none ml-2">
+            <div class="text-xs sm:text-sm font-extrabold ${d.due > 0 ? 'text-rose-400' : 'text-emerald-400'}">${d.due > 0 ? fmt(d.due) : 'Settled'}</div>
+            <span class="inline-block mt-1 text-[10px] font-bold ${d.todayAmt > 0 ? 'text-emerald-300 bg-emerald-500/15' : 'text-emerald-400 bg-emerald-500/10'} px-2 py-0.5 rounded-md">${d.todayAmt > 0 ? '✓ Today' : '+ Collect'}</span>
           </div>
         </div>
       `).join('')
-    : `<div class="col-span-full text-center py-6 text-xs text-slate-400">No pending dues for ${esc(currentMonth)}. Tap "+ Quick Entry" to add a party!</div>`;
+    : `<div class="col-span-full text-center py-6 text-xs text-slate-400">No favorite parties yet.<br>Go to <b class="text-slate-300">Collection</b> and tap ★ on a party card to pin it here.</div>`;
 }
 
 function updateTarget(val) {
@@ -2596,6 +2611,7 @@ function addSaleToPartyModal() {
 
 function savePartyModal() {
   const inv = appData[currentMonth].invoices[editingPartyIdx];
+  const prevCol = Object.values(inv.daily || {}).reduce((a, b) => a + (Number(b) || 0), 0);
   inv.customer = document.getElementById('pmEditName').value.trim() || inv.customer;
   inv.sales = Number(document.getElementById('pmEditSales').value) || 0;
   inv.note = document.getElementById('pmNote').value.trim().slice(0, 200);
@@ -2607,6 +2623,8 @@ function savePartyModal() {
     if (v !== 0) daily[String(d)] = v;
   }
   inv.daily = daily;
+  const newCol = Object.values(daily).reduce((a, b) => a + (Number(b) || 0), 0);
+  if (newCol > prevCol) clearFavAfterCollect(inv);
   closePartyModal();
   saveData(`Updated ${inv.customer}`);
 }
@@ -2942,6 +2960,7 @@ function submitQuickCollection() {
   const inv = appData[currentMonth].invoices[Number(idx)];
   if (!inv.daily) inv.daily = {};
   inv.daily[day] = (Number(inv.daily[day]) || 0) + amt;
+  clearFavAfterCollect(inv);
 
   closeQuickModal();
   saveData(`Collected ${fmt(amt)} from ${inv.customer}`);
@@ -4518,6 +4537,7 @@ function quickPay(idx, amt) {
   if (!(pay > 0)) return;
   inv.daily = inv.daily || {};
   inv.daily[String(day)] = (Number(inv.daily[String(day)]) || 0) + pay;
+  clearFavAfterCollect(inv);
   saveData('Collected ' + fmt(pay) + ' from ' + inv.customer);
 }
 function clearPromise(idx) {
@@ -4610,6 +4630,10 @@ function toggleFav(idx) {
   suppressHistory = true;                    // a star is not a "data change" – keep it out of the undo list
   try { saveData(null); } finally { suppressHistory = false; }
   showToast(inv.fav ? '★ Added to favorites: ' + inv.customer : 'Taken off favorites: ' + inv.customer);
+}
+/** After collecting from a favorite party, drop the ★ so it leaves the focus / dashboard list */
+function clearFavAfterCollect(inv) {
+  if (inv && inv.fav) inv.fav = false;
 }
 function clearFavs() {
   const list = appData[currentMonth].invoices.filter(i => i.fav);
