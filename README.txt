@@ -6,7 +6,7 @@ FILES (shob ek folder e rakhte hobe)
   pharmasia_hisab_app.html   main app
   index.html                 redirect → main app
   manifest.webmanifest       PWA install
-  sw.js                      offline service worker (v15)
+  sw.js                      offline service worker (v25)
   icon-192.png, icon-512.png, icon-180.png
   tailwind.css               optional offline styles (see below)
   package.json, tailwind.config.js, input.css, build-css.sh / .bat
