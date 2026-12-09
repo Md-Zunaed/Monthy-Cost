@@ -365,20 +365,23 @@
     .st-btn small { font-weight:500; opacity:.8; }
     .st-note { font-size:11px; color:#94a3b8; margin:2px 4px 8px; line-height:1.5; }
     .st-two { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    .lk { position:fixed; inset:0; z-index:2147483000; display:none; align-items:center; justify-content:center; background:radial-gradient(120% 120% at 20% 0%, #10243f 0%, #070c18 60%); }
-    .lk-box { width:100%; max-width:330px; padding:24px; text-align:center; color:#e2e8f0; }
-    .lk-box h2 { margin:6px 0 4px; font-size:20px; font-weight:800; color:#fff; }
+    .lk { position:fixed; inset:0; z-index:2147483000; display:none; align-items:center; justify-content:center; background:radial-gradient(140% 120% at 15% -10%, rgba(16,185,129,.22) 0%, transparent 45%), radial-gradient(120% 100% at 90% 110%, rgba(99,102,241,.18) 0%, transparent 50%), linear-gradient(165deg,#0a1222 0%,#070c18 55%,#05080f 100%); }
+    .lk-box { width:100%; max-width:340px; padding:28px 22px 22px; text-align:center; color:#e2e8f0; border-radius:28px; background:linear-gradient(160deg,rgba(30,41,59,.55),rgba(15,23,42,.75)); border:1px solid rgba(255,255,255,.08); box-shadow:0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); }
+    .lk-box h2 { margin:8px 0 4px; font-size:21px; font-weight:800; color:#fff; letter-spacing:-.02em; }
     .lk-box p { margin:0; min-height:18px; font-size:12.5px; color:#94a3b8; }
-    .lk-dots { display:flex; justify-content:center; gap:14px; margin:20px 0 22px; }
-    .lk-dots i { width:14px; height:14px; border-radius:50%; border:2px solid #475569; }
-    .lk-dots i.f { background:#fbbf24; border-color:#fbbf24; box-shadow:0 0 10px rgba(251,191,36,.5); }
+    .lk-dots { display:flex; justify-content:center; gap:14px; margin:22px 0 24px; }
+    .lk-dots i { width:13px; height:13px; border-radius:50%; border:2px solid #475569; transition:.15s; }
+    .lk-dots i.f { background:linear-gradient(135deg,#34d399,#14b8a6); border-color:#34d399; box-shadow:0 0 12px rgba(52,211,153,.45); transform:scale(1.08); }
     .lk-dots.bad { animation: lkShake .4s; }
     @keyframes lkShake { 20%,60% { transform:translateX(-8px); } 40%,80% { transform:translateX(8px); } }
-    .lk-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-    .lk-pad button { height:62px; border-radius:50%; border:1px solid rgba(148,163,184,.25); background:rgba(30,41,59,.7); color:#fff; font-size:22px; font-weight:700; cursor:pointer; }
-    .lk-pad button:active { background:rgba(251,191,36,.25); }
-    .lk-pad button.ghost { background:transparent; border-color:transparent; font-size:13px; color:#94a3b8; }
-    .lk-link { margin-top:18px; border:0; background:none; color:#94a3b8; font-size:12px; font-weight:700; cursor:pointer; text-decoration:underline; }
+    .lk-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; max-width:280px; margin:0 auto; }
+    .lk-pad button { height:64px; border-radius:50%; border:1px solid rgba(148,163,184,.22); background:rgba(15,23,42,.65); color:#fff; font-size:22px; font-weight:700; cursor:pointer; transition:.12s; box-shadow:0 4px 12px rgba(0,0,0,.2); }
+    .lk-pad button:active { background:rgba(52,211,153,.22); border-color:rgba(52,211,153,.4); transform:scale(.96); }
+    .lk-pad button.ghost { background:transparent; border-color:transparent; box-shadow:none; font-size:13px; color:#94a3b8; }
+    .lk-link { margin-top:18px; border:0; background:none; color:#64748b; font-size:12px; font-weight:700; cursor:pointer; text-decoration:none; }
+    .lk-link:hover { color:#94a3b8; }
+    .lk-bio { margin-top:14px; display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:14px; border:1px solid rgba(52,211,153,.35); background:rgba(16,185,129,.1); color:#6ee7b7; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .lk-bio:active { transform:scale(.97); }
 
     /* ===== Party note / promise, quick collect, dashboard cards ===== */
     .pm-extra { margin:14px 0; padding:12px; border-radius:14px; background:rgba(15,23,42,.6); border:1px solid rgba(255,255,255,.07); }
@@ -528,10 +531,10 @@
     .hl-grid.sales { grid-template-columns:1fr 1fr; }
     .hl-grid.sales .hl.total { grid-column:1 / -1; }
     @media (min-width:640px) { .hl-grid.two { grid-template-columns:1fr 1fr; } .hl-grid.sales { grid-template-columns:repeat(3,1fr); } .hl-grid.sales .hl.total { grid-column:auto; } }
-    .hl { position:relative; overflow:hidden; border-radius:20px; padding:16px 18px; border:1px solid rgba(255,255,255,.1); box-shadow:0 12px 28px rgba(0,0,0,.28); }
-    .hl small { display:block; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:#cbd5e1; }
-    .hl b { display:block; font-size:30px; line-height:1.05; font-weight:800; color:#fff; margin-top:6px; letter-spacing:-.02em; }
-    .hl em { display:block; font-style:normal; font-size:12px; color:#cbd5e1; margin-top:6px; opacity:.85; }
+    .hl { position:relative; overflow:hidden; border-radius:16px; padding:12px 14px; border:1px solid rgba(255,255,255,.1); box-shadow:0 8px 20px rgba(0,0,0,.22); }
+    .hl small { display:block; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#cbd5e1; }
+    .hl b { display:block; font-size:22px; line-height:1.05; font-weight:800; color:#fff; margin-top:4px; letter-spacing:-.02em; }
+    .hl em { display:block; font-style:normal; font-size:11px; color:#cbd5e1; margin-top:4px; opacity:.85; }
     .hl.today { background:linear-gradient(135deg,rgba(245,158,11,.30),rgba(15,23,42,.92) 70%); border-color:rgba(251,191,36,.55); }
     .hl.today b { color:#fde68a; font-size:34px; }
     .hl.coll { background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(15,23,42,.92) 70%); border-color:rgba(52,211,153,.5); }
@@ -736,39 +739,8 @@
       <!-- 4 Core KPI Cards -->
       <div class="hl-grid sales" id="kpiGrid"></div>
 
-      <!-- Middle Grid: Closing & My Amount + Visual Honorarium Chart -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-        
-        <!-- Closing & My Amount Card -->
-        <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
-                Closing & My Amount
-              </h3>
-              <span class="text-[11px] text-slate-400 bg-slate-800/80 px-2.5 py-0.5 rounded-full">Live Formula</span>
-            </div>
-            <div id="closingBreakdown" class="space-y-2.5"></div>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 flex justify-between">
-            <span>Formula: Party Dues − Credit − Cash Due</span>
-            <span class="text-emerald-400 font-medium">Auto-synced</span>
-          </div>
-        </div>
-
-        <!-- Visual SVG Chart: Honorarium Pharmacy Progress -->
-        <div class="lg:col-span-7 glass-card rounded-2xl p-5">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h3 class="text-sm font-bold text-white">DCC Sales Overview</h3>
-              <p class="text-[11px] text-slate-400">Target achievement across key pharmacies</p>
-            </div>
-            <button onclick="switchTab('honorarium')" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">Details →</button>
-          </div>
-          <div id="svgChartContainer" class="w-full"></div>
-        </div>
-      </div>
+      <!-- Compact summary: My Amount + Total Cost -->
+      <div class="hl-grid two" id="dashSummaryGrid"></div>
 
       <!-- Quick Outstanding Dues List -->
       <div class="glass-card rounded-2xl p-5">
@@ -811,6 +783,9 @@
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             <input id="searchCust" type="text" oninput="renderInvoices()" placeholder="Search pharmacy name or invoice #..." class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
           </div>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] font-semibold text-slate-300 cursor-pointer self-start whitespace-nowrap">
+            <input type="checkbox" id="searchAllMonths" onchange="renderInvoices()" class="rounded border-slate-600 text-emerald-500 focus:ring-emerald-500"> All months
+          </label>
           <div class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800 self-start">
             <button onclick="setInvFilter('all')" data-filter="all" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950">All</button>
             <button onclick="setInvFilter('due')" data-filter="due" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Has Dues</button>
@@ -819,6 +794,8 @@
           </div>
         </div>
       </div>
+
+      <div id="allMonthsResults" class="hidden space-y-2"></div>
 
       <!-- View switch + sort -->
       <div class="dw-toolbar">
@@ -1361,6 +1338,7 @@
         <div class="st-sec"><h4>Backup &amp; other exports</h4>
           <button class="st-btn green" onclick="closeDownloadMenu();shareBackup()"><span>Share / save to Google Drive</span><small>WhatsApp, Drive, Files</small></button>
           <button class="st-btn" onclick="closeDownloadMenu();exportJSON()"><span>Download all months (JSON)</span><small>↓ full backup</small></button>
+          <button class="st-btn" onclick="closeDownloadMenu();exportCurrentMonthJSON()"><span>Download this month only (JSON)</span><small>↓ current month</small></button>
           <button class="st-btn gold" onclick="closeDownloadMenu();forceCloudBackup()"><span>Push backup to Firebase Sync</span><small>PC ↔ Phone cloud</small></button>
           <button class="st-btn" onclick="closeDownloadMenu();exportAllXlsx()"><span>Everything as Excel (all months)</span><small>↓</small></button>
           <button class="st-btn" onclick="exportCSV()"><span>Collection of this month (CSV)</span><small>↓</small></button>
@@ -1410,6 +1388,7 @@
       <p id="lkSub"></p>
       <div id="lkDots" class="lk-dots"></div>
       <div class="lk-pad" id="lkPad"></div>
+      <button id="lkBio" class="lk-bio" style="display:none" onclick="tryBiometric()">Use fingerprint / Face ID</button>
       <button id="lkForgot" class="lk-link" onclick="forgotPin()">Forgot PIN?</button>
       <button id="lkCancel" class="lk-link" style="display:none" onclick="cancelPin()">Cancel</button>
     </div>
@@ -1505,6 +1484,27 @@ function normalizeBackup(raw) {
   return out;
 }
 function getSeed() { return normalizeBackup(JSON.parse(JSON.stringify(INITIAL_DATA))); }
+function getEmptySeed() {
+  const name = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' });
+  return normalizeBackup({
+    [name]: {
+      target: 0, invoices: [], honorarium: [
+        { name: 'Sohel Pharmacy', target: 24000, entries: [] },
+        { name: 'Susanto Pharmacy', target: 24000, entries: [] },
+        { name: 'Sumon med Hall 2', target: 12000, entries: [] },
+        { name: 'Life Pharma', target: 12000, entries: [] }
+      ], monthlySales: [], losses: [
+        { name: 'Shepon+Boss', amount: 0 }, { name: 'Sohel+Sun', amount: 0 },
+        { name: 'Sumon 2', amount: 0 }, { name: 'Baishakhi+ Muzahid', amount: 0 },
+        { name: 'Life+Bhai bahi', amount: 0 }
+      ], profits: [{ name: 'Sample', amount: 0 }, { name: 'Others', amount: 0 }],
+      rates: { pct: 10, gav: 8, box: 264 }, costs: [], costLimits: { Meal: 2000, Travel: 1800, 'Hand Cost': 800, 'House+Wifi+Pharia': 3400 },
+      costRecurring: [], recApplied: [], closing: {}
+    }
+  });
+}
+const APP_VERSION = '1.6.2';
+const SW_CACHE = 'pharmasia-v25';
 const STORAGE_KEY = 'pharmasia_premium_v2';
 const CLOUD_SETTINGS_KEY = 'pharmasia_cloud_settings_v1';
 const IDB_NAME = 'pharmasia_db_v1';
@@ -2199,6 +2199,15 @@ function saveRates(allMonths) {
   saveData(allMonths ? 'Rates saved for all months' : 'Rates saved for ' + currentMonth);
   renderSettings();
 }
+function saveTemplates() {
+  const h = document.getElementById('tplHon');
+  const l = document.getElementById('tplLoss');
+  if (h) settings.tplHonorarium = h.value.trim();
+  if (l) settings.tplLosses = l.value.trim();
+  saveSettings();
+  showToast('New-month templates saved');
+  renderSettings();
+}
 
 function computeMetrics(mData) {
   let invSales = 0, invCollected = 0, invDues = 0;
@@ -2235,12 +2244,13 @@ function computeMetrics(mData) {
   const totalProfit = products10Pct + extraProfits;
   const totalLoss = (mData.losses || []).reduce((s, l) => s + (Number(l.amount) || 0), 0);
   const netProfit = totalProfit - totalLoss;
+  const costSpent = (mData.costs || []).reduce((s, c) => s + (Number(c.amount) || 0), 0);
 
   return {
     invSales, invCollected, invDues,
     creditSales, cashSales, cashPaid, cashDues, totalMonthlySales,
     target, achievement, remainingTarget, myAmount,
-    honTotal, products10Pct, totalProfit, totalLoss, netProfit
+    honTotal, products10Pct, totalProfit, totalLoss, netProfit, costSpent
   };
 }
 
@@ -2260,54 +2270,27 @@ function renderDashboard() {
 
   // Credit Sales / Cash Sales / Total Sales (highlighted boxes)
   document.getElementById('kpiGrid').innerHTML = `
-    <div class="hl credit"><small>Credit Sales</small><b>${fmt(m.creditSales)}</b><em>from the Sales tab</em></div>
-    <div class="hl cash"><small>Cash Sales</small><b>${fmt(m.cashSales)}</b><em>from the Sales tab</em></div>
+    <div class="hl credit"><small>Credit Sales</small><b>${fmt(m.creditSales)}</b><em>from Sales</em></div>
+    <div class="hl cash"><small>Cash Sales</small><b>${fmt(m.cashSales)}</b><em>from Sales</em></div>
     <div class="hl total"><small>Total Sales</small><b>${fmt(m.totalMonthlySales)}</b><em>Credit + Cash</em></div>
   `;
 
-  // Closing Breakdown
-  document.getElementById('closingBreakdown').innerHTML = `
-    <div class="flex justify-between items-center bg-slate-900/80 px-3.5 py-2.5 rounded-xl text-xs">
-      <span class="text-slate-300">Collection Dues (Party Ledger)</span>
-      <span class="font-bold text-white">${fmt(m.invDues)}</span>
-    </div>
-    <div class="flex justify-between items-center bg-slate-900/80 px-3.5 py-2.5 rounded-xl text-xs">
-      <span class="text-slate-300">Less: Credit Dues</span>
-      <span class="font-bold text-amber-300">− ${fmt(m.creditSales)}</span>
-    </div>
-    <div class="flex justify-between items-center bg-slate-900/80 px-3.5 py-2.5 rounded-xl text-xs">
-      <span class="text-slate-300">Less: Unpaid Cash Dues</span>
-      <span class="font-bold text-amber-300">− ${fmt(m.cashDues)}</span>
-    </div>
-    <div class="flex justify-between items-center bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-3 rounded-xl text-xs sm:text-sm">
-      <span class="font-bold text-emerald-300">My Amount (Net Balance)</span>
-      <span class="font-extrabold ${m.myAmount >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmt(m.myAmount)}</span>
-    </div>
-  `;
-
-  // Visual SVG Progress Bars for Honorarium Pharmacies
-  const honItems = (mData.honorarium || []).map(h => {
-    const sales = (h.entries || []).reduce((s, e) => s + (Number(e.sales) || 0), 0);
-    const pct = h.target > 0 ? Math.min(100, (sales / h.target) * 100) : 0;
-    return { name: h.name, target: h.target, sales, pct };
-  });
-
-  document.getElementById('svgChartContainer').innerHTML = `
-    <div class="space-y-3.5">
-      ${honItems.map(item => `
-        <div>
-          <div class="flex justify-between text-xs mb-1">
-            <span class="font-semibold text-slate-200">${esc(item.name)}</span>
-            <span class="text-slate-400"><strong class="text-white">${fmt(item.sales)}</strong> / ${fmt(item.target)} (${item.pct.toFixed(0)}%)</span>
-          </div>
-          <svg class="w-full h-3 rounded-full overflow-hidden" viewBox="0 0 100 6" preserveAspectRatio="none">
-            <rect x="0" y="0" width="100" height="6" fill="#1e293b" rx="3" />
-            <rect x="0" y="0" width="${item.pct}" height="6" fill="${item.pct >= 100 ? '#10b981' : '#6366f1'}" rx="3" />
-          </svg>
-        </div>
-      `).join('')}
-    </div>
-  `;
+  // Compact: My Amount + Total Cost (replaces old Closing card + DCC overview on Dashboard)
+  const sumEl = document.getElementById('dashSummaryGrid');
+  if (sumEl) {
+    sumEl.innerHTML = `
+      <div class="hl" style="background:linear-gradient(145deg,rgba(16,185,129,.18),rgba(15,23,42,.9));border-color:rgba(52,211,153,.28);cursor:pointer" onclick="switchTab('closing')">
+        <small>My Amount</small>
+        <b class="${m.myAmount >= 0 ? 'text-emerald-400' : 'text-rose-400'}" style="color:inherit">${fmt(m.myAmount)}</b>
+        <em>from Closing · tap for details</em>
+      </div>
+      <div class="hl" style="background:linear-gradient(145deg,rgba(244,63,94,.14),rgba(15,23,42,.9));border-color:rgba(251,113,133,.28);cursor:pointer" onclick="switchTab('cost')">
+        <small>Total Cost</small>
+        <b style="color:#fb7185">${fmt(m.costSpent || 0)}</b>
+        <em>from Cost · tap for details</em>
+      </div>
+    `;
+  }
 
   // Top Outstanding Dues Cards (Clickable for 1-tap collection)
   const dueList = (mData.invoices || [])
@@ -2356,6 +2339,34 @@ function setInvFilter(f) {
 function renderInvoices() {
   const mData = appData[currentMonth];
   const q = (document.getElementById('searchCust').value || '').toLowerCase().trim();
+  const allMonths = !!(document.getElementById('searchAllMonths') && document.getElementById('searchAllMonths').checked);
+  const allBox = document.getElementById('allMonthsResults');
+  if (allBox) {
+    if (allMonths && q.length >= 2) {
+      const hits = [];
+      Object.keys(appData).forEach(month => {
+        (appData[month].invoices || []).forEach((inv, idx) => {
+          if (!String(inv.customer || '').toLowerCase().includes(q) && !String(inv.invoice).includes(q)) return;
+          const col = Object.values(inv.daily || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+          const sales = Number(inv.sales) || 0;
+          hits.push({ month, idx, customer: inv.customer, invoice: inv.invoice, sales, col, due: sales - col });
+        });
+      });
+      hits.sort((a, b) => b.due - a.due);
+      allBox.classList.remove('hidden');
+      allBox.innerHTML = hits.length
+        ? '<div class="text-[11px] font-bold text-slate-400 mb-1">' + hits.length + ' match' + (hits.length > 1 ? 'es' : '') + ' across months</div>' +
+          hits.slice(0, 40).map(h =>
+            '<button type="button" class="w-full text-left px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 flex items-center justify-between gap-2" onclick="currentMonth=\'' + String(h.month).replace(/'/g, "\\'") + '\';initMonthDropdown();switchTab(\'invoices\');var c=document.getElementById(\'searchAllMonths\');if(c)c.checked=false;var s=document.getElementById(\'searchCust\');if(s)s.value=\'' + String(h.customer||'').replace(/'/g, "\\'") + '\';renderAll();">' +
+            '<span><b class="text-white text-xs">' + esc(h.customer) + '</b> <span class="text-slate-500 text-[10px]">· ' + esc(h.month) + ' · #' + esc(h.invoice) + '</span></span>' +
+            '<span class="text-rose-400 text-xs font-bold">' + fmt(h.due) + '</span></button>'
+          ).join('')
+        : '<div class="text-xs text-slate-500 py-2">No parties found in other months</div>';
+    } else {
+      allBox.classList.add('hidden');
+      allBox.innerHTML = '';
+    }
+  }
   const favDay = favTodayDay();
   let totalCol = 0, totalDue = 0;
 
@@ -4639,12 +4650,16 @@ function renderFavFocus(mData, day) {
 const SETTINGS_KEY = 'pharmasia_settings_v1';
 const DEFAULT_SETTINGS = {
   theme: 'dark', font: 'normal', compact: false,
-  lockOn: false, pinHash: '', pinSalt: '', pinLen: 4, lockAfter: 60,
+  lockOn: false, pinHash: '', pinSalt: '', pinLen: 4, lockAfter: 60, bioOn: false,
   backupReminder: true, backupDays: 7, lastBackupAt: 0, lastPromptAt: 0, installedAt: 0,
   syncWarn: true, showToday: true, showPromises: true, quickCollect: 'fav', recurringAuto: true, showAfterCost: true,
   showArchived: false,
   tbUndo: true, tbSync: true, tbMonth: true, tbNewMonth: true, tbArchive: false, tbDelete: false, tbDownload: true, tbSyncBadge: true,
-  showFab: true, showPdf: true
+  showFab: true, showPdf: true,
+  tabDashboard: true, tabInvoices: true, tabHonorarium: true, tabSales: true, tabCost: true, tabClosing: true,
+  // Templates used when creating a new month
+  tplHonorarium: 'Sohel Pharmacy|24000\nSusanto Pharmacy|24000\nSumon med Hall 2|12000\nLife Pharma|12000',
+  tplLosses: 'Shepon+Boss\nSohel+Sun\nSumon 2\nBaishakhi+ Muzahid\nLife+Bhai bahi'
 };
 const ARCH_KEY = 'pharmasia_archived_months_v1';
 function loadArchivedSet() {
@@ -4689,6 +4704,24 @@ function applySettings() {
   document.querySelectorAll('.pdf-row, #pdfBtnCollection, button.cx-btn.pdf').forEach(el => {
     el.style.display = settings.showPdf !== false ? '' : 'none';
   });
+  const tabMap = {
+    dashboard: settings.tabDashboard !== false,
+    invoices: settings.tabInvoices !== false,
+    honorarium: settings.tabHonorarium !== false,
+    sales: settings.tabSales !== false,
+    cost: settings.tabCost !== false,
+    closing: settings.tabClosing !== false
+  };
+  document.querySelectorAll('.nav-pill, .mob-nav').forEach(btn => {
+    const tab = btn.getAttribute('data-tab');
+    if (tab && Object.prototype.hasOwnProperty.call(tabMap, tab)) {
+      btn.style.display = tabMap[tab] ? '' : 'none';
+    }
+  });
+  if (typeof activeTabId !== 'undefined' && tabMap[activeTabId] === false) {
+    const first = ['dashboard', 'invoices', 'sales', 'honorarium', 'closing', 'cost'].find(t => tabMap[t]);
+    if (first) switchTab(first);
+  }
 }
 function setSetting(k, v) { settings[k] = v; saveSettings(); applySettings(); renderSettings(); try { initMonthDropdown(); renderAll(); } catch (e) { /* not ready */ } }
 function toggleSetting(k) { setSetting(k, !settings[k]); }
@@ -4735,9 +4768,10 @@ function renderSettings() {
       <div class="st-row"><span>App lock (PIN)<small>Ask for a PIN when the app opens</small></span><button class="st-switch ${settings.lockOn ? 'on' : ''}" role="switch" aria-checked="${settings.lockOn}" aria-label="App lock" onclick="toggleLock()"></button></div>
       ${settings.lockOn ? `
         <div class="st-row"><span>Lock again after leaving the app</span>${stSelect('lockAfter', [[0, 'Immediately'], [60, '1 min'], [300, '5 min'], [900, '15 min'], [-1, 'Never']], true)}</div>
+        ${stSwitch('bioOn', 'Fingerprint / Face ID', 'Show biometric button on lock screen (device support needed)')}
         <button class="st-btn" onclick="changePin()"><span>Change PIN</span><small>${settings.pinLen} digits</small></button>` : `
         <div class="st-row"><span>PIN length</span>${stSelect('pinLen', [[4, '4 digits'], [6, '6 digits']], true)}</div>`}
-      <div class="st-note">The PIN keeps casual snoops out. It is stored only on this device, so keep a backup file in case you forget it.</div>
+      <div class="st-note">PIN is stored only on this device. Keep a backup file if you forget it. Biometric uses the device fingerprint / Face ID when available.</div>
     </div>
 
     <div class="st-sec"><h4>Backup</h4>
@@ -4771,8 +4805,29 @@ function renderSettings() {
       <button class="st-btn" onclick="closeSettingsModal();openCloudModal()"><span>Google account sync</span><small>open</small></button>
     </div>
 
+    <div class="st-sec"><h4>Tabs (show / hide)</h4>
+      <div class="st-note">Home screen tabs – turn off ones you do not use.</div>
+      ${stSwitch('tabDashboard', 'Dashboard', 'Overview & KPIs')}
+      ${stSwitch('tabInvoices', 'Collection', 'Parties & dues')}
+      ${stSwitch('tabSales', 'Sales', 'Day-wise sales')}
+      ${stSwitch('tabHonorarium', 'DCC', 'Honorarium & Gavicool')}
+      ${stSwitch('tabClosing', 'Closing', 'Monthly closing')}
+      ${stSwitch('tabCost', 'Cost', 'Expenses & budget')}
+    </div>
+
     <div class="st-sec"><h4>Danger zone</h4>
-      <button class="st-btn red" onclick="resetToOriginal()"><span>Reset to original Excel data</span><small>asks first</small></button>
+      <button class="st-btn red" onclick="resetToOriginal()"><span>Reset to original Excel data</span><small>your seed numbers</small></button>
+      <button class="st-btn red" onclick="resetToEmpty()"><span>Reset to blank month</span><small>empty demo start</small></button>
+    </div>
+
+    <div class="st-sec"><h4>About & Support</h4>
+      <div class="st-note" style="line-height:1.55">
+        <b>Monthly Cost</b> · v${APP_VERSION}<br>
+        Cache: ${SW_CACHE}<br>
+        Made by <b>Md Zunaed</b><br>
+        Email: <a href="mailto:md.zunaed88@gmail.com" style="color:#5eead4">md.zunaed88@gmail.com</a><br>
+        Phone: <a href="tel:+8801855576254" style="color:#5eead4">01855576254</a>
+      </div>
     </div>
     <div class="st-note" style="text-align:center;margin-top:14px">Monthly Cost · Md Zunaed</div>`;
 }
@@ -4856,6 +4911,8 @@ function showPin(mode, title, sub, after) {
   document.getElementById('lkSub').textContent = sub || '';
   document.getElementById('lkForgot').style.display = mode === 'unlock' ? '' : 'none';
   document.getElementById('lkCancel').style.display = mode === 'unlock' ? 'none' : '';
+  const bioBtn = document.getElementById('lkBio');
+  if (bioBtn) bioBtn.style.display = (mode === 'unlock' && settings.bioOn && window.PublicKeyCredential) ? 'inline-flex' : 'none';
   if (!document.getElementById('lkPad').children.length) buildPad();
   renderDots();
   document.getElementById('lockScreen').style.display = 'flex';
@@ -4865,6 +4922,29 @@ function lockNow() {
   if (!(settings.lockOn && settings.pinHash)) return;
   document.documentElement.setAttribute('data-locked', '1');
   showPin('unlock', 'Enter PIN', 'Monthly Cost is locked');
+}
+async function tryBiometric() {
+  if (!settings.bioOn || !window.PublicKeyCredential) { showToast('Biometric not available'); return; }
+  try {
+    const ok = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+    if (!ok) { showToast('No fingerprint / Face ID on this device'); return; }
+    await navigator.credentials.get({
+      publicKey: {
+        challenge: crypto.getRandomValues(new Uint8Array(32)),
+        timeout: 60000,
+        userVerification: 'required',
+        rpId: location.hostname || 'localhost'
+      }
+    });
+  } catch (e) {
+    if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) return;
+    showToast('Use PIN instead');
+    return;
+  }
+  document.documentElement.removeAttribute('data-locked');
+  hidePin();
+  setTimeout(checkBackupReminder, 1500);
+  showToast('Unlocked');
 }
 function pinKey(k) {
   if (Date.now() < lk.until) return;
@@ -4936,6 +5016,15 @@ function closeNewMonthModal() {
   modal.classList.remove('flex');
 }
 
+function parseHonTemplate(txt) {
+  return String(txt || '').split('\n').map(l => l.trim()).filter(Boolean).map(line => {
+    const parts = line.split('|');
+    return { name: (parts[0] || '').trim() || 'Pharmacy', target: Number(parts[1]) || 0, entries: [] };
+  });
+}
+function parseLossTemplate(txt) {
+  return String(txt || '').split('\n').map(l => l.trim()).filter(Boolean).map(name => ({ name, amount: 0 }));
+}
 function createNewMonth() {
   const name = document.getElementById('nmName').value.trim();
   if (!name || appData[name]) return;
@@ -4959,17 +5048,20 @@ function createNewMonth() {
     });
   }
 
+  const honTpl = parseHonTemplate(settings.tplHonorarium);
+  const lossTpl = parseLossTemplate(settings.tplLosses);
+
   appData[name] = {
     target: prev ? prev.target : 209461,
     invoices: carriedInvoices,
-    honorarium: [
+    honorarium: honTpl.length ? honTpl : [
       { name: 'Sohel Pharmacy', target: 24000, entries: [] },
       { name: 'Susanto Pharmacy', target: 24000, entries: [] },
       { name: 'Sumon med Hall 2', target: 12000, entries: [] },
       { name: 'Life Pharma', target: 12000, entries: [] }
     ],
     monthlySales: [],
-    losses: [
+    losses: lossTpl.length ? lossTpl : [
       { name: 'Shepon+Boss', amount: 0 },
       { name: 'Sohel+Sun', amount: 0 },
       { name: 'Sumon 2', amount: 0 },
@@ -5010,7 +5102,13 @@ function exportJSON() {
   downloadBlob(new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' }), `Pharmasia_Backup_AllMonths_${todayISO()}.json`);
   showToast('All months JSON downloaded');
 }
-
+function exportCurrentMonthJSON() {
+  const one = {};
+  one[currentMonth] = appData[currentMonth];
+  markBackup();
+  downloadBlob(new Blob([JSON.stringify(one, null, 2)], { type: 'application/json' }), `Pharmasia_${String(currentMonth).replace(/\s+/g, '_')}_${todayISO()}.json`);
+  showToast(currentMonth + ' JSON downloaded');
+}
 function exportAllMonthsJSON() {
   exportJSON();
 }
@@ -5086,6 +5184,16 @@ function resetToOriginal() {
   initMonthDropdown();
   closeSettingsModal();
   saveData('Reset to Excel data');
+}
+function resetToEmpty() {
+  if (!confirm('Everything will be cleared and a blank current month will be created.\nGoogle sync (if on) will also be replaced.\nContinue?')) return;
+  appData = getEmptySeed();
+  currentMonth = pickStartMonth();
+  histStack = []; redoStack = [];
+  try { persistHistory(); } catch (e) {}
+  initMonthDropdown();
+  closeSettingsModal();
+  saveData('Reset to blank month');
 }
 
 function renderAll() {
