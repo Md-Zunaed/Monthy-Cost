@@ -143,6 +143,27 @@
     .cx-spark svg { width:100%; height:64px; display:block; }
     .cx-spark-cap { display:flex; justify-content:space-between; font-size:11px; color:#94a3b8; margin-top:6px; }
     .cx-spark-cap b { color:#f4d98a; }
+    .cx-bars { display:flex; align-items:flex-end; gap:1px; height:72px; width:100%; }
+    .cx-bar-col { flex:1 1 0; min-width:0; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; cursor:pointer; border-radius:4px; padding:0 0.5px; transition:background .12s; }
+    .cx-bar-col:hover, .cx-bar-col.on { background:rgba(94,234,212,.12); }
+    .cx-bar-col .cx-bar { width:100%; max-width:14px; border-radius:3px 3px 1px 1px; min-height:2px; background:linear-gradient(180deg,#5eead4,#0f766e); }
+    .cx-bar-col.peak .cx-bar { background:linear-gradient(180deg,#f4d98a,#b45309); }
+    .cx-bar-col.empty .cx-bar { background:rgba(148,163,184,.22); }
+    .cx-bar-col span { display:block; font-size:8.5px; font-weight:700; color:#64748b; line-height:1.2; margin-top:3px; }
+    .cx-bar-col.on span, .cx-bar-col:hover span { color:#5eead4; }
+    .cx-day-detail { margin-top:10px; border-radius:14px; border:1px solid rgba(94,234,212,.28); background:rgba(15,23,42,.85); padding:10px 12px; }
+    .cx-day-detail .dd-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+    .cx-day-detail .dd-top b { font-size:13px; color:#fff; font-weight:800; }
+    .cx-day-detail .dd-top span { font-size:11px; color:#94a3b8; font-weight:600; }
+    .cx-day-detail .dd-close { border:0; background:transparent; color:#94a3b8; font-size:12px; font-weight:700; cursor:pointer; }
+    .cx-day-detail .dd-close:hover { color:#fff; }
+    .cx-day-detail .dd-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-top:1px solid rgba(148,163,184,.12); font-size:12px; color:#e2e8f0; cursor:pointer; }
+    .cx-day-detail .dd-row:first-of-type { border-top:0; }
+    .cx-day-detail .dd-row em { font-style:normal; color:#94a3b8; font-size:11px; }
+    .cx-day-detail .dd-row strong { color:#fda4af; font-weight:800; white-space:nowrap; }
+    .cx-day-detail .dd-empty { font-size:12px; color:#64748b; padding:4px 0; }
+    .cx-day-detail .dd-add { margin-top:8px; font-size:11px; font-weight:700; color:#5eead4; background:transparent; border:1px solid rgba(94,234,212,.35); border-radius:10px; padding:6px 10px; cursor:pointer; }
+    .cx-day-detail .dd-add:hover { background:rgba(20,184,166,.12); }
     .cx-kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
     .cx-kpi { border-radius:16px; padding:13px 14px; border:1px solid rgba(255,255,255,.07); background:rgba(15,23,42,.75); }
     .cx-kpi small { display:block; font-size:10.5px; font-weight:700; color:#94a3b8; letter-spacing:.04em; text-transform:uppercase; }
@@ -473,12 +494,26 @@
     .dl-tile b { display:flex; align-items:center; gap:7px; font-size:13.5px; color:#fff; }
     .dl-tile b::before { content:"PDF"; font-size:9px; font-weight:800; background:#f43f5e; color:#fff; padding:2px 5px; border-radius:5px; letter-spacing:.03em; }
     .dl-tile small { display:block; font-size:10.5px; color:#94a3b8; margin-top:5px; line-height:1.35; font-weight:500; }
-    .pdf-row { display:flex; gap:8px; flex-wrap:wrap; }
+    .pdf-row { display:flex; gap:10px; flex-wrap:wrap; align-items:stretch; justify-content:space-between; }
     .pdf-row .cx-btn { gap:6px; }
     .pdf-row .cx-btn::before { content:"PDF"; font-size:9px; font-weight:800; background:#f43f5e; color:#fff; padding:2px 5px; border-radius:5px; }
-
-    .pdf-row { justify-content:flex-end; }
     .cx-btn.pdf::before { content:"PDF"; font-size:9px; font-weight:800; background:#f43f5e; color:#fff; padding:2px 5px; border-radius:5px; }
+    /* Daily cost live feed (dashboard, left of PDF button) */
+    .dcf { flex:1 1 220px; min-width:0; max-width:100%; border-radius:14px; border:1px solid rgba(251,113,133,.28); background:linear-gradient(145deg,rgba(244,63,94,.12),rgba(15,23,42,.88)); padding:10px 12px; display:flex; flex-direction:column; gap:6px; }
+    .dcf-top { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .dcf-top small { font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#fda4af; }
+    .dcf-top b { font-size:15px; font-weight:800; color:#fb7185; }
+    .dcf-meta { font-size:10.5px; color:#94a3b8; font-weight:600; }
+    .dcf-feed { display:flex; gap:6px; overflow-x:auto; padding-bottom:1px; scrollbar-width:thin; }
+    .dcf-item { flex:none; max-width:160px; border-radius:10px; border:1px solid rgba(255,255,255,.07); background:rgba(15,23,42,.75); padding:6px 9px; font-size:11px; color:#e2e8f0; }
+    .dcf-item em { display:block; font-style:normal; font-size:10px; color:#94a3b8; margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .dcf-item strong { color:#fda4af; font-weight:800; }
+    .dcf-empty { font-size:11px; color:#64748b; padding:2px 0; }
+    .dcf-link { font-size:10.5px; font-weight:700; color:#5eead4; cursor:pointer; border:0; background:transparent; padding:0; }
+    .dcf-link:hover { color:#99f6e4; }
+    /* Cost sparkline date axis */
+    .cx-spark-axis { display:flex; justify-content:space-between; gap:2px; margin-top:4px; font-size:9.5px; font-weight:700; color:#64748b; letter-spacing:.02em; }
+    .cx-spark-axis span { flex:none; min-width:0; text-align:center; }
     /* smaller month box next to Sync */
     #monthSelect { width:6.4rem; padding:0.3rem 1.35rem 0.3rem 0.5rem !important; font-size:11px !important; border-radius:0.65rem !important; text-overflow:ellipsis; }
     #monthSelect + svg { width:0.75rem !important; height:0.75rem !important; right:0.4rem !important; }
@@ -700,6 +735,7 @@
     <!-- ==================== TAB 1: DASHBOARD ==================== -->
     <section id="view-dashboard" class="animate-view space-y-5">
       <div class="pdf-row" id="pdfRowDash">
+        <div id="dashCostFeed" class="dcf" aria-live="polite"></div>
         <button class="cx-btn" onclick="exportDashboardPdf()" title="Dashboard report for this month">Dashboard report</button>
       </div>
       <div id="dashExtras"></div>
@@ -746,10 +782,10 @@
       <div class="glass-card rounded-2xl p-5">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h3 class="text-sm font-bold text-white">★ Favorite Parties</h3>
-            <p class="text-[11px] text-slate-400">Star-marked parties from Collection · tap to collect</p>
+            <h3 class="text-sm font-bold text-white">Top Outstanding Party Dues</h3>
+            <p class="text-[11px] text-slate-400">Tap any party to record today's collection immediately</p>
           </div>
-          <button onclick="switchTab('invoices');setInvFilter('fav')" class="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl border border-slate-700 transition">View Favorites</button>
+          <button onclick="switchTab('invoices')" class="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl border border-slate-700 transition">View All</button>
         </div>
         <div id="dashDuesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
@@ -1503,8 +1539,8 @@ function getEmptySeed() {
     }
   });
 }
-const APP_VERSION = '1.6.3';
-const SW_CACHE = 'pharmasia-v28';
+const APP_VERSION = '1.6.6';
+const SW_CACHE = 'pharmasia-v31';
 const STORAGE_KEY = 'pharmasia_premium_v2';
 const CLOUD_SETTINGS_KEY = 'pharmasia_cloud_settings_v1';
 const IDB_NAME = 'pharmasia_db_v1';
@@ -1656,12 +1692,6 @@ function setupPwaSupport() {
   const linkEl = document.getElementById('dynamicManifestLink');
   if (linkEl) linkEl.href = './manifest.webmanifest';
   if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
-    let refreshing = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (refreshing) return;
-      refreshing = true;
-      window.location.reload();
-    });
     navigator.serviceWorker.register('./sw.js').then(reg => {
       // Check for updates when app opens
       try { reg.update(); } catch (e) { /* ignore */ }
@@ -1670,8 +1700,7 @@ function setupPwaSupport() {
         if (!nw) return;
         nw.addEventListener('statechange', () => {
           if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-            showToast('Update found – applying…');
-            try { nw.postMessage('SKIP_WAITING'); } catch (e) { /* ignore */ }
+            showToast('Update ready – reopen app to apply');
           }
         });
       });
@@ -2093,20 +2122,46 @@ function toggleArchiveCurrentMonth() {
 function sharePartyDue(idx, channel) {
   const inv = appData[currentMonth] && appData[currentMonth].invoices[idx];
   if (!inv) return;
-  const col = Object.values(inv.daily || {}).reduce((a, b) => a + (Number(b) || 0), 0);
   const sales = Number(inv.sales) || 0;
+  const daily = inv.daily || {};
+  // Day-wise collections sorted by date (day number in month)
+  const dayKeys = Object.keys(daily)
+    .filter(k => (Number(daily[k]) || 0) > 0)
+    .sort((a, b) => Number(a) - Number(b));
+  let running = sales;
+  const col = dayKeys.reduce((s, k) => s + (Number(daily[k]) || 0), 0);
   const due = sales - col;
   const lines = [
     'Assalamu alaikum, ' + (inv.customer || 'Party') + ',',
     '',
     'Month: ' + currentMonth,
     'Bill: ' + fmt(sales),
-    'Collected: ' + fmt(col),
-    'Due: ' + fmt(due),
+    '',
   ];
+  if (dayKeys.length) {
+    lines.push('Collections:');
+    dayKeys.forEach(day => {
+      const amt = Number(daily[day]) || 0;
+      running -= amt;
+      // Label: "5 Dec" style using current month name
+      let dLabel = 'Day ' + day;
+      try {
+        const r = monthRangeISO();
+        if (r) {
+          const iso = r.min.slice(0, 8) + String(day).padStart(2, '0');
+          const dt = new Date(iso + 'T00:00:00');
+          if (!isNaN(dt)) dLabel = dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+        }
+      } catch (e) { /* keep Day N */ }
+      lines.push(dLabel + ': ' + fmt(amt) + '  → remaining ' + fmt(Math.max(0, running)));
+    });
+    lines.push('');
+  }
+  lines.push('Total collected: ' + fmt(col));
+  lines.push('Due: ' + fmt(due));
   if (inv.note) lines.push('Note: ' + inv.note);
   if (inv.promise) lines.push('Promise date: ' + inv.promise);
-  lines.push('', '— Monthly Cost');
+  lines.push('', '— Md. Zunaed');
   const text = lines.join('\n');
   if (channel === 'sms') {
     const url = 'sms:?body=' + encodeURIComponent(text);
@@ -2262,10 +2317,46 @@ function computeMetrics(mData) {
 }
 
 // ==================== RENDER DASHBOARD ====================
+function renderDashCostFeed(mData) {
+  const el = document.getElementById('dashCostFeed');
+  if (!el) return;
+  const costs = (mData && mData.costs) || [];
+  const today = todayISO();
+  const yDate = new Date(); yDate.setDate(yDate.getDate() - 1);
+  const yIso = isoLocal(yDate);
+  let todayTotal = 0, yTotal = 0;
+  const todayItems = [];
+  costs.forEach(c => {
+    const a = Number(c.amount) || 0;
+    if (c.date === today) { todayTotal += a; todayItems.push(c); }
+    else if (c.date === yIso) yTotal += a;
+  });
+  todayItems.sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0));
+  const dateLbl = new Date(today + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  const feed = todayItems.length
+    ? `<div class="dcf-feed">${todayItems.slice(0, 8).map(c => {
+        const label = (c.note && String(c.note).trim()) || (c.title && String(c.title).trim()) || c.category || 'Cost';
+        return `<div class="dcf-item"><em>${esc(label)}</em><strong>${fmt(c.amount)}</strong></div>`;
+      }).join('')}${todayItems.length > 8 ? `<div class="dcf-item"><em>+${todayItems.length - 8} more</em></div>` : ''}</div>`
+    : `<div class="dcf-empty">No cost logged today · tap Cost to add</div>`;
+  el.innerHTML = `
+    <div class="dcf-top">
+      <div>
+        <small>Daily Cost · ${esc(dateLbl)}</small>
+        <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+          <b>${fmt(todayTotal)}</b>
+          <span class="dcf-meta">${todayItems.length ? todayItems.length + (todayItems.length === 1 ? ' entry' : ' entries') : 'live feed'}${yTotal ? ' · yesterday ' + fmt(yTotal) : ''}</span>
+        </div>
+      </div>
+      <button type="button" class="dcf-link" onclick="switchTab('cost')">Open Cost →</button>
+    </div>
+    ${feed}`;
+}
 function renderDashboard() {
   const mData = appData[currentMonth];
   const m = computeMetrics(mData);
   renderDashExtras(mData, m);
+  renderDashCostFeed(mData);
 
   document.getElementById('heroSalesVal').textContent = fmt(m.totalMonthlySales);
   document.getElementById('targetInput').value = m.target;
@@ -2299,39 +2390,31 @@ function renderDashboard() {
     `;
   }
 
-  // Favorite Parties (star-marked from Collection) – all favorites, no limit
-  const favDay = favTodayDay();
-  const favList = (mData.invoices || [])
+  // Top Outstanding Dues Cards (Clickable for 1-tap collection)
+  const dueList = (mData.invoices || [])
     .map((inv, idx) => {
       const col = Object.values(inv.daily || {}).reduce((a, b) => a + (Number(b) || 0), 0);
-      const sales = Number(inv.sales) || 0;
-      const due = sales - col;
-      const todayAmt = favDay ? (Number((inv.daily || {})[favDay]) || 0) : 0;
-      return { ...inv, idx, col, sales, due, todayAmt };
+      return { ...inv, idx, col, due: (Number(inv.sales) || 0) - col };
     })
-    .filter(x => !!x.fav)
-    .sort((a, b) => {
-      const aDone = a.todayAmt > 0 ? 1 : 0;
-      const bDone = b.todayAmt > 0 ? 1 : 0;
-      if (aDone !== bDone) return aDone - bDone;
-      return b.due - a.due;
-    });
+    .filter(x => x.due > 0)
+    .sort((a, b) => b.due - a.due)
+    .slice(0, 6);
 
-  document.getElementById('dashDuesList').innerHTML = favList.length
-    ? favList.map(d => `
+  document.getElementById('dashDuesList').innerHTML = dueList.length
+    ? dueList.map(d => `
         <div onclick="openPartyModal(${d.idx})" class="bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/40 rounded-xl p-3.5 cursor-pointer transition flex items-center justify-between">
-          <div class="min-w-0">
-            <div class="text-[10px] font-bold text-amber-400/90">★ Favorite · Inv #${d.invoice || d.idx + 1}</div>
-            <div class="text-xs sm:text-sm font-bold text-white truncate">${esc(d.customer)}</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Paid: ${fmt(d.col)} / ${fmt(d.sales)}${favDay && d.todayAmt > 0 ? ' · <span class="text-emerald-400">today ' + fmt(d.todayAmt) + '</span>' : ''}</div>
+          <div>
+            <div class="text-[10px] font-bold text-slate-400">Inv #${d.invoice || d.idx + 1}</div>
+            <div class="text-xs sm:text-sm font-bold text-white">${esc(d.customer)}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Paid: ${fmt(d.col)} / ${fmt(d.sales)}</div>
           </div>
-          <div class="text-right flex-none ml-2">
-            <div class="text-xs sm:text-sm font-extrabold ${d.due > 0 ? 'text-rose-400' : 'text-emerald-400'}">${d.due > 0 ? fmt(d.due) : 'Settled'}</div>
-            <span class="inline-block mt-1 text-[10px] font-bold ${d.todayAmt > 0 ? 'text-emerald-300 bg-emerald-500/15' : 'text-emerald-400 bg-emerald-500/10'} px-2 py-0.5 rounded-md">${d.todayAmt > 0 ? '✓ Today' : '+ Collect'}</span>
+          <div class="text-right">
+            <div class="text-xs sm:text-sm font-extrabold text-rose-400">${fmt(d.due)}</div>
+            <span class="inline-block mt-1 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">+ Collect</span>
           </div>
         </div>
       `).join('')
-    : `<div class="col-span-full text-center py-6 text-xs text-slate-400">No favorite parties yet.<br>Go to <b class="text-slate-300">Collection</b> and tap ★ on a party card to pin it here.</div>`;
+    : `<div class="col-span-full text-center py-6 text-xs text-slate-400">No pending dues for ${esc(currentMonth)}. Tap "+ Quick Entry" to add a party!</div>`;
 }
 
 function updateTarget(val) {
@@ -2611,7 +2694,6 @@ function addSaleToPartyModal() {
 
 function savePartyModal() {
   const inv = appData[currentMonth].invoices[editingPartyIdx];
-  const prevCol = Object.values(inv.daily || {}).reduce((a, b) => a + (Number(b) || 0), 0);
   inv.customer = document.getElementById('pmEditName').value.trim() || inv.customer;
   inv.sales = Number(document.getElementById('pmEditSales').value) || 0;
   inv.note = document.getElementById('pmNote').value.trim().slice(0, 200);
@@ -2623,8 +2705,6 @@ function savePartyModal() {
     if (v !== 0) daily[String(d)] = v;
   }
   inv.daily = daily;
-  const newCol = Object.values(daily).reduce((a, b) => a + (Number(b) || 0), 0);
-  if (newCol > prevCol) clearFavAfterCollect(inv);
   closePartyModal();
   saveData(`Updated ${inv.customer}`);
 }
@@ -2960,7 +3040,6 @@ function submitQuickCollection() {
   const inv = appData[currentMonth].invoices[Number(idx)];
   if (!inv.daily) inv.daily = {};
   inv.daily[day] = (Number(inv.daily[day]) || 0) + amt;
-  clearFavAfterCollect(inv);
 
   closeQuickModal();
   saveData(`Collected ${fmt(amt)} from ${inv.customer}`);
@@ -3073,13 +3152,21 @@ function renderCost() {
     if (n >= 1 && n <= nDays) daily[n - 1] += Number(c.amount) || 0;
   });
   const maxD = Math.max(...daily, 0), peak = maxD > 0 ? daily.indexOf(maxD) : -1;
-  const bw = 300 / nDays;
-  const bars = daily.map((v, i) => {
-    const h = maxD > 0 ? Math.max(v > 0 ? 4 : 2, v / maxD * 56) : 2;
-    const fill = i === peak ? '#e8c56b' : (v > 0 ? 'url(#cxBar)' : 'rgba(148,163,184,.22)');
-    return `<rect x="${(i * bw + bw * .15).toFixed(2)}" y="${(60 - h).toFixed(2)}" width="${(bw * .7).toFixed(2)}" height="${h.toFixed(2)}" rx="${Math.min(2.5, bw * .3).toFixed(2)}" fill="${fill}"><title>Day ${i + 1}: ${fmt(v)}</title></rect>`;
-  }).join('');
   const mLabel = range ? new Date(range.min + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short' }) : '';
+  const yLabel = range ? new Date(range.min + 'T00:00:00').getFullYear() : '';
+  const dayDateLabel = (dayNum) => {
+    if (!range) return String(dayNum);
+    const iso = range.min.slice(0, 8) + String(dayNum).padStart(2, '0');
+    const dt = new Date(iso + 'T00:00:00');
+    return isNaN(dt) ? String(dayNum) : dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  };
+  const barCols = daily.map((v, i) => {
+    const hPct = maxD > 0 ? Math.max(v > 0 ? 8 : 3, v / maxD * 100) : 3;
+    const cls = (i === peak && maxD > 0 ? 'peak ' : '') + (v <= 0 ? 'empty' : '');
+    const dLabel = dayDateLabel(i + 1);
+    return `<div class="cx-bar-col ${cls}" data-day="${i + 1}" title="${dLabel}: ${fmt(v)}" onclick="showCostDay(${i + 1})"><div class="cx-bar" style="height:${hPct.toFixed(1)}%"></div><span>${i + 1}</span></div>`;
+  }).join('');
+  const peakLabel = peak >= 0 ? dayDateLabel(peak + 1) : '';
   document.getElementById('costHero').innerHTML = `
     <div class="cx-hero-top">
       <div>
@@ -3102,10 +3189,9 @@ function renderCost() {
       <div class="cx-legend">${split.map(x => `<span style="--c:${costColor(x.k)}">${esc(x.k)} <b>${fmt(x.v)}</b></span>`).join('')}</div>` : `
       <div class="cx-split"></div><div class="cx-sub">No costs recorded yet this month</div>`}
     <div class="cx-spark">
-      <svg viewBox="0 0 300 60" preserveAspectRatio="none">
-        <defs><linearGradient id="cxBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>${bars}
-      </svg>
-      <div class="cx-spark-cap"><span>${mLabel} 1</span><span>${maxD > 0 ? `Peak day <b>${peak + 1} ${mLabel}</b> · ${fmt(maxD)}` : 'Daily spending'}</span><span>${nDays}</span></div>
+      <div class="cx-bars" role="list" aria-label="Daily cost 1 to ${nDays}">${barCols}</div>
+      <div class="cx-spark-cap"><span>1–${nDays} ${mLabel}${yLabel ? ' ' + yLabel : ''} · tap a day</span><span>${maxD > 0 ? `Peak <b>${peakLabel}</b> · ${fmt(maxD)}` : 'Daily spending by date'}</span><span>${nDays} days</span></div>
+      <div id="costDayDetail" class="cx-day-detail hidden"></div>
     </div>`;
 
   renderCostAfter(mData);
@@ -4116,6 +4202,40 @@ function applyRecurring(manual) {
 }
 
 function setCostFilter(c) { costFilter = c; renderCost(); }
+function closeCostDay() {
+  const box = document.getElementById('costDayDetail');
+  if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
+  document.querySelectorAll('.cx-bar-col.on').forEach(el => el.classList.remove('on'));
+}
+function showCostDay(dayNum) {
+  const mData = ensureCost(appData[currentMonth]);
+  const range = monthRangeISO();
+  if (!range) return;
+  const iso = range.min.slice(0, 8) + String(dayNum).padStart(2, '0');
+  const label = costDayLabel(iso);
+  const items = (mData.costs || []).map((c, i) => ({ ...c, i, cat: costCatOf(c) })).filter(c => c.date === iso);
+  const total = items.reduce((s, c) => s + (Number(c.amount) || 0), 0);
+  const box = document.getElementById('costDayDetail');
+  if (!box) return;
+  document.querySelectorAll('.cx-bar-col.on').forEach(el => el.classList.remove('on'));
+  const col = document.querySelector('.cx-bar-col[data-day="' + dayNum + '"]');
+  if (col) col.classList.add('on');
+  box.classList.remove('hidden');
+  box.innerHTML = `
+    <div class="dd-top">
+      <div><b>${esc(label)}</b> <span>· ${items.length ? items.length + (items.length === 1 ? ' entry' : ' entries') + ' · ' + fmt(total) : 'no cost'}</span></div>
+      <button type="button" class="dd-close" onclick="closeCostDay()">Close</button>
+    </div>
+    ${items.length
+      ? items.sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0)).map(r => `
+          <div class="dd-row" onclick="openCostModal(${r.i})">
+            <div><div>${esc((r.note && String(r.note).trim()) || (r.title && String(r.title).trim()) || r.cat || 'Cost')}</div><em>${esc(r.cat)}</em></div>
+            <strong>${fmt(r.amount)}</strong>
+          </div>`).join('')
+      : `<div class="dd-empty">No cost on this date.</div>`}
+    <button type="button" class="dd-add" onclick="openCostModal(undefined, { date: '${iso}' })">+ Add cost on ${esc(label)}</button>`;
+  try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* ignore */ }
+}
 function setCostLimit(i, val) {
   const mData = ensureCost(appData[currentMonth]);
   mData.costLimits[COST_LIMIT_CATS[i]] = Math.max(0, Number(val) || 0);
@@ -4537,7 +4657,6 @@ function quickPay(idx, amt) {
   if (!(pay > 0)) return;
   inv.daily = inv.daily || {};
   inv.daily[String(day)] = (Number(inv.daily[String(day)]) || 0) + pay;
-  clearFavAfterCollect(inv);
   saveData('Collected ' + fmt(pay) + ' from ' + inv.customer);
 }
 function clearPromise(idx) {
@@ -4630,10 +4749,6 @@ function toggleFav(idx) {
   suppressHistory = true;                    // a star is not a "data change" – keep it out of the undo list
   try { saveData(null); } finally { suppressHistory = false; }
   showToast(inv.fav ? '★ Added to favorites: ' + inv.customer : 'Taken off favorites: ' + inv.customer);
-}
-/** After collecting from a favorite party, drop the ★ so it leaves the focus / dashboard list */
-function clearFavAfterCollect(inv) {
-  if (inv && inv.fav) inv.fav = false;
 }
 function clearFavs() {
   const list = appData[currentMonth].invoices.filter(i => i.fav);
