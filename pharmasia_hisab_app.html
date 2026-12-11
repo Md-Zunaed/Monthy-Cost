@@ -1499,7 +1499,7 @@ button.action-danger:focus-visible { outline:2px solid #fda4af; outline-offset:3
       <button type="button" onclick="chooseQuickEntry('sale')" class="qe-option"><span class="qe-icon">↗</span><span><b>Daily Sale</b><small>Credit / cash sale</small></span></button>
       <button type="button" onclick="chooseQuickEntry('cost')" class="qe-option qe-cost"><span class="qe-icon">−</span><span><b>Add Cost</b><small>Expense entry</small></span></button>
     </div>
-    <button id="fabBtn" type="button" aria-label="Quick Entry" title="Quick Entry" aria-expanded="false" aria-controls="quickEntryMenu" onclick="openQuickModal()" aria-controls="quickModal" class="flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-400 text-white shadow-xl shadow-violet-500/35 transition active:scale-95 hover:brightness-125">
+    <button id="fabBtn" type="button" aria-label="Quick Entry" title="Quick Entry" aria-expanded="false" aria-controls="quickEntryMenu" onclick="toggleQuickEntryMenu()" class="flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-400 text-white shadow-xl shadow-violet-500/35 transition active:scale-95 hover:brightness-125">
       <svg id="fabIcon" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M12 4v16m8-8H4"/></svg>
     </button>
   </div>
@@ -2722,7 +2722,7 @@ function switchTab(tabId) {
   const fab = document.getElementById('fabBtn');
   if (fab) {
     // One universal + button and one shared Quick Entry menu on every tab.
-    fab.onclick = () => openQuickModal('collection');
+    fab.onclick = () => toggleQuickEntryMenu();
     fab.style.display = '';
   }
   toggleQuickEntryMenu(false);
@@ -5585,7 +5585,7 @@ function applySettings() {
   vis('tbDeleteMonthBtn', !!settings.tbDelete);
   vis('tbDownloadBtn', settings.tbDownload !== false);
   vis('syncStatusBadge', settings.tbSyncBadge !== false);
-  vis('fabBtn', settings.showFab !== false);
+  vis('fabBtn', true);
   document.querySelectorAll('.pdf-row, #pdfBtnCollection, button.cx-btn.pdf').forEach(el => {
     el.style.display = settings.showPdf !== false ? '' : 'none';
   });
