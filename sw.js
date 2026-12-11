@@ -1,5 +1,5 @@
 /* Monthly Cost service worker – offline app shell + optional local CSS */
-const CACHE = 'pharmasia-v31';
+const CACHE = 'pharmasia-v42';
 const SHELL = [
   './',
   './index.html',
@@ -27,7 +27,8 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      // Only remove caches owned by this app; preserve other apps on the same origin.
+      Promise.all(keys.filter((k) => k.startsWith('pharmasia-') && k !== CACHE).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -35,42 +36,42 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+
   const url = new URL(req.url);
   const sameOrigin = url.origin === self.location.origin;
-  // Firebase / Google login / Firestore: always network
+  // Firebase / Google login / Firestore: always network.
   if (!sameOrigin && !CDN_HOSTS.includes(url.hostname)) return;
 
+  const cachePromise = caches.open(CACHE);
+
   if (req.mode === 'navigate') {
+    const network = fetch(req);
+    // Keep the offline shell fresh without making cache writes part of response latency.
+    e.waitUntil(network.then((res) => {
+      if (res && res.ok) return cachePromise.then((cache) => cache.put(req, res.clone()));
+    }).catch(() => {}));
     e.respondWith(
-      fetch(req)
-        .then((res) => {
-          const cp = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, cp));
-          return res;
-        })
-        .catch(() =>
-          caches.match(req).then((m) => m || caches.match('./pharmasia_hisab_app.html'))
-        )
+      network.catch(() => cachePromise.then((cache) =>
+        cache.match(req).then((hit) => hit || cache.match('./pharmasia_hisab_app.html'))
+      ))
     );
     return;
   }
 
   e.respondWith(
-    caches.match(req).then((hit) => {
-      const net = fetch(req)
-        .then((res) => {
-          if (res && (res.ok || res.type === 'opaque')) {
-            const cp = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, cp));
-          }
-          return res;
-        })
-        .catch(() => hit);
-      return hit || net;
+    cachePromise.then((cache) => cache.match(req)).then((hit) => {
+      // Return cached content immediately, while refreshing it in the background.
+      const refresh = fetch(req).then((res) => {
+        if (res && (res.ok || res.type === 'opaque')) {
+          return cachePromise.then((cache) => cache.put(req, res.clone())).then(() => res);
+        }
+        return res;
+      });
+      e.waitUntil(refresh.catch(() => {}));
+      return hit || refresh.catch(() => hit);
     })
   );
 });
-
 self.addEventListener('message', (e) => {
   if (e.data === 'SKIP_WAITING') self.skipWaiting();
 });
