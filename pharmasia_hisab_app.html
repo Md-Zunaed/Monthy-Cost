@@ -668,6 +668,31 @@
     .hl.today b { color:#fde68a; font-size:34px; }
     .hl.coll { background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(15,23,42,.92) 70%); border-color:rgba(52,211,153,.5); }
     .hl.coll b { color:#6ee7b7; font-size:34px; }
+    /* Dashboard cost strip = same pair style as Today/Total Collection */
+    .dcf-cost-pair { grid-template-columns:1fr; }
+    @media (min-width:640px) {
+      .dcf-cost-pair { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+      .dcf-cost-pair .hl + .hl { border-top:0 !important; border-left:1px solid rgba(255,255,255,.12) !important; }
+    }
+    .dcf-cost-pair .hl { min-height:0; }
+    .dcf-cost-pair .hl b { font-size:clamp(22px,4.2vw,34px); }
+    .dcf-cost-pair .dcf-inline-link {
+      display:inline-block; margin-top:8px; border:0; background:transparent;
+      color:#5eead4; font-size:11px; font-weight:800; cursor:pointer; padding:0;
+    }
+    .dcf-cost-pair .dcf-inline-link:hover { color:#99f6e4; }
+    .dash-top-actions {
+      display:flex; justify-content:flex-end; align-items:center; gap:8px;
+      margin:0 0 2px; min-height:0;
+    }
+    .dash-pdf-btn {
+      flex:none !important; padding:8px 12px !important; border-radius:12px !important;
+    }
+    #pdfRowDash .dash-pdf-btn::before {
+      content:""; display:inline-block; width:33px; height:18px;
+      background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2233%22 height=%2218%22 viewBox=%220 0 33 18%22%3E%3Crect x=%220.5%22 y=%220.5%22 width=%2232%22 height=%2217%22 rx=%225%22 fill=%22%23f43f5e%22/%3E%3Ctext x=%2216.5%22 y=%2212.4%22 font-size=%229%22 font-family=%22Arial,sans-serif%22 font-weight=%22900%22 text-anchor=%22middle%22 fill=%22white%22%3EPDF%3C/text%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
     .hl.credit { background:linear-gradient(135deg,rgba(99,102,241,.30),rgba(15,23,42,.92) 70%); border-color:rgba(129,140,248,.5); }
     .hl.credit b { color:#c7d2fe; font-size:25px; }
     .hl.cash { background:linear-gradient(135deg,rgba(20,184,166,.28),rgba(15,23,42,.92) 70%); border-color:rgba(45,212,191,.5); }
@@ -767,6 +792,24 @@
     .sales-target-stat.cash { background:linear-gradient(145deg,rgba(20,184,166,.20),rgba(15,23,42,.18)); }
     .sales-target-stat.total { background:linear-gradient(145deg,rgba(245,158,11,.19),rgba(15,23,42,.18)); }
     .sales-target-stat.credit b { color:#c4b5fd; } .sales-target-stat.cash b { color:#5eead4; } .sales-target-stat.total b { color:#fcd34d; }
+    .dcf-stats-3 { grid-template-columns:repeat(3,minmax(0,1fr)) !important; border-top:1px solid rgba(255,255,255,.10); }
+    .dcf-stat-my { background:linear-gradient(145deg,rgba(16,185,129,.22),rgba(15,23,42,.18)); }
+    .dcf-stat-today { background:linear-gradient(145deg,rgba(245,158,11,.19),rgba(15,23,42,.18)); }
+    .dcf-stat-total { background:linear-gradient(145deg,rgba(99,102,241,.23),rgba(15,23,42,.18)); }
+    .dcf-stat-my b { color:#6ee7b7 !important; }
+    .dcf-stat-today b { color:#fcd34d !important; }
+    .dcf-stat-total b { color:#a5b4fc !important; }
+    .sales-target-panel.dcf .dcf-feed { margin-top:8px; max-height:72px; overflow-y:auto; display:flex; flex-direction:column; gap:4px; }
+    .sales-target-panel.dcf .dcf-item { display:flex; justify-content:space-between; gap:8px; font-size:11px; padding:4px 8px; border-radius:8px; background:rgba(2,6,23,.45); border:1px solid rgba(255,255,255,.06); }
+    .sales-target-panel.dcf .dcf-item em { font-style:normal; color:#cbd5e1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .sales-target-panel.dcf .dcf-item strong { color:#fda4af; font-weight:800; flex:none; }
+    .sales-target-panel.dcf .dcf-empty { font-size:11px; color:#94a3b8; margin-top:6px; }
+    .sales-target-panel.dcf .dcf-link { border:1px solid rgba(52,211,153,.35); background:rgba(16,185,129,.12); color:#6ee7b7; font-size:11px; font-weight:800; padding:6px 10px; border-radius:10px; cursor:pointer; }
+    .sales-target-panel.dcf .dcf-link:hover { background:rgba(16,185,129,.22); }
+    .sales-target-panel.dcf .dcf-meta { display:block; margin-top:4px; font-size:10px; color:#94a3b8; font-weight:600; }
+    #pdfRowDash { align-items:stretch; }
+    #pdfRowDash .sales-target-panel.dcf { flex:1 1 auto; width:100%; min-width:0; }
+
     .sales-target-progress { padding:11px 13px 10px; border-top:1px solid rgba(255,255,255,.10); background:linear-gradient(110deg,rgba(30,41,59,.30),rgba(15,23,42,.18)); }
     .sales-target-line { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:9px; }
     .sales-target-kicker { display:block; font-size:9px; text-transform:uppercase; letter-spacing:.09em; font-weight:800; color:#94a3b8; }
@@ -1220,10 +1263,10 @@ button.action-danger:focus-visible { outline:2px solid #fda4af; outline-offset:3
 
     <!-- ==================== TAB 1: DASHBOARD ==================== -->
     <section id="view-dashboard" class="animate-view space-y-5">
-      <div class="pdf-row" id="pdfRowDash">
-        <div id="dashCostFeed" class="dcf" aria-live="polite"></div>
-        <button class="cx-btn" onclick="exportDashboardPdf()" title="Dashboard report for this month" aria-label="Dashboard report PDF"></button>
+      <div class="dash-top-actions" id="pdfRowDash">
+        <button type="button" class="cx-btn pdf dash-pdf-btn" onclick="exportDashboardPdf()" title="Dashboard report for this month" aria-label="Dashboard report PDF"></button>
       </div>
+      <div id="dashCostFeed" class="dcf" aria-live="polite"></div>
       <div id="dashExtras"></div>
       
       <!-- Monthly Sales Target: compact three-part glass panel -->
@@ -1864,7 +1907,7 @@ button.action-danger:focus-visible { outline:2px solid #fda4af; outline-offset:3
   <div id="syncModal" class="ov hidden">
     <div class="ov-card">
       <h3>Two devices changed your data</h3>
-      <p>Your phone and another device both have changes the other does not have. Choose which version to keep. The other one is saved in Change history, so nothing is lost.</p>
+      <p><b>Nothing is deleted until you choose.</b> Phone and another device both have changes. Prefer: (1) save both backups, then (2) Keep device, Use cloud, or Merge unique months. Sync stays paused until you decide.</p>
       <div class="sy-two">
         <div><b>This device</b><span id="syLocalWhen"></span></div>
         <div><b>Cloud (other device)</b><span id="syRemoteWhen"></span></div>
@@ -1873,6 +1916,7 @@ button.action-danger:focus-visible { outline:2px solid #fda4af; outline-offset:3
       <div class="ov-btns" style="flex-direction:column">
         <button class="ok" onclick="resolveKeepLocal()">Keep this device's data</button>
         <button onclick="resolveUseCloud()" style="border-color:rgba(251,191,36,.45);color:#fcd34d">Use the cloud data instead</button>
+        <button onclick="resolveMergeUniqueMonths()" style="border-color:rgba(52,211,153,.45);color:#6ee7b7">Merge unique months (keep both sides' extra months)</button>
         <button onclick="saveBothBackups()">Save a backup of both first</button>
         <button onclick="closeSyncConflict()">Decide later (sync stays paused)</button>
       </div>
@@ -2013,7 +2057,7 @@ function getEmptySeed() {
   });
 }
 const APP_VERSION = '1.6.11';
-const SW_CACHE = 'pharmasia-v58';
+const SW_CACHE = 'pharmasia-v61';
 const STORAGE_KEY = 'pharmasia_premium_v2';
 const CLOUD_SETTINGS_KEY = 'pharmasia_cloud_settings_v1';
 const IDB_NAME = 'pharmasia_db_v1';
@@ -2372,11 +2416,35 @@ function openSyncConflict(remote, remoteAt) {
   const list = a => a.length ? '<b>' + a.map(esc).join(', ') + '</b>' : 'none';
   document.getElementById('syLocalWhen').textContent = 'last changed ' + stamp(cloudState.localEditAt);
   document.getElementById('syRemoteWhen').textContent = 'updated ' + stamp(remoteAt);
-  document.getElementById('syDiff').innerHTML = `Months that differ: ${list(diff)}<br>Only on this device: ${list(onlyHere)}<br>Only in the cloud: ${list(onlyCloud)}`;
+  document.getElementById('syDiff').innerHTML = `<b>Summary</b><br>Months that differ: ${list(diff)}<br>Only on this device: ${list(onlyHere)}<br>Only in the cloud: ${list(onlyCloud)}<br><span style="color:#94a3b8">Tip: Save both backups first. Merge keeps this device’s months and adds cloud-only months (overlapping months stay as on this device).</span>`;
   document.getElementById('syncModal').classList.remove('hidden');
   setSyncBadge('Offline', 'Choose which data to keep');
 }
 function closeSyncConflict() { document.getElementById('syncModal').classList.add('hidden'); }
+
+function resolveMergeUniqueMonths() {
+  if (!syncConflict) return;
+  let rm = {};
+  try { rm = normalizeBackup(syncConflict.remote.months); } catch (e) { rm = syncConflict.remote.months || {}; }
+  const merged = { ...rm, ...appData }; // overlapping keys: keep this device; unique cloud months kept from rm first then overwritten by local where present
+  // Re-apply: start from local, add months only present in cloud
+  const out = JSON.parse(JSON.stringify(appData));
+  Object.keys(rm).forEach(k => {
+    if (!out[k]) out[k] = JSON.parse(JSON.stringify(rm[k]));
+  });
+  appData = normalizeBackup(out);
+  if (!appData[currentMonth]) currentMonth = pickStartMonth();
+  initMonthDropdown();
+  setBase(Math.max(cloudState.localEditAt || 0, syncConflict.remoteAt || 0, Date.now()));
+  cloudState.conflictOpen = false;
+  syncConflict = null;
+  closeSyncConflict();
+  saveData('Merged unique months from cloud');
+  pushAppDataToCloud(true);
+  showToast('Merged: kept this device months + added cloud-only months');
+  renderAll();
+}
+
 function reopenConflict() { if (syncConflict) { closeSettingsModal(); openSyncConflict(syncConflict.remote, syncConflict.remoteAt); } }
 function keepForUndo(label, json) {
   histStack.push({ t: Date.now(), label, data: json });
@@ -2836,28 +2904,30 @@ function renderDashCostFeed(mData, metrics) {
   });
   todayItems.sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0));
   const dateLbl = new Date(today + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-  const feed = todayItems.length
-    ? `<div class="dcf-feed">${todayItems.slice(0, 8).map(c => {
-        const label = (c.note && String(c.note).trim()) || (c.title && String(c.title).trim()) || c.category || 'Cost';
-        return `<div class="dcf-item"><em>${esc(label)}</em><strong>${fmt(c.amount)}</strong></div>`;
-      }).join('')}${todayItems.length > 8 ? `<div class="dcf-item"><em>+${todayItems.length - 8} more</em></div>` : ''}</div>`
-    : `<div class="dcf-empty">No cost logged today · tap Cost to add</div>`;
+  const entryLbl = todayItems.length
+    ? (todayItems.length + (todayItems.length === 1 ? ' entry' : ' entries') + (yTotal ? ' · yesterday ' + fmt(yTotal) : ''))
+    : ('No cost logged today · tap Cost to add' + (yTotal ? ' · yesterday ' + fmt(yTotal) : ''));
   const totalMonthCost = (costs || []).reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+  // Same visual language as Today Collection / Total Collection pair
+  el.className = 'dcf';
   el.innerHTML = `
-    <div class="dcf-stats">
-      <div class="dcf-stat my"><small>My Amount</small><b>${fmt(metrics && metrics.myAmount || 0)}</b></div>
-      <div class="dcf-stat today">
-        <div class="dcf-top">
-          <div>
-            <small>Daily Cost · ${esc(dateLbl)}</small>
-            <b>${fmt(todayTotal)}</b>
-            <span class="dcf-meta">${todayItems.length ? todayItems.length + (todayItems.length === 1 ? ' entry' : ' entries') : 'live feed'}${yTotal ? ' · yesterday ' + fmt(yTotal) : ''}</span>
-          </div>
-        </div>
-        ${feed}
-        <button type="button" class="dcf-link" onclick="switchTab('cost')">Open Cost →</button>
+    <div class="dash-collection-pair dcf-cost-pair">
+      <div class="hl coll">
+        <small>My Amount</small>
+        <b>${fmt(metrics && metrics.myAmount || 0)}</b>
+        <em>Closing formula · collection dues balance</em>
       </div>
-      <div class="dcf-stat total"><small>Total Cost</small><b>${fmt(totalMonthCost)}</b></div>
+      <div class="hl today">
+        <small>Daily Cost · ${esc(dateLbl)}</small>
+        <b>${fmt(todayTotal)}</b>
+        <em>${esc(entryLbl)}</em>
+        <button type="button" class="dcf-inline-link" onclick="switchTab('cost')">Open Cost →</button>
+      </div>
+      <div class="hl credit">
+        <small>Total Cost · ${esc(currentMonth)}</small>
+        <b>${fmt(totalMonthCost)}</b>
+        <em>${costs.length ? (costs.length + (costs.length === 1 ? ' cost entry' : ' cost entries')) : 'No costs this month yet'}</em>
+      </div>
     </div>`;
 }
 function renderDashboard() {
@@ -3057,7 +3127,7 @@ function renderInvoices() {
           </div>
         `;
       }).join('')
-    : `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-xs text-slate-400">No parties match your filter. Click "+ Quick Entry" to add one.</div>`;
+    : `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-xs text-slate-400 space-y-3"><div>No parties match your filter (or none added yet).</div><div class="flex flex-wrap gap-2 justify-center"><button type="button" class="cx-btn pri" onclick="openQuickModal('invoice')">+ New Party</button><button type="button" class="cx-btn" onclick="openQuickModal()">Quick Entry (+)</button></div></div>`;
   renderInvDateWise(mData, q);
   renderInvToday();
 }
@@ -5449,8 +5519,21 @@ function renderDashExtras(mData, m) {
         </div>`;
     }
   }
+  // Empty month onboarding (additive CTA — does not remove any controls)
+  if (!(invs || []).length) {
+    html += `<div class="glass-card rounded-2xl p-5 border border-emerald-500/25" style="margin-top:12px">
+      <div class="text-sm font-extrabold text-white mb-1">Start this month</div>
+      <p class="text-xs text-slate-400 mb-3">No parties yet in <b class="text-slate-200">${esc(currentMonth)}</b>. Add the first invoice or open Quick Entry.</p>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="cx-btn pri" onclick="openQuickModal('invoice')">+ New Party</button>
+        <button type="button" class="cx-btn" onclick="openQuickModal('collection')">Quick Entry</button>
+        <button type="button" class="cx-btn" onclick="switchTab('invoices')">Open Collection</button>
+      </div>
+    </div>`;
+  }
   el.innerHTML = html;
 }
+
 
 // ==================== COLLECTION DATE HELPERS ====================
 function monthDayCount() {
@@ -6108,8 +6191,21 @@ function importJSON(e) {
   reader.readAsText(file);
 }
 
+function downloadSafetyBackup(label) {
+  try {
+    markBackup();
+    const name = 'Pharmasia_SafetyBackup_' + (label || 'before_reset') + '_' + todayISO() + '.json';
+    downloadBlob(new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' }), name);
+    return true;
+  } catch (e) {
+    console.warn('Safety backup failed', e);
+    return false;
+  }
+}
 function resetToOriginal() {
-  if (!confirm('Shob data Excel er original data te fire jabe (Google sync on thakle cloud er data o replace hobe).\nContinue?')) return;
+  if (!confirm('Shob data Excel er original data te fire jabe (Google sync on thakle cloud er data o replace hobe).\n\nA JSON safety backup will download first.\nContinue?')) return;
+  downloadSafetyBackup('before_original');
+  if (!confirm('Safety backup download started (check Downloads).\n\nReset to original Excel data now?')) return;
   appData = getSeed();
   currentMonth = pickStartMonth();
   initMonthDropdown();
@@ -6117,7 +6213,9 @@ function resetToOriginal() {
   saveData('Reset to Excel data');
 }
 function resetToEmpty() {
-  if (!confirm('Everything will be cleared and a blank current month will be created.\nGoogle sync (if on) will also be replaced.\nContinue?')) return;
+  if (!confirm('Everything will be cleared and a blank current month will be created.\nGoogle sync (if on) will also be replaced.\n\nA JSON safety backup will download first.\nContinue?')) return;
+  downloadSafetyBackup('before_empty');
+  if (!confirm('Safety backup download started (check Downloads).\n\nReset to blank month now?')) return;
   appData = getEmptySeed();
   currentMonth = pickStartMonth();
   histStack = []; redoStack = [];

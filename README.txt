@@ -1,4 +1,4 @@
-MONTHLY COST app (Md Zunaed) — final package
+MONTHLY COST app (Md Zunaed) — package v61
 
 ══════════════════════════════════════
 FILES (shob ek folder e rakhte hobe)
@@ -6,18 +6,23 @@ FILES (shob ek folder e rakhte hobe)
   pharmasia_hisab_app.html   main app
   index.html                 redirect → main app
   manifest.webmanifest       PWA install
-  sw.js                      offline service worker (v58)
+  sw.js                      offline service worker (v61)
   icon-192.png, icon-512.png, icon-180.png
-  tailwind.css               optional offline styles (see below)
+  tailwind.css               local styles (FAB + utilities)
   package.json, tailwind.config.js, input.css, build-css.sh / .bat
 
 ══════════════════════════════════════
-HOSTING (HTTPS lage – file:// e install/offline full kaj kore na)
+DEPLOY CHECKLIST (GitHub Pages / Netlify)
 ══════════════════════════════════════
-  Option A – Netlify Drop: https://app.netlify.com/drop e folder drag-drop
-  Option B – GitHub Pages: repo te upload → Settings → Pages → main branch
-  Phone Chrome: link khule → Install app / Add to Home Screen
-  Prothom bar internet e khulte hobe (fonts/CDN cache), tarpor offline cholbe
+  1) Upload / replace EVERY file in the same folder (root of Pages site)
+  2) HTTPS required — file:// e install/offline full kaj kore na
+  3) First open ONLINE (fonts/CDN/Firebase if used)
+  4) Phone: Chrome → Install app / Add to Home Screen
+  5) Old cache: close app → reopen, or uninstall PWA once
+  6) sw.js CACHE = pharmasia-v61 — version bump forces new shell
+
+  Option A – Netlify Drop: https://app.netlify.com/drop
+  Option B – GitHub Pages: Settings → Pages → main branch /docs or root
 
 ══════════════════════════════════════
 GOOGLE SYNC (PC ↔ Phone)
@@ -40,45 +45,47 @@ GOOGLE SYNC (PC ↔ Phone)
 
   PC o Phone e SAME Google account use koro.
 
-══════════════════════════════════════
-NOTUN FEATURES (ei package)
-══════════════════════════════════════
-  • JSON import persist fix (reload e data thake)
-  • Month list: newest / current first, then previous
-  • Delete month (trash next to +)
-  • Archive month (amber box icon) – hides from list, data safe
-  • Show archived months (Settings)
-  • WhatsApp + SMS share of party due (card + party modal)
-  • Compact mode (Settings → Appearance) – more cards on small screens
-  • IndexedDB dual storage + localStorage
-  • Download: all-months JSON, Share to Drive, Push Firebase backup
-  • Undo (last 3), PIN lock, theme dark/light/auto, PDF reports, Excel export
-  • Settings: Text size Small + Normal / Large / Extra
-  • Settings → Top bar buttons (show/hide Undo, Sync, Month, + New, Archive, Delete, Download, Sync badge)
-  • Settings → On-screen extras (FAB, PDF buttons, Today box, Promises, etc.)
-
+  Conflict (dui device e change):
+    • Keep this device
+    • Use cloud
+    • Merge unique months (cloud-only months add; same-name months = this device)
+    • Save both backups first
+    • Decide later (sync paused)
+  Konota option remove kora hoy nai — shudhu Merge add kora hoyeche.
 
 ══════════════════════════════════════
+v61 WHAT’S NEW (additive only — no feature removed)
+══════════════════════════════════════
+  • Service worker caches HTML + CSS + icons + manifest (better offline)
+  • Cache name pharmasia-v61
+  • Quick Entry FAB utilities in local tailwind.css (size/position/gradient)
+  • Reset to original / blank → automatic JSON safety backup download first
+  • Sync conflict: clearer copy + Merge unique months button
+  • Dashboard: empty-month CTA (New Party / Quick Entry)
+  • Dashboard: vs previous month snapshot (Sales / Collected / Dues / Cost)
+  • Collection empty filter: stronger Quick Entry CTAs
+  • All previous features kept: undo, PIN, themes, compact, PDF, Excel,
+    WhatsApp/SMS due, archive months, top-bar toggles, on-screen extras, etc.
 
 ══════════════════════════════════════
-LAYOUT BROKEN / HUGE UI?
-══════════════════════════════════════
-  Cause: empty tailwind.css stub was blocking the CDN.
-  Fix in this package: stub removed; app auto-loads Tailwind CDN.
-  Offline full CSS chaile: run build-css.sh / build-css.bat once, then keep
-  the generated tailwind.css next to the HTML (real build is large, not a stub).
-
-OFFLINE CSS (optional)
+OFFLINE CSS (optional full Tailwind rebuild)
 ══════════════════════════════════════
   Computer e Node.js thakle:
     Linux/Mac:  ./build-css.sh
     Windows:    build-css.bat
-  tailwind.css banbe – HTML er pashe rakhle CDN charao style ashbe.
+  Full build large CSS banabe — HTML pashe rakhle CDN lagbe na.
 
 ══════════════════════════════════════
-UPDATE DEPLOY
+LAYOUT / QUICK (+) MISSING?
 ══════════════════════════════════════
-  Host e purono file replace koro, phone e app bondho kore hard refresh / reopen.
-  Cache thakle purono version dekhate pare – sw.js version v58, so update nibe.
+  Hard refresh or reinstall PWA. Confirm Settings → On-screen extras →
+  Quick Entry floating button is ON. Keep tailwind.css next to the HTML.
 
-Monthly Cost · Md Zunaed
+══════════════════════════════════════
+CODE STRUCTURE NOTE
+══════════════════════════════════════
+  Single HTML keeps offline/PWA simple (one file shell). Future split into
+  js/storage.js + js/sync.js is optional; current app does not require it.
+  Settings / tabs / buttons are not removed in this package.
+
+Monthly Cost · Md Zunaed · v61
