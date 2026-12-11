@@ -1,4 +1,4 @@
-MONTHLY COST app (Md Zunaed) — package v61
+MONTHLY COST app (Md Zunaed) — package v63
 
 ══════════════════════════════════════
 FILES (shob ek folder e rakhte hobe)
@@ -6,7 +6,7 @@ FILES (shob ek folder e rakhte hobe)
   pharmasia_hisab_app.html   main app
   index.html                 redirect → main app
   manifest.webmanifest       PWA install
-  sw.js                      offline service worker (v61)
+  sw.js                      offline service worker (v63)
   icon-192.png, icon-512.png, icon-180.png
   tailwind.css               local styles (FAB + utilities)
   package.json, tailwind.config.js, input.css, build-css.sh / .bat
@@ -19,7 +19,7 @@ DEPLOY CHECKLIST (GitHub Pages / Netlify)
   3) First open ONLINE (fonts/CDN/Firebase if used)
   4) Phone: Chrome → Install app / Add to Home Screen
   5) Old cache: close app → reopen, or uninstall PWA once
-  6) sw.js CACHE = pharmasia-v61 — version bump forces new shell
+  6) sw.js CACHE = pharmasia-v63 — version bump forces new shell
 
   Option A – Netlify Drop: https://app.netlify.com/drop
   Option B – GitHub Pages: Settings → Pages → main branch /docs or root
@@ -54,10 +54,12 @@ GOOGLE SYNC (PC ↔ Phone)
   Konota option remove kora hoy nai — shudhu Merge add kora hoyeche.
 
 ══════════════════════════════════════
-v61 WHAT’S NEW (additive only — no feature removed)
+v63 WHAT’S NEW (additive only — no feature removed)
 ══════════════════════════════════════
   • Service worker caches HTML + CSS + icons + manifest (better offline)
-  • Cache name pharmasia-v61
+  • Cache name pharmasia-v63
+  • Quick Entry mobile: keyboard-safe sheet (options no longer hide under keyboard)
+  • App version 1.6.13
   • Quick Entry FAB utilities in local tailwind.css (size/position/gradient)
   • Reset to original / blank → automatic JSON safety backup download first
   • Sync conflict: clearer copy + Merge unique months button
@@ -88,4 +90,4 @@ CODE STRUCTURE NOTE
   js/storage.js + js/sync.js is optional; current app does not require it.
   Settings / tabs / buttons are not removed in this package.
 
-Monthly Cost · Md Zunaed · v61
+Monthly Cost · Md Zunaed · v63

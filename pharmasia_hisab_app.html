@@ -769,6 +769,17 @@
     #partyModal .pm-foot button { padding:6px 11px !important; font-size:10px !important; }
     @media(max-width:420px) { #partyModal > .glass-card { padding:7px !important; } #partyModal .pm-day-card { min-height:43px !important; padding:4px !important; } }
     .qe-inline-cost-card { display:contents; }
+    /* Mobile keyboard-safe Quick Entry (and shared modal helper) */
+    #quickModal.kb-open { align-items: flex-end !important; }
+    #quickModal #quickModalCard {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    }
+    @supports (height: 100dvh) {
+      #quickModal #quickModalCard { max-height: min(92dvh, 100%); }
+    }
+
     /* Compact Quick Entry floating menu */
     #quickEntryMenu { animation: qeIn .14s ease-out; transform-origin: bottom right; }
     @keyframes qeIn { from { opacity:0; transform:translateY(7px) scale(.97); } to { opacity:1; transform:none; } }
@@ -1674,7 +1685,7 @@ button.action-danger:focus-visible { outline:2px solid #fda4af; outline-offset:3
 
   <!-- ==================== MODAL 2: FLOATING QUICK ENTRY MODAL ==================== -->
   <div id="quickModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4">
-    <div class="glass-card w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 max-h-[92vh] overflow-y-auto border-t sm:border border-slate-700/80">
+    <div id="quickModalCard" class="glass-card w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 max-h-[92dvh] overflow-y-auto border-t sm:border border-slate-700/80 overscroll-contain">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-base font-extrabold text-white">⚡ Quick Entry</h3>
         <button onclick="closeQuickModal()" class="p-1.5 rounded-xl bg-slate-800 text-slate-300">✕</button>
@@ -2056,8 +2067,8 @@ function getEmptySeed() {
     }
   });
 }
-const APP_VERSION = '1.6.11';
-const SW_CACHE = 'pharmasia-v61';
+const APP_VERSION = '1.6.13';
+const SW_CACHE = 'pharmasia-v63';
 const STORAGE_KEY = 'pharmasia_premium_v2';
 const CLOUD_SETTINGS_KEY = 'pharmasia_cloud_settings_v1';
 const IDB_NAME = 'pharmasia_db_v1';
@@ -3676,6 +3687,65 @@ document.addEventListener('keydown', function (event) {
 });
 
 // ==================== QUICK ENTRY MODAL (FAB) ====================
+// Keep bottom-sheet modals above the mobile keyboard (visualViewport)
+let _kbModalId = null;
+function syncKeyboardModal() {
+  const id = _kbModalId;
+  if (!id) return;
+  const modal = document.getElementById(id);
+  if (!modal || modal.classList.contains('hidden')) return;
+  const card = modal.querySelector('#' + id + 'Card') || modal.firstElementChild;
+  const vv = window.visualViewport;
+  if (!vv) {
+    if (card) card.style.maxHeight = '';
+    modal.style.height = '';
+    modal.style.top = '';
+    modal.classList.remove('kb-open');
+    return;
+  }
+  const full = window.innerHeight || document.documentElement.clientHeight || 0;
+  const kbOpen = full - vv.height > 120; // keyboard likely open
+  modal.classList.toggle('kb-open', kbOpen);
+  // Pin overlay to the visible viewport so the sheet sits above the keyboard
+  modal.style.top = Math.max(0, vv.offsetTop) + 'px';
+  modal.style.height = Math.max(200, vv.height) + 'px';
+  if (card) {
+    const pad = kbOpen ? 8 : 0;
+    card.style.maxHeight = Math.max(180, vv.height - pad) + 'px';
+  }
+  // Keep focused field visible inside the scrollable card
+  const ae = document.activeElement;
+  if (ae && card && card.contains(ae) && (ae.tagName === 'INPUT' || ae.tagName === 'SELECT' || ae.tagName === 'TEXTAREA')) {
+    try { ae.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* ignore */ }
+  }
+}
+function enableKeyboardModal(id) {
+  _kbModalId = id;
+  syncKeyboardModal();
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncKeyboardModal);
+    window.visualViewport.addEventListener('scroll', syncKeyboardModal);
+  }
+  window.addEventListener('resize', syncKeyboardModal);
+}
+function disableKeyboardModal(id) {
+  if (_kbModalId && id && _kbModalId !== id) return;
+  const modal = document.getElementById(_kbModalId || id);
+  _kbModalId = null;
+  if (window.visualViewport) {
+    window.visualViewport.removeEventListener('resize', syncKeyboardModal);
+    window.visualViewport.removeEventListener('scroll', syncKeyboardModal);
+  }
+  window.removeEventListener('resize', syncKeyboardModal);
+  if (modal) {
+    modal.style.top = '';
+    modal.style.height = '';
+    modal.classList.remove('kb-open');
+    const card = modal.querySelector('#' + (id || '') + 'Card') || modal.firstElementChild;
+    if (card) card.style.maxHeight = '';
+  }
+}
+
 function openQuickModal(defaultMode = 'collection') {
   const mData = appData[currentMonth];
   const partySel = document.getElementById('qColParty');
@@ -3703,10 +3773,13 @@ function openQuickModal(defaultMode = 'collection') {
   const modal = document.getElementById('quickModal');
   modal.classList.remove('hidden');
   modal.classList.add('flex');
+  enableKeyboardModal('quickModal');
   setTimeout(() => {
+    syncKeyboardModal();
     const activeForm = document.querySelector('#quickModal [id^="qform-"]:not(.hidden)');
     const amount = activeForm && activeForm.querySelector('input[inputmode="numeric"]:not(#qColDay):not(#qInvNo)');
     if (amount) amount.focus();
+    setTimeout(syncKeyboardModal, 300);
   }, 80);
 }
 
@@ -3727,6 +3800,8 @@ function setQuickMode(mode) {
       : mode === 'sale' ? document.getElementById('qSaleCredit')
       : document.getElementById('cmAmt');
     if (target) target.focus();
+    syncKeyboardModal();
+    setTimeout(syncKeyboardModal, 280);
   }, 80);
 }
 
@@ -3782,6 +3857,7 @@ function closeQuickModal() {
   const modal = document.getElementById('quickModal');
   modal.classList.add('hidden');
   modal.classList.remove('flex');
+  disableKeyboardModal('quickModal');
 }
 
 

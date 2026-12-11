@@ -1,7 +1,7 @@
 {
   "name": "monthly-cost-css",
   "private": true,
-  "version": "1.6.1",
+  "version": "1.6.13",
   "scripts": {
     "build:css": "tailwindcss -c tailwind.config.js -i input.css -o tailwind.css --minify"
   },
