@@ -1,8 +1,14 @@
 /* Monthly Cost service worker – offline app shell + optional local CSS */
-const CACHE = 'pharmasia-v57';
+const CACHE = 'pharmasia-v55';
 const SHELL = [
   './',
-  './pharmasia_hisab_app.html'
+  './index.html',
+  './pharmasia_hisab_app.html',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-180.png',
+  './tailwind.css'
 ];
 const OPTIONAL = [];
 const CDN_HOSTS = ['cdn.tailwindcss.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
