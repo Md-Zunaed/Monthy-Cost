@@ -3713,8 +3713,9 @@ function syncKeyboardModal() {
   modal.style.top = Math.max(0, vv.offsetTop) + 'px';
   modal.style.height = Math.max(200, vv.height) + 'px';
   if (card) {
-    const pad = kbOpen ? 8 : 0;
-    card.style.maxHeight = Math.max(180, vv.height - pad) + 'px';
+    // Keep the Quick Entry sheet flush with the keyboard's top edge.
+    // No extra keyboard gap is needed because the modal already tracks visualViewport.
+    card.style.maxHeight = Math.max(180, vv.height) + 'px';
   }
   // Keep focused field visible inside the scrollable card
   const ae = document.activeElement;
