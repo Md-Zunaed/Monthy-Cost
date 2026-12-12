@@ -769,7 +769,10 @@
     #partyModal .pm-foot button { padding:6px 11px !important; font-size:10px !important; }
     @media(max-width:420px) { #partyModal > .glass-card { padding:7px !important; } #partyModal .pm-day-card { min-height:43px !important; padding:4px !important; } }
     .qe-inline-cost-card { display:contents; }
-    /* Mobile keyboard-safe Quick Entry (and shared modal helper) */
+    /* Mobile keyboard-safe Quick Entry: keep the sheet stable and hide only the bottom tabs while it is open. */
+    body.quick-modal-open > nav.fixed { display:none !important; }
+    body.quick-modal-open #quickEntryWrap { display:none !important; }
+    #quickModal { overscroll-behavior:none; }
     #quickModal.kb-open { align-items: flex-end !important; }
     #quickModal #quickModalCard {
       -webkit-overflow-scrolling: touch;
@@ -3716,7 +3719,13 @@ function syncKeyboardModal() {
   // Keep focused field visible inside the scrollable card
   const ae = document.activeElement;
   if (ae && card && card.contains(ae) && (ae.tagName === 'INPUT' || ae.tagName === 'SELECT' || ae.tagName === 'TEXTAREA')) {
-    try { ae.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* ignore */ }
+    // Do not run smooth scroll on every visualViewport resize: that creates the
+    // repeated shaking seen while the mobile keyboard animates open/closed.
+    const r = ae.getBoundingClientRect();
+    const visibleBottom = vv.offsetTop + vv.height;
+    if (r.bottom > visibleBottom - 12 || r.top < vv.offsetTop + 8) {
+      try { ae.scrollIntoView({ block: 'nearest', behavior: 'auto' }); } catch (e) { /* ignore */ }
+    }
   }
 }
 function enableKeyboardModal(id) {
@@ -3773,6 +3782,7 @@ function openQuickModal(defaultMode = 'collection') {
   const modal = document.getElementById('quickModal');
   modal.classList.remove('hidden');
   modal.classList.add('flex');
+  document.body.classList.add('quick-modal-open');
   enableKeyboardModal('quickModal');
   setTimeout(() => {
     syncKeyboardModal();
@@ -3857,6 +3867,7 @@ function closeQuickModal() {
   const modal = document.getElementById('quickModal');
   modal.classList.add('hidden');
   modal.classList.remove('flex');
+  document.body.classList.remove('quick-modal-open');
   disableKeyboardModal('quickModal');
 }
 
