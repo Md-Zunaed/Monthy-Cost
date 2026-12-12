@@ -3703,18 +3703,23 @@ function syncKeyboardModal() {
     if (card) card.style.maxHeight = '';
     modal.style.height = '';
     modal.style.top = '';
+    modal.style.paddingBottom = '';
     modal.classList.remove('kb-open');
     return;
   }
   const full = window.innerHeight || document.documentElement.clientHeight || 0;
-  const kbOpen = full - vv.height > 120; // keyboard likely open
+  const vvTop = Math.max(0, vv.offsetTop || 0);
+  const vvBottom = vvTop + vv.height;
+  const keyboardGap = Math.max(0, full - vvBottom);
+  const kbOpen = keyboardGap > 120; // keyboard likely open
   modal.classList.toggle('kb-open', kbOpen);
-  // Pin overlay to the visible viewport so the sheet sits above the keyboard
-  modal.style.top = Math.max(0, vv.offsetTop) + 'px';
-  modal.style.height = Math.max(200, vv.height) + 'px';
+  // Keep the overlay at the full layout viewport and reserve exactly the
+  // keyboard-covered part at its bottom. This makes the sheet touch the
+  // keyboard edge instead of leaving a blank strip above it on mobile browsers.
+  modal.style.top = '0px';
+  modal.style.height = full + 'px';
+  modal.style.paddingBottom = (kbOpen ? keyboardGap : 0) + 'px';
   if (card) {
-    // Keep the Quick Entry sheet flush with the keyboard's top edge.
-    // No extra keyboard gap is needed because the modal already tracks visualViewport.
     card.style.maxHeight = Math.max(180, vv.height) + 'px';
   }
   // Keep focused field visible inside the scrollable card
@@ -3750,6 +3755,7 @@ function disableKeyboardModal(id) {
   if (modal) {
     modal.style.top = '';
     modal.style.height = '';
+    modal.style.paddingBottom = '';
     modal.classList.remove('kb-open');
     const card = modal.querySelector('#' + (id || '') + 'Card') || modal.firstElementChild;
     if (card) card.style.maxHeight = '';
